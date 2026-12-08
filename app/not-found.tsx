@@ -1,3 +1,4 @@
+import Section from "@/components/ui/section";
 import { Home, ScrollText } from "lucide-react";
 import Link from "next/link";
 
@@ -6,12 +7,12 @@ export default function NotFound({ homeLink = "/" }: { homeLink?: string }) {
   const text = homeLink === "/blog" ? "Blogs" : "Home";
 
   return (
-    <div>
-      <div className="text-center w-full flex flex-col items-center my-16">
+    <Section className="py-12">
+      <div className="text-center w-full flex flex-col items-center">
         {/* Large 404 */}
         <div className="mb-8">
-          <h1 className="text-5xl font-bold mb-4">404</h1>
-          <div className="w-24 h-1 bg-white mx-auto"></div>
+          <h1 className="font-display text-7xl font-normal mb-4">404</h1>
+          <div className="w-24 h-1 bg-blue-600 mx-auto"></div>
         </div>
 
         {/* Quirky message */}
@@ -19,7 +20,7 @@ export default function NotFound({ homeLink = "/" }: { homeLink?: string }) {
           <p className="text-lg md:text-xl mb-4">
             Nothing to see here. Move along, citizen.
           </p>
-          <p className="text-gray-400">
+          <p className="text-neutral-500">
             I got hungry and I ate the page, so the page you&apos;re looking for
             doesn&apos;t exist!
           </p>
@@ -27,12 +28,12 @@ export default function NotFound({ homeLink = "/" }: { homeLink?: string }) {
 
         {/* Action buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Link href={homeLink} className="flex items-center gap-2 text-neutral-300 hover:text-white transition-colors">
+          <Link href={homeLink} className="flex items-center gap-2 text-neutral-600 hover:text-neutral-900 transition-colors">
             <Icon className="w-4 h-4" />
             Go to {text}
           </Link>
         </div>
       </div>
-    </div>
+    </Section>
   );
 }

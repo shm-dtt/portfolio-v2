@@ -1,6 +1,6 @@
 {
   "name": "portfolio-v2",
-  "version": "3.2",
+  "version": "4.0.0",
   "private": true,
   "scripts": {
     "dev": "velite && concurrently \"next dev --turbopack\" \"velite --watch\"",

@@ -17,7 +17,7 @@ export default function TwoColumnSection() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-6">
         {/* Building Column */}
         <div className="flex flex-col gap-6">
-          <h2 className="text-neutral-400 text-sm font-normal">Building.</h2>
+          <h2 className="font-display text-2xl text-neutral-900 font-normal">Building.</h2>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <Link
@@ -27,7 +27,7 @@ export default function TwoColumnSection() {
               >
                 {BUILDING.name}
               </Link>
-              <p className="text-neutral-400 text-sm mt-1">
+              <p className="text-neutral-500 text-sm mt-1">
                 {BUILDING.description}
               </p>
               {/* <Image
@@ -35,7 +35,7 @@ export default function TwoColumnSection() {
                 alt="Wallendar"
                 width={100}
                 height={100}
-                className="w-full h-auto rounded-md mb-2"
+                className="w-full h-auto mb-2"
               /> */}
             </div>
           </div>
@@ -43,14 +43,14 @@ export default function TwoColumnSection() {
 
         {/* Writing Column */}
         <div className="flex flex-col gap-6">
-          <h2 className="text-neutral-400 text-sm font-normal">Writing.</h2>
+          <h2 className="font-display text-2xl text-neutral-900 font-normal">Writing.</h2>
           <div className="flex flex-col gap-6">
             {writingContent.map((item) => (
               <div key={item.slug} className="flex flex-col gap-2">
                 <Link href={`/${item.slug}`} className="my-underline w-fit">
                   {item.title}
                 </Link>
-                <p className="text-neutral-400 text-sm mt-1">
+                <p className="text-neutral-500 text-sm mt-1">
                   {item.description}
                 </p>
               </div>
@@ -62,7 +62,7 @@ export default function TwoColumnSection() {
               >
                 All Blogs
               </Link>
-              <p className="text-neutral-400 text-sm mt-1">
+              <p className="text-neutral-500 text-sm mt-1">
                 Infrequent thoughts on coding, design, and life.
               </p>
             </div>

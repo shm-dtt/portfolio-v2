@@ -1,8 +1,11 @@
+import Section from "@/components/ui/section";
 import React from "react";
 import Link from "next/link";
 import { posts } from "#site/content";
 import { isWithinOneWeek, sortPosts } from "@/lib/utils";
+import Count from "@/components/ui/count";
 import { Metadata } from "next";
+import { ChevronLeft } from "lucide-react";
 
 export const revalidate = 10800; // 3 hours
 
@@ -39,10 +42,20 @@ export default async function Blog() {
     .sort((a, b) => b - a);
 
   return (
-    <div className="mb-24 mt-12 group">
+    <Section className="py-12 group">
+      <Link
+        href="/"
+        className="flex w-fit items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
+      >
+        <ChevronLeft size={16} /> Back
+      </Link>
+      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-8">
+        Blogs
+        <Count n={sortedPosts.length} />
+      </h1>
       {sortedYears.map((year) => (
-        <div key={year} className="flex items-start my-6">
-          <div className="w-1/6 shrink-0 text-neutral-400 tabular-nums">{year}</div>
+        <div key={year} className="flex items-start my-6 first:mt-0 last:mb-0">
+          <div className="w-1/6 shrink-0 text-neutral-500 tabular-nums">{year}</div>
 
           <div className="space-y-3 w-full min-w-0">
             {groupedPosts[year].map((post) => {
@@ -57,29 +70,29 @@ export default async function Blog() {
                 <div key={post.slug} className="w-full">
                   <Link
                     href={`/${post.slug}`}
-                    className="flex items-baseline justify-between gap-4 text-white group-hover:text-neutral-400 hover:text-white transition-colors duration-200"
+                    className="flex items-baseline justify-between gap-4 text-neutral-900 group-hover:text-neutral-500 hover:text-neutral-900 transition-colors duration-200"
                   >
                     <span className="flex-1 min-w-0 text-pretty">
                       {post.title}
                       {showNewBadge && (
-                        <span className="bg-neutral-700 text-xs py-1 px-2 ml-2 rounded-lg">
+                        <span className="border border-blue-600/20 bg-blue-100 text-blue-700 text-xs py-0.5 px-2 ml-2">
                           NEW
                         </span>
                       )}
                     </span>
 
-                    <span className="text-sm text-neutral-400 whitespace-nowrap tabular-nums">
+                    <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
                       {formattedDate}
                     </span>
                   </Link>
 
-                  <div className="border-t w-full border-neutral-800 mt-3"></div>
+                  <div className="border-t w-full border-neutral-200 mt-3"></div>
                 </div>
               );
             })}
           </div>
         </div>
       ))}
-    </div>
+    </Section>
   );
 }

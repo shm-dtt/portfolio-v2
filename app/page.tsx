@@ -1,7 +1,8 @@
 import { Data } from "@/lib/siteConfig";
 import Link from "next/link";
-import TwoColumnSection from "@/components/ui/two-column-section";
-import { Newsreader } from "next/font/google";
+import Section from "@/components/ui/section";
+// import GithubGraph from "@/components/ui/github-graph";
+import HomeSections from "@/components/ui/home-sections";
 import {
   React,
   Nextjs,
@@ -10,24 +11,18 @@ import {
   Python,
   Java,
 } from "@/components/icons/IconLibrary";
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  preload: true,
-  display: "swap",
-  weight: ["500"],
-  style: ["italic"],
-  fallback: ["Arial", "sans-serif"],
-});
 export default function Home() {
   const iconClassName = "w-4 h-4 inline-block align-middle -mt-0.5";
 
   return (
-    <main className="flex flex-col my-4 leading-relaxed">
-      <section className="flex flex-col py-6">
+    <main className="flex flex-col leading-relaxed">
+      <Section className="flex flex-col py-12">
         <div className="flex flex-col gap-8">
           <div className="flex flex-col gap-2">
-            <p>Hi, I&apos;m {Data.firstName}.</p>
-            <p className={`${newsreader.className} italic text-base mt-4`}>
+            <h1 className="font-display text-5xl md:text-6xl leading-none tracking-tight text-neutral-900">
+              Hi, I&apos;m {Data.firstName}.
+            </h1>
+            <p className="font-display italic text-2xl text-blue-600 mt-2">
               Crafting clean UIs and smooth user experiences.
             </p>
             <p>
@@ -40,7 +35,7 @@ export default function Home() {
             <Link
               href={Data.currentCompanyLink}
               target="_blank"
-              className="text-[#009FE0] hover:underline underline-offset-4"
+              className="text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600 transition-colors"
               aria-label="Visit Albertsons"
             >
               {Data.currentCompany}
@@ -57,8 +52,9 @@ export default function Home() {
             <Spring className={iconClassName} />
           </p>
         </div>
-      </section>
-      <TwoColumnSection/>
+      </Section>
+      {/* <GithubGraph /> */}
+      <HomeSections />
     </main>
   );
 }

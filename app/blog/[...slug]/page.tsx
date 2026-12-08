@@ -1,3 +1,4 @@
+import Section from "@/components/ui/section";
 import { posts } from "#site/content";
 import { MDXContent } from "@/components/mdx-components";
 import ShareButton from "@/components/ui/share-button";
@@ -82,16 +83,16 @@ export default async function PostPage({ params }: PostPageProps) {
   }
   return (
     <>
-    <div className="flex flex-col w-full h-full prose prose-invert dark:prose-invert">
+    <Section className="flex flex-col w-full h-full py-12 prose prose-neutral">
       <Link
         href="/blog"
-        className="my-8 flex flex-row text-sm items-center gap-2 text-neutral-400 hover:text-white no-underline"
+        className="mb-8 mt-0 flex flex-row text-sm items-center gap-2 text-neutral-500 hover:text-neutral-900 no-underline"
       >
         <ChevronLeft size={16} /> Back
       </Link>
-      <h1 className="text-2xl font-bold mb-2">{post.title}</h1>
-      <p className="text-sm text-neutral-400 mt-0">{post.description}</p>
-      <div className="flex flex-row items-center justify-between gap-1 text-sm text-neutral-400">
+      <h1 className="font-display text-4xl md:text-5xl font-normal leading-tight tracking-tight text-neutral-900 mb-2">{post.title}</h1>
+      <p className="text-sm text-neutral-500 mt-0">{post.description}</p>
+      <div className="flex flex-row items-center justify-between gap-1 text-sm text-neutral-500">
         <div className="flex flex-row items-center gap-2">
           <p>
             {new Date(post.date ?? "").toLocaleDateString("en-IN", {
@@ -104,9 +105,9 @@ export default async function PostPage({ params }: PostPageProps) {
         </div>
         <ShareButton title={post.title} link={post.slugAsParams} />
       </div>
-      <hr className="mt-2 mb-8 border-neutral-600"></hr>
+      <hr className="mt-2 mb-8 border-neutral-300"></hr>
       <MDXContent code={post.body || ""} components={{ HoverButton }} />
-    </div>
+    </Section>
     <ScrollToTop/>
     <FloatingTocButton slug={`blog/${post.slugAsParams}`} />
     </>
