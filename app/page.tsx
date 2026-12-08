@@ -35,7 +35,7 @@ export default function Home() {
             <Link
               href={Data.currentCompanyLink}
               target="_blank"
-              className="text-[#0087c1] underline decoration-[#0087c1]/30 underline-offset-4 hover:decoration-[#0087c1] transition-colors"
+              className="text-blue-600 underline decoration-blue-600/30 underline-offset-4 hover:decoration-blue-600 transition-colors"
               aria-label="Visit Albertsons"
             >
               {Data.currentCompany}
