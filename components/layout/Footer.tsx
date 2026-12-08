@@ -29,14 +29,14 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="flex flex-col justify-center mx-4 mb-4 gap-4 mt-24">
+    <footer className="flex flex-col justify-center gap-4">
       <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs" aria-label="Social">
         {socialLinks.map((platform) => (
           <Link
             key={platform.name}
             href={platform.url}
             target="_blank"
-            className= "transition-colors hover:text-gray-300 flex flex-row items-center gap-1"
+            className="transition-colors text-neutral-600 hover:text-blue-600 flex flex-row items-center gap-1.5"
             aria-label={platform.name}
           >
             {platform.icon} {platform.name}
@@ -44,9 +44,7 @@ export default function Footer() {
         ))}
       </nav>
 
-      <hr className=" border-neutral-700"></hr>
-
-      <section className="text-neutral-400 text-xs">
+      <section className="text-neutral-500 text-xs">
         <div>
           ({Data.version}) {Data.year}© {Data.firstName} {Data.lastName}
         </div>

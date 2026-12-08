@@ -21,7 +21,7 @@ const ShareButton: React.FC<ShareProps> = ({ title, link }) => {
   return (
     <button
       onClick={handleShare}
-      className=" cursor-pointer flex flex-row text-sm items-center gap-2 text-neutral-400 hover:text-white"
+      className=" cursor-pointer flex flex-row text-sm items-center gap-2 text-neutral-500 hover:text-neutral-900"
     >
       <Share size={16} /> Share
     </button>

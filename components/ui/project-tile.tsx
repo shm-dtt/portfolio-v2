@@ -43,29 +43,31 @@ const Card: React.FC<CardProps> = ({
 
   const manageMouseEnter = (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
     gsap.to(e.currentTarget, {
-      backgroundColor: "#ffffff",
+      backgroundColor: "#ececec",
       duration: 0.2,
-      color: "#121212",
-      paddingLeft: "1rem",
-      paddingRight: "1rem",
+      color: "#1d4ed8",
+      paddingLeft: "0.75rem",
+      paddingRight: "0.75rem",
+      borderRadius: "0px",
     });
     gsap.to(e.currentTarget.querySelectorAll("p"), {
-      color: "#121212",
+      color: "#1d4ed8",
       duration: 0.2,
     });
   };
 
   const manageMouseLeave = (e: React.MouseEvent<HTMLElement, MouseEvent>) => {
     gsap.to(e.currentTarget, {
-      backgroundColor: "#121212",
+      backgroundColor: "rgba(236,236,236,0)",
       duration: 0.1,
       delay: 0.1,
-      color: "#ffffff",
+      color: "#171717",
       paddingLeft: "0px",
       paddingRight: "0px",
+      borderRadius: "0px",
     });
     gsap.to(e.currentTarget.querySelectorAll("p"), {
-      color: "#ffffff",
+      color: "#171717",
       duration: 0.1,
       delay: 0.1,
     });
@@ -93,12 +95,12 @@ const Card: React.FC<CardProps> = ({
         <p className="tabular-nums">{year}</p>
       </div>
       <div ref={detailsRef} className="overflow-hidden h-0 opacity-0">
-        <p className="pt-6 pb-2 text-neutral-300 leading-relaxed md:w-5/6">{description}</p>
+        <p className="pt-6 pb-2 text-neutral-600 leading-relaxed md:w-5/6">{description}</p>
         <Link
           href={link}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center bg-white text-black text-sm px-5 py-2 my-4 rounded-full hover:bg-neutral-200 transition-colors"
+          className="inline-flex items-center justify-center bg-blue-600 text-blue-50 text-sm px-5 py-2 my-4 hover:bg-blue-700 transition-colors"
         >
           <HoverButton text="View Project" />
         </Link>
@@ -106,7 +108,7 @@ const Card: React.FC<CardProps> = ({
           {techUsed.map((tech, index) => (
             <div
               key={index}
-              className="bg-neutral-800 text-neutral-300 text-xs px-3 py-1 rounded-full"
+              className="border border-neutral-300 bg-neutral-100 text-neutral-700 text-xs px-3 py-1"
             >
               {tech}
             </div>

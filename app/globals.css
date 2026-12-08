@@ -1,35 +1,70 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+@theme inline {
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--color-neutral-200, currentColor);
   }
 }
 
 html {
-  color-scheme: dark;
+  overflow-x: clip;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background-color: #121212;
-  color: #ffffff;
+  background-color: #f7f7f7;
+  color: #171717;
   -webkit-font-smoothing: antialiased;
 }
 
+/* diagonal hatch separator band, full-bleed within the column */
+.hatch {
+  background-image: repeating-linear-gradient(
+    315deg,
+    rgba(115, 115, 115, 0.28) 0,
+    rgba(115, 115, 115, 0.28) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 8px 8px;
+}
+
+/* horizontal rules run edge to edge of the screen, like chanhdai.com */
+.screen-line-y {
+  position: relative;
+}
+.screen-line-y::before,
+.screen-line-y::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  height: 1px;
+  background: #d4d4d4;
+  pointer-events: none;
+}
+.screen-line-y::before { top: 0; }
+.screen-line-y::after { bottom: 0; }
+
 :focus-visible {
-  outline: 2px solid #7aa2f7;
+  outline: 2px solid #2563eb;
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 0;
 }
 
 ::selection {
-  background: #3b4261;
+  background: #dbeafe;
 }
 
 /* Hide scrollbar by default */
@@ -48,13 +83,13 @@ body {
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-track {
-  background: #121212;
-  border-radius: 3px;
+  background: #f7f7f7;
+  border-radius: 0;
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-thumb {
-  background: #737373;
-  border-radius: 3px;
+  background: #a3a3a3;
+  border-radius: 0;
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-thumb:hover {
@@ -64,7 +99,7 @@ body {
 /* Fallback for Firefox - hide vertical scrollbar but keep scroll functionality */
 .beautiful-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #737373 #121212;
+  scrollbar-color: #a3a3a3 #f7f7f7;
 }
 
 /* Hide vertical scrollbar globally but keep scroll functionality */
@@ -90,7 +125,7 @@ body::-webkit-scrollbar {
 
 pre {
   background-color: #16161e;
-  border-radius: 0.5rem;
+  border-radius: 0;
   overflow-x: auto;
   padding: 1rem;
   margin: 1rem 0;
@@ -110,8 +145,8 @@ code {
   font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
   font-size: 14px;
   padding: 0.2em 0.4em;
-  border-radius: 0.3em;
-  background-color: var(--color-gray-100);
+  border-radius: 0;
+  background-color: var(--color-neutral-200);
   white-space : pre-wrap !important;
 }
 
@@ -137,21 +172,7 @@ pre code > span .sh__token--identifier {
 
 code:not(pre code) span {
   font-weight: 500;
-  color: black !important;
-}
-
-@media (prefers-color-scheme: dark) {
-  code {
-    font-family: monospace;
-    font-size: 14px;
-    padding: 0.2em 0.4em;
-    border-radius: 0.3em;
-    background-color: var(--color-gray-800);
-  }
-
-  code:not(pre code) span {
-    color: var(--color-gray-100) !important;
-  }
+  color: #262626 !important;
 }
 
 @media screen and (max-width: 768px) {
@@ -166,8 +187,14 @@ code:not(pre code) span {
 }
 
 .my-underline {
+  transition: text-decoration-color 0.2s, color 0.2s;
   text-decoration: underline;
   text-decoration-thickness: 0.5px;
   text-underline-offset: 2px;
-  text-decoration-color: #737373;
+  text-decoration-color: #a3a3a3;
+}
+
+.my-underline:hover {
+  text-decoration-color: #2563eb;
+  color: #2563eb;
 }

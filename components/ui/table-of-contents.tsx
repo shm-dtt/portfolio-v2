@@ -79,7 +79,7 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
     <>
       {isOpen && (
         <div
-          className="fixed inset-0 bg-black/20 backdrop-blur-sm z-40"
+          className="fixed inset-0 bg-neutral-900/10 backdrop-blur-sm z-40"
           onClick={() => setIsOpen(false)}
         />
       )}
@@ -87,7 +87,7 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
       {/* TOC Panel */}
       <div
         className={cn(
-          "fixed right-6 bottom-6 z-50 bg-neutral-900 border border-neutral-700 rounded-lg shadow-xl transition-all duration-300 ease-in-out max-h-96 overflow-y-auto",
+          "fixed right-6 bottom-6 z-50 bg-neutral-50 border border-neutral-300 shadow-xl transition-all duration-300 ease-in-out max-h-96 overflow-y-auto",
           isOpen
             ? "opacity-100 translate-y-0 scale-100"
             : "opacity-0 translate-y-4 scale-95 pointer-events-none",
@@ -96,12 +96,12 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
       >
         <div className="p-4">
           <div className="flex items-center justify-between mb-3">
-            <h3 className="font-semibold text-sm text-neutral-300">
+            <h3 className="font-semibold text-sm text-neutral-600">
               Table of Contents
             </h3>
             <button
               onClick={() => setIsOpen(false)}
-              className="text-neutral-400 hover:text-white transition-colors"
+              className="text-neutral-500 hover:text-neutral-900 transition-colors"
               aria-label="Close table of contents"
             >
               <X size={16} />
@@ -115,11 +115,11 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
                     onClick={() => handleClick(item.id)}
                     style={getIndentationStyle(item.level)}
                     className={cn(
-                      "block text-sm text-left w-full hover:text-white transition-colors duration-200 py-1 px-2 rounded hover:bg-neutral-800",
+                      "block text-sm text-left w-full hover:text-neutral-900 transition-colors duration-200 py-1 px-2 hover:bg-neutral-200",
                       item.level === 1 && "font-medium",
                       activeId === item.id
-                        ? "text-white font-medium bg-neutral-800"
-                        : "text-neutral-400"
+                        ? "text-neutral-900 font-medium bg-neutral-200"
+                        : "text-neutral-500"
                     )}
                   >
                     {item.text}
@@ -135,7 +135,7 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className={cn(
-          "fixed right-6 bottom-6 z-50 p-3 bg-neutral-800 hover:bg-neutral-700 text-white rounded-full shadow-lg transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 focus:ring-offset-neutral-900",
+          "fixed right-6 bottom-6 z-50 p-3 bg-neutral-900 hover:bg-neutral-700 text-neutral-50 shadow-lg transition-all duration-300 ease-in-out transform hover:scale-110 focus:outline-none focus:ring-2 focus:ring-neutral-400 focus:ring-offset-2 focus:ring-offset-neutral-100",
           isOpen && "bg-neutral-700"
         )}
         aria-label="Toggle table of contents"

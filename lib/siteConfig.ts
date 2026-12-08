@@ -1,5 +1,5 @@
 export const Data = {
-  version: "v3.2",
+  version: "v4",
   firstName: "Soham",
   lastName: "Dutta",
   fullName: "Soham Dutta",
@@ -26,7 +26,7 @@ export const projects = [
     description:
       "A Web-app to transform your images into calendar desktop wallpapers.",
     techUsed: ["NextJS", "Zustand", "shadcn/ui"],
-    link: "https://wallendar.shop",
+    link: "https://wallendar.vercel.app/",
     image: "/image.png",
   },
   {

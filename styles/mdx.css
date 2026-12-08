@@ -16,7 +16,7 @@
 [data-rehype-pretty-code-figure] code[data-line-numbers] > [data-line]::before {
   counter-increment: line;
   content: counter(line);
-  @apply mr-4 inline-block w-4 text-right text-gray-500;
+  @apply mr-4 inline-block w-4 text-right text-neutral-500;
 }
 
 [data-rehype-pretty-code-figure] [data-line] {
@@ -29,7 +29,7 @@
 }
 
 [data-rehype-pretty-code-figure] [data-highlighted-chars] {
-  @apply rounded bg-zinc-600/50;
+  @apply bg-zinc-600/50;
   box-shadow: 0 0 0 4px rgb(82 82 91 / 0.5);
 }
 
@@ -43,13 +43,13 @@
 
 /* Inline code styling - this targets inline code elements */
 :not(pre) > code {
-  @apply bg-zinc-800 text-zinc-200 px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply bg-neutral-200 text-neutral-800 px-1.5 py-0.5 text-sm font-mono;
   font-size: 0.875em;
 }
 
 /* Ensure inline code in prose has proper styling */
 .prose :not(pre) > code {
-  @apply bg-zinc-800 text-zinc-200 px-1.5 py-0.5 rounded text-sm font-mono;
+  @apply bg-neutral-200 text-neutral-800 px-1.5 py-0.5 text-sm font-mono;
   font-size: 0.875em;
 }
 

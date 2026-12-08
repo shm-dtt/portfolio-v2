@@ -9,6 +9,7 @@ interface NavItem {
   href: string;
   isExternal?: boolean;
   exactMatch?: boolean;
+  hidden?: boolean; // tab kept in code but not shown
 }
 
 const Navbar: React.FC = () => {
@@ -16,9 +17,9 @@ const Navbar: React.FC = () => {
 
   const navItems: NavItem[] = [
     { label: "Resume", href: Data.links.resume, isExternal: true },
-    { label: "Experience", href: "/experience" },
-    { label: "Projects", href: "/projects" },
-    { label: "Blog", href: "/blog" },
+    { label: "Experience", href: "/experience", hidden: true },
+    { label: "Projects", href: "/projects", hidden: true },
+    { label: "Blog", href: "/blog", hidden: true },
     { label: "About", href: "/", exactMatch: true },
   ];
 
@@ -30,13 +31,13 @@ const Navbar: React.FC = () => {
   };
 
   const getLinkClassName = (item: NavItem): string => {
-    return `transition-colors hover:text-white ${isActive(item) ? "text-white" : "text-neutral-400"}`;
+    return `transition-colors hover:text-neutral-900 ${isActive(item) ? "text-neutral-900" : "text-neutral-500"}`;
   };
 
   return (
     <div>
-      <nav className="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm md:text-base" aria-label="Main">
-        {navItems.map((item) => (
+      <nav className="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm leading-6 md:text-base" aria-label="Main">
+        {navItems.filter((item) => !item.hidden).map((item) => (
           <Link
             key={item.label}
             href={item.href}
@@ -48,7 +49,6 @@ const Navbar: React.FC = () => {
           </Link>
         ))}
       </nav>
-      <hr className="mt-4 mb-8 border-neutral-700" />
     </div>
   );
 };

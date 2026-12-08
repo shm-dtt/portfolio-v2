@@ -1,34 +1,24 @@
-"use client";
-
-import { useState } from "react";
-import Card from "@/components/ui/project-tile";
+import Section from "@/components/ui/section";
+import Link from "next/link";
+import { ChevronLeft } from "lucide-react";
+import Count from "@/components/ui/count";
 import { projects } from "@/lib/siteConfig";
+import ProjectBento from "@/components/ui/project-bento";
 
 export default function ProjectsClient() {
-  const [openedIndex, setOpenedIndex] = useState<number | null>(null);
-
-  const toggleCard = (index: number) => {
-    setOpenedIndex((prevIndex) => (prevIndex === index ? null : index));
-  };
-
   return (
-    <div className="flex flex-col">
-      <div className="my-12">
-        <div className="text-neutral-400 flex justify-between items-center uppercase text-xs mb-2 gap-4">
-          <p className="flex-1">Project</p>
-          <p className="md:flex-1 flex-none md:block hidden">Technology</p>
-          <p>Year</p>
-        </div>
-        {projects.map((project, i) => (
-          <Card
-            key={`p_${i}`}
-            i={i}
-            {...project}
-            isOpened={i === openedIndex}
-            toggleCard={() => toggleCard(i)}
-          />
-        ))}
-      </div>
-    </div>
+    <Section className="flex flex-col py-12">
+      <Link
+        href="/"
+        className="flex w-fit items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
+      >
+        <ChevronLeft size={16} /> Back
+      </Link>
+      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-8">
+        Projects
+        <Count n={projects.length} />
+      </h1>
+      <ProjectBento />
+    </Section>
   );
 }
