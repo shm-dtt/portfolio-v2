@@ -11,9 +11,25 @@
   }
 }
 
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   background-color: #121212;
   color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid #7aa2f7;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: #3b4261;
 }
 
 /* Hide scrollbar by default */

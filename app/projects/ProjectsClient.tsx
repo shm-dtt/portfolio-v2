@@ -13,11 +13,11 @@ export default function ProjectsClient() {
 
   return (
     <div className="flex flex-col">
-      <div className="my-16">
-        <div className="text-neutral-400 flex justify-between items-center uppercase text-xs mb-4">
+      <div className="my-12">
+        <div className="text-neutral-400 flex justify-between items-center uppercase text-xs mb-2 gap-4">
           <p className="flex-1">Project</p>
           <p className="md:flex-1 flex-none md:block hidden">Technology</p>
-          <p className="">Year</p>
+          <p>Year</p>
         </div>
         {projects.map((project, i) => (
           <Card

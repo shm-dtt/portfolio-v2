@@ -3,7 +3,7 @@ export const HoverButton = ({ text }: { text: string }) => {
 
   return (
     <p
-      className="group w-fit relative overflow-hidden cursor-pointer select-none inline-block"
+      className="group w-fit relative overflow-hidden cursor-pointer select-none inline-block align-middle leading-[1.5em]"
       aria-label={text}
       style={{ height: "1.5em" }}
     >

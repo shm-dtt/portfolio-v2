@@ -7,23 +7,23 @@ export default function TwoColumnSection() {
   const writingContent = useMemo(
     () =>
       posts
-        .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+        .toSorted((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
         .slice(0, 2),
     []
   );
 
   return (
     <div className="py-4">
-      <div className="grid grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-6">
         {/* Building Column */}
         <div className="flex flex-col gap-6">
-          <h2 className="text-neutral-400 text-sm">Building.</h2>
+          <h2 className="text-neutral-400 text-sm font-normal">Building.</h2>
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-2">
               <Link
                 href={BUILDING.link}
                 target="_blank"
-                className="my-underline"
+                className="my-underline w-fit"
               >
                 {BUILDING.name}
               </Link>
@@ -43,11 +43,11 @@ export default function TwoColumnSection() {
 
         {/* Writing Column */}
         <div className="flex flex-col gap-6">
-          <h2 className="text-neutral-400 text-sm">Writing.</h2>
+          <h2 className="text-neutral-400 text-sm font-normal">Writing.</h2>
           <div className="flex flex-col gap-6">
-            {writingContent.map((item, index) => (
-              <div key={index} className="flex flex-col gap-2">
-                <Link href={item.slug} className="my-underline">
+            {writingContent.map((item) => (
+              <div key={item.slug} className="flex flex-col gap-2">
+                <Link href={`/${item.slug}`} className="my-underline w-fit">
                   {item.title}
                 </Link>
                 <p className="text-neutral-400 text-sm mt-1">
@@ -58,7 +58,7 @@ export default function TwoColumnSection() {
             <div className="flex flex-col gap-2">
               <Link
                 href="/blog"
-                className="my-underline inline-flex items-center gap-1"
+                className="my-underline w-fit"
               >
                 All Blogs
               </Link>

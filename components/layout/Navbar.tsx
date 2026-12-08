@@ -30,15 +30,15 @@ const Navbar: React.FC = () => {
   };
 
   const getLinkClassName = (item: NavItem): string => {
-    return isActive(item) ? "text-white" : "text-neutral-400";
+    return `transition-colors hover:text-white ${isActive(item) ? "text-white" : "text-neutral-400"}`;
   };
 
   return (
     <div>
-      <nav className="flex justify-end gap-4" role="navigation">
+      <nav className="flex flex-wrap justify-end gap-x-4 gap-y-1 text-sm md:text-base" aria-label="Main">
         {navItems.map((item) => (
           <Link
-            key={item.href}
+            key={item.label}
             href={item.href}
             target={item.isExternal ? "_blank" : undefined}
             rel={item.isExternal ? "noopener noreferrer" : undefined}

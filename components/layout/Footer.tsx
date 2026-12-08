@@ -29,8 +29,8 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="flex flex-col justify-center m-4 gap-4 mt-24">
-      <nav className="flex gap-4 text-xs">
+    <footer className="flex flex-col justify-center mx-4 mb-4 gap-4 mt-24">
+      <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs" aria-label="Social">
         {socialLinks.map((platform) => (
           <Link
             key={platform.name}

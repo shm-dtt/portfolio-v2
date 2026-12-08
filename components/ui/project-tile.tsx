@@ -74,27 +74,39 @@ const Card: React.FC<CardProps> = ({
   return (
     <>
       <div
-        className="border-t-[1px] border-neutral-400 py-2 flex justify-between text-sm select-none cursor-pointer"
+        role="button"
+        tabIndex={0}
+        aria-expanded={isOpened}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleCard();
+          }
+        }}
+        className="border-t border-neutral-400 py-2 flex justify-between gap-4 text-sm select-none cursor-pointer"
         onMouseEnter={manageMouseEnter}
         onMouseLeave={manageMouseLeave}
         onClick={toggleCard}
       >
         <p className="flex-1">{name}</p>
         <p className="md:flex-1 flex-none md:block hidden">{tech}</p>
-        <p className="">{year}</p>
+        <p className="tabular-nums">{year}</p>
       </div>
       <div ref={detailsRef} className="overflow-hidden h-0 opacity-0">
-        <p className="pt-8 pb-4 md:w-5/6">{description}</p>
-        <Link href={link} target="_blank">
-          <button className="bg-[#ffffff] text-black text-sm px-4 py-2 my-4 rounded-full">
-            <HoverButton text="View Project" />
-          </button>
+        <p className="pt-6 pb-2 text-neutral-300 leading-relaxed md:w-5/6">{description}</p>
+        <Link
+          href={link}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center bg-white text-black text-sm px-5 py-2 my-4 rounded-full hover:bg-neutral-200 transition-colors"
+        >
+          <HoverButton text="View Project" />
         </Link>
-        <div className="flex flex-wrap gap-2 mt-4 mb-8">
+        <div className="flex flex-wrap gap-2 mt-2 mb-6">
           {techUsed.map((tech, index) => (
             <div
               key={index}
-              className="bg-neutral-700 opacity-80 text-xs px-3 py-1 rounded-full"
+              className="bg-neutral-800 text-neutral-300 text-xs px-3 py-1 rounded-full"
             >
               {tech}
             </div>
