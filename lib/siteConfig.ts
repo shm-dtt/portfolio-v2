@@ -135,7 +135,9 @@ export const experience = [
     description: [
       "Built large-scale automation systems (Python, SQL) for Airtel, T-Mobile and VodafoneThree, cutting manual effort by up to 94% and improving network performance by 35% across production environments.",
       "Delivered end-to-end tools including a React-based Excel validator used by 50+ engineers, enterprise-grade VPN automation with encrypted credential handling, and workflow automation that accelerated customer operations by 10%.",
-      "Automated multi-site deployment upgrades and configuration migrations across 32+ data centers, reducing execution time from hours to minutes and significantly lowering operational overhead."
+      "Automated multi-site deployment upgrades and configuration migrations across 32+ data centers, reducing execution time from hours to minutes and significantly lowering operational overhead.",
+      "Implemented a React-based Excel validation utility used by 50+ engineers, preventing recurring special-character issues that previously caused multiple production rollbacks.",
+      "Engineered VPN automation tool with encrypted credential storage and TOTP 2FA, streamlining dual VPN connections for development teams"
     ],
     techUsed: ["Python", "SQL", "React", "JavaScript", "K8s", "Linux"],
   },
