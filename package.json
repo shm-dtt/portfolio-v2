@@ -31,7 +31,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "concurrently": "^10.1.0",
-    "eslint": "^10",
+    "eslint": "^10.17.0",
     "eslint-config-next": "^16.5.3",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
@@ -41,5 +41,13 @@
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "velite": "^0.4.0"
+  },
+  "overrides": {
+    "velite": {
+      "sharp": "^0.35.6"
+    },
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "^6.1.6"
+    }
   }
 }
