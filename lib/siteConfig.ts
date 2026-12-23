@@ -13,6 +13,8 @@ type SiteData = {
   currentCompanyLink: string;
   position: string;
   location: string;
+  /** [latitude, longitude] of `location`; marks it on the Based in globe. */
+  coordinates: [number, number];
   email?: string;
   links: {
     portfolio: string;
@@ -35,6 +37,7 @@ export const Data: SiteData = {
   currentCompanyLink: "https://www.albertsonscompanies.com/about-aci/overview/default.aspx",
   position: "Software Engineer",
   location: "Bengaluru, India",
+  coordinates: [12.9716, 77.5946],
   email: "mailto:sohamdutta2001@gmail.com",
   links: {
     // Canonical host: the bare domain redirects to www.

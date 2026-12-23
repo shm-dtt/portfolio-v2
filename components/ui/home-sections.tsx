@@ -8,11 +8,12 @@ import {
   orderedProjects,
   projects,
 } from "@/lib/siteConfig";
-import { sortPosts } from "@/lib/utils";
+import { cn, sortPosts } from "@/lib/utils";
 import { LinkTile, Tile, TileHeading, TileLabel, ViewAll } from "@/components/ui/bento";
 import GithubGraph from "@/components/ui/github-graph";
 import Favicon from "@/components/ui/favicon";
 import LocalTime from "@/components/ui/local-time";
+import Globe from "@/components/ui/globe";
 import {
   React,
   Nextjs,
@@ -200,10 +201,20 @@ function BasedInTile() {
   return (
     <Tile
       aria-label="Location"
-      className={Data.links.resume ? undefined : "col-span-2 lg:col-span-1 lg:row-span-2"}
+      className={cn(
+        "overflow-hidden",
+        !Data.links.resume && "col-span-2 lg:col-span-1 lg:row-span-2",
+      )}
     >
-      <TileLabel>Based in</TileLabel>
-      <div className="mt-auto flex flex-col gap-2 pt-6">
+      {/* Cropped into the top-right corner, like the Resume tile's PDF watermark. */}
+      <Globe
+        location={Data.coordinates}
+        className="pointer-events-none absolute -top-10 -right-12 w-40 sm:-top-12 sm:-right-12 sm:w-48"
+      />
+      <div className="relative">
+        <TileLabel>Based in</TileLabel>
+      </div>
+      <div className="relative mt-auto flex flex-col gap-2 pt-6">
         <p className="flex items-baseline gap-1.5">
           <LocalTime />
           <span className="text-xs text-neutral-500">IST</span>
