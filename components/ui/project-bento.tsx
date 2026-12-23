@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects } from "@/lib/siteConfig";
-
-type Project = (typeof projects)[number];
+import { orderedProjects, projects, type Project } from "@/lib/siteConfig";
 
 // Decide how many columns each card spans in the 2-col bento grid.
 // Featured (first) and long-description cards go wide; avoid orphans in a row.
@@ -25,7 +23,7 @@ function computeSpans(items: Project[]): number[] {
 }
 
 export default function ProjectBento({ limit }: { limit?: number }) {
-  const items = limit ? projects.slice(0, limit) : projects;
+  const items = limit ? orderedProjects.slice(0, limit) : projects;
   const spans = computeSpans(items);
 
   return (

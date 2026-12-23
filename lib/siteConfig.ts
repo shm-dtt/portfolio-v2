@@ -18,7 +18,30 @@ export const Data = {
   },
 };
 
-export const projects = [
+// Set `pinned: true` on a project to keep it in the home page grid.
+// Pinned projects are shown first (in array order), then the rest fill any remaining slots.
+export type Project = {
+  name: string;
+  year: number;
+  tech: string;
+  description: string;
+  techUsed: string[];
+  link: string;
+  image?: string;
+  pinned?: boolean;
+};
+
+export const projects: Project[] = [
+  {
+    name: "BillMint",
+    year: 2026,
+    tech: "Next.js, Supabase, Upstash Redis",
+    description:
+      "A simple invoice maker for small businesses in India. Fill in a form, see the PDF update as you type, and download it. It also keeps your invoice numbers in order and remembers your customers.",
+    techUsed: ["NextJS", "TypeScript", "Tailwind CSS", "Supabase", "Upstash Redis", "pdfmake"],
+    link: "http://billmint.vercel.app/",
+    pinned: true,
+  },
   {
     name: "Wallendar",
     year: 2025,
@@ -62,7 +85,8 @@ export const projects = [
     tech: "Next.js, Tailwind",
     description: "Web App for finding the best spot for your Wi-Fi router.",
     techUsed: ["NextJS", "Tailwind CSS", "TypeScript"],
-    link: "https://github.com/shm-dtt/nest",
+    link: "https://wifi-nest.vercel.app/",
+    pinned: true,
   },
   {
     name: "Envoy",
@@ -109,7 +133,12 @@ export const projects = [
   },
 ];
 
-export const BUILDING = projects[0];
+// Pinned projects first, otherwise original order (stable sort).
+export const orderedProjects = [...projects].sort(
+  (a, b) => Number(!!b.pinned) - Number(!!a.pinned),
+);
+
+export const BUILDING = projects.find((p) => p.name === "Wallendar")!;
 
 export const experience = [
   {
