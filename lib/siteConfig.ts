@@ -23,7 +23,6 @@ export const Data = {
 export type Project = {
   name: string;
   year: number;
-  tech: string;
   description: string;
   techUsed: string[];
   link: string;
@@ -35,17 +34,15 @@ export const projects: Project[] = [
   {
     name: "BillMint",
     year: 2026,
-    tech: "Next.js, Supabase, Upstash Redis",
     description:
       "A simple invoice maker for small businesses in India. Fill in a form, see the PDF update as you type, and download it. It also keeps your invoice numbers in order and remembers your customers.",
     techUsed: ["NextJS", "TypeScript", "Tailwind CSS", "Supabase", "Upstash Redis", "pdfmake"],
-    link: "http://billmint.vercel.app/",
+    link: "https://billmint.vercel.app/",
     pinned: true,
   },
   {
     name: "Wallendar",
     year: 2025,
-    tech: "Next.js, Zustand",
     description:
       "A Web-app to transform your images into calendar desktop wallpapers.",
     techUsed: ["NextJS", "Zustand", "shadcn/ui"],
@@ -55,7 +52,6 @@ export const projects: Project[] = [
   {
     name: "KeyTones",
     year: 2025,
-    tech: "Next.js",
     description:
       "Fast and free tool to extract color palettes from images",
     techUsed: ["NextJS", "Tailwind CSS", "shadcn/ui"],
@@ -64,7 +60,6 @@ export const projects: Project[] = [
   {
     name: "Chroma-Vue",
     year: 2025,
-    tech: "Python, FFmpeg, Docker",
     description:
       "A fast video color timeline generator that extracts the average color from each frame.",
     techUsed: ["Python", "FFmpeg", "Docker"],
@@ -73,7 +68,6 @@ export const projects: Project[] = [
   {
     name: "Marquer",
     year: 2025,
-    tech: "Javascript",
     description:
       "Browser extension/add-on to share bookmark tab/folders/sub-folders with anyone.",
     techUsed: ["HTML", "CSS", "JavaScript", "Manifest V3"],
@@ -82,7 +76,6 @@ export const projects: Project[] = [
   {
     name: "Nest",
     year: 2025,
-    tech: "Next.js, Tailwind",
     description: "Web App for finding the best spot for your Wi-Fi router.",
     techUsed: ["NextJS", "Tailwind CSS", "TypeScript"],
     link: "https://wifi-nest.vercel.app/",
@@ -91,7 +84,6 @@ export const projects: Project[] = [
   {
     name: "Envoy",
     year: 2024,
-    tech: "Spring Boot, Java, MySQL",
     description:
       "Email management tool enabling sending, scheduling, and tracking emails across timezones, ensuring seamless email management and real-time email notifications upon reading.",
     techUsed: ["Spring Boot", "Java", "MySQL", "Quartz Scheduler"],
@@ -100,7 +92,6 @@ export const projects: Project[] = [
   {
     name: "Blog On",
     year: 2023,
-    tech: "MERN Stack, TensorFlowJS",
     description:
       "Blog On is a full-stack web application that allows users to create, read, update, and delete blog posts. The application also uses TensorFlowJS to predict the sentiment of the blog post and to identify a human user during registration.",
     techUsed: [
@@ -116,7 +107,6 @@ export const projects: Project[] = [
   {
     name: "YT Playlist Duration",
     year: 2023,
-    tech: "HTML, JavaScript",
     description:
       "A Chrome-based JavaScript application to display the total time of a YT playlist, average time, and playback speed variations for YouTube playlists. This extension is available on the Chrome Web Store. ",
     techUsed: ["HTML", "CSS", "JavaScript", "Manifest V3"],
@@ -125,7 +115,6 @@ export const projects: Project[] = [
   {
     name: "Brain Games",
     year: 2023,
-    tech: "React JS, Firebase",
     description:
       "A collection of brain games that test your memory, attention, and problem-solving skills. The application is built using React JS and Firebase for authentication and data storage.",
     techUsed: ["React JS", "Firebase", "CSS"],
@@ -163,7 +152,7 @@ export const experience = [
     duration: "July 2024 - Jan 2026",
     description: [
       "Built large-scale automation systems (Python, SQL) for Airtel, T-Mobile and VodafoneThree, cutting manual effort by up to 94% and improving network performance by 35% across production environments.",
-      "Delivered end-to-end tools including a React-based Excel validator used by 50+ engineers, enterprise-grade VPN automation with encrypted credential handling, and workflow automation that accelerated customer operations by 10%.",
+      "Delivered end-to-end tools including enterprise-grade VPN automation with encrypted credential handling and workflow automation that accelerated customer operations by 10%.",
       "Automated multi-site deployment upgrades and configuration migrations across 32+ data centers, reducing execution time from hours to minutes and significantly lowering operational overhead.",
       "Implemented a React-based Excel validation utility used by 50+ engineers, preventing recurring special-character issues that previously caused multiple production rollbacks.",
       "Engineered VPN automation tool with encrypted credential storage and TOTP 2FA, streamlining dual VPN connections for development teams"

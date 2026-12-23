@@ -8,6 +8,7 @@ import { sortPosts } from "@/lib/utils";
 import ProjectBento from "@/components/ui/project-bento";
 import Section from "@/components/ui/section";
 import Divider from "@/components/ui/divider";
+import GithubGraph from "@/components/ui/github-graph";
 
 export default function HomeSections() {
   const allBlogs = sortPosts(posts.filter((post) => post.published));
@@ -69,6 +70,8 @@ export default function HomeSections() {
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </Section>
+
+      <GithubGraph />
 
       <Divider />
       <Section className="py-12" aria-labelledby="home-projects">

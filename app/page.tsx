@@ -1,7 +1,6 @@
 import { Data } from "@/lib/siteConfig";
 import Link from "next/link";
 import Section from "@/components/ui/section";
-// import GithubGraph from "@/components/ui/github-graph";
 import HomeSections from "@/components/ui/home-sections";
 import {
   React,
@@ -53,7 +52,6 @@ export default function Home() {
           </p>
         </div>
       </Section>
-      {/* <GithubGraph /> */}
       <HomeSections />
     </main>
   );
