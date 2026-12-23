@@ -2,10 +2,16 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { posts } from "#site/content";
-import { Data, experience, orderedProjects, projects } from "@/lib/siteConfig";
+import {
+  Data,
+  experience,
+  orderedProjects,
+  projects,
+} from "@/lib/siteConfig";
 import { sortPosts } from "@/lib/utils";
 import { LinkTile, Tile, TileHeading, TileLabel, ViewAll } from "@/components/ui/bento";
 import GithubGraph from "@/components/ui/github-graph";
+import Favicon from "@/components/ui/favicon";
 import LocalTime from "@/components/ui/local-time";
 import {
   React,
@@ -14,30 +20,24 @@ import {
   Spring,
   Python,
   Java,
-  Gmail,
-  GitHub,
-  LinkedIn,
-  XformerlyTwitter,
 } from "@/components/icons/IconLibrary";
+import { socials } from "@/lib/socials";
+import { experienceTotalLabel } from "@/lib/experience-duration";
 
 /*
  * Home page bento: 2 columns below lg (phones and tablets), 4 at lg.
  * Rows are grouped by theme and every breakpoint fills its rows without holes.
  *
  *   lg (4 cols)                                   < lg (2 cols)
- *   [ intro (2x2)   ][ based in ][ resume ]       [ intro                 ]
- *   [               ][ connect (2)        ]       [ based in ][ resume    ]
- *   [ experience (2)][ stack (2)          ]       [ connect  ][ stack     ]
- *   [ projects (2)  ][ blogs (2)          ]       [ experience            ]
- *   [ contributions (4)                   ]       [ projects              ]
- *                                                 [ blogs                 ]
+ *   [ intro (3x2)                ][ based in ]    [ intro                 ]
+ *   [                            ][ resume   ]    [ based in ][ resume    ]
+ *   [ experience (4, timeline runs across)  ]     [ experience            ]
+ *   [ projects (2)  ][ blogs (2)          ]       [ projects              ]
+ *   [ contributions (4)                   ]       [ blogs                 ]
  *                                                 [ contributions         ]
  *
- * Below lg, Experience (full width) can't sit beside Connect, so grid-flow-dense
- * pulls Stack up into that gap. At lg there are no gaps, so dense changes nothing.
- *
- * Connect replaces the footer socials and Resume replaces the navbar Resume
- * link on this page (both are hidden here).
+ * The intro's social links replace the footer socials on this page (hidden
+ * here); the tech stack is a sentence in the intro.
  */
 // Matches the three posts shown in Blogs, so the two lists sit level.
 const MIN_HOME_PROJECTS = 3;
@@ -50,14 +50,12 @@ export default function HomeSections() {
   const homeProjects = orderedProjects.slice(0, Math.max(pinned, MIN_HOME_PROJECTS));
 
   return (
-    <div className="grid grid-flow-dense grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
       <IntroTile />
       <BasedInTile />
       <ResumeTile />
-      <ConnectTile />
 
       <ExperienceTile />
-      <StackTile />
 
       <Tile className="col-span-2" aria-labelledby="home-projects">
         <TileHeading id="home-projects" count={projects.length}>
@@ -74,6 +72,7 @@ export default function HomeSections() {
               >
                 <span className="flex items-baseline justify-between gap-4">
                   <span className="flex min-w-0 items-center gap-1 text-neutral-900 transition-colors group-has-[a:hover]/list:text-neutral-400 group-hover:!text-blue-600">
+                    <Favicon href={project.link} className="mr-1.5 h-4 w-4" />
                     {project.name}
                     <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </span>
@@ -130,21 +129,19 @@ export default function HomeSections() {
   );
 }
 
+// Small logos set inline in the intro's stack sentence.
+const inlineIcon = "-mt-0.5 inline-block h-4 w-4 align-middle";
+
 function IntroTile() {
   return (
-    <Tile className="col-span-2 gap-6 overflow-hidden lg:row-span-2 sm:p-8">
+    <Tile className="col-span-2 gap-6 overflow-hidden lg:col-span-3 lg:row-span-2">
       <div
         aria-hidden
         className="hatch pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]"
       />
-      <div className="relative flex flex-col gap-2">
-        <h1 className="font-display text-5xl md:text-6xl leading-none tracking-tight text-neutral-900">
-          Hi, I&apos;m {Data.firstName}.
-        </h1>
-        <p className="font-display italic text-2xl text-blue-600 mt-2">
-          Crafting clean UIs and smooth user experiences.
-        </p>
-      </div>
+      <h1 className="relative font-display text-[3rem] md:text-[3.25rem] leading-none tracking-tight text-neutral-900">
+        Hi, I&apos;m {Data.firstName}!!
+      </h1>
       <div className="relative mt-auto flex flex-col gap-4 leading-relaxed">
         <p>
           Passionate about building simple, useful products that solve everyday
@@ -163,14 +160,48 @@ function IntroTile() {
           , working with data and AI to serve personalized shopping experiences
           to millions of customers.
         </p>
+        <p>
+          Comfortable with designing interfaces using React{" "}
+          <React className={inlineIcon} />, Next.js <Nextjs className={inlineIcon} /> to
+          building backend systems in TypeScript <TypeScript className={inlineIcon} />,
+          Python <Python className={inlineIcon} />, Java <Java className={inlineIcon} /> and
+          Spring-Boot <Spring className={inlineIcon} />
+        </p>
+        <SocialLinks />
       </div>
     </Tile>
   );
 }
 
-function BasedInTile() {
+function SocialLinks() {
+  if (socials.length === 0) return null;
   return (
-    <Tile aria-label="Location">
+    <ul aria-label="Social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+      {socials.map(({ name, url, Icon }) => (
+        <li key={name}>
+          <Link
+            href={url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-blue-600"
+          >
+            <Icon className="h-4 w-4 shrink-0" />
+            {name}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function BasedInTile() {
+  // Without a Resume tile beside it, take its slot too (full row below lg,
+  // both rows of the right column at lg) so the grid has no hole.
+  return (
+    <Tile
+      aria-label="Location"
+      className={Data.links.resume ? undefined : "col-span-2 lg:col-span-1 lg:row-span-2"}
+    >
       <TileLabel>Based in</TileLabel>
       <div className="mt-auto flex flex-col gap-2 pt-6">
         <p className="flex items-baseline gap-1.5">
@@ -186,48 +217,20 @@ function BasedInTile() {
   );
 }
 
-function ConnectTile() {
-  const icon = "h-6 w-6";
-  const links = [
-    { name: "Email", url: Data.email, icon: <Gmail className={icon} /> },
-    { name: "GitHub", url: Data.links.github, icon: <GitHub className={icon} /> },
-    { name: "LinkedIn", url: Data.links.linkedin, icon: <LinkedIn className={icon} /> },
-    { name: "X", url: Data.links.twitter, icon: <XformerlyTwitter className={icon} /> },
-  ];
-  // Same cell grid as the Stack tile: icons only when half-width (< lg).
-  return (
-    <Tile className="lg:col-span-2" aria-labelledby="home-connect">
-      <TileHeading id="home-connect">Connect</TileHeading>
-      <ul className="mt-auto grid grid-cols-2 gap-px border border-neutral-200 bg-neutral-200 lg:grid-cols-4">
-        {links.map((l) => (
-          <li key={l.name}>
-            <Link
-              href={l.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              title={l.name}
-              className="flex h-full items-center justify-center gap-2 bg-white px-2 py-3 text-sm text-neutral-700 transition-colors hover:bg-neutral-50 hover:text-blue-600 lg:justify-start lg:px-3 lg:py-2.5"
-            >
-              {l.icon}
-              <span className="sr-only lg:not-sr-only">{l.name}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </Tile>
-  );
-}
-
 function ExperienceTile() {
   return (
-    <Tile className="col-span-2" aria-labelledby="home-experience">
-      <TileHeading id="home-experience">Experience</TileHeading>
-      <ol className="relative ml-1 flex flex-col gap-6 border-l border-neutral-300">
+    // Below lg: vertical timeline. lg: full width, roles side by side with the
+    // line running across the top (one equal column per role, however many).
+    <Tile className="col-span-2 lg:col-span-4" aria-labelledby="home-experience">
+      <TileHeading id="home-experience" count={experienceTotalLabel(experience)}>
+        Experience
+      </TileHeading>
+      <ol className="relative ml-1 flex flex-col gap-6 border-l border-neutral-300 lg:mt-1 lg:ml-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:border-t lg:border-l-0">
         {experience.map((exp, i) => (
-          <li key={`${exp.company}-${exp.position}-${i}`} className="relative pl-6">
+          <li key={`${exp.company}-${exp.position}-${i}`} className="relative pl-6 lg:pt-6 lg:pl-0">
             <span
               aria-hidden
-              className={`absolute -left-[5px] top-3 h-[9px] w-[9px] border ${
+              className={`absolute -left-[5px] top-3 h-[9px] w-[9px] border lg:-top-[5px] lg:left-0 ${
                 i === 0
                   ? "border-blue-600 bg-blue-600"
                   : "border-neutral-400 bg-[#f7f7f7]"
@@ -265,44 +268,36 @@ function ExperienceTile() {
   );
 }
 
-function StackTile() {
-  const icon = "h-6 w-6";
-  const stack = [
-    { name: "React", icon: <React className={icon} /> },
-    { name: "Next.js", icon: <Nextjs className={icon} /> },
-    { name: "TypeScript", icon: <TypeScript className={icon} /> },
-    { name: "Python", icon: <Python className={icon} /> },
-    { name: "Java", icon: <Java className={icon} /> },
-    { name: "Spring Boot", icon: <Spring className={icon} /> },
-  ];
+/** A document outline with "PDF" on it (lucide's file icon plus a label), tinted red. */
+function PdfIcon() {
   return (
-    <Tile className="lg:col-span-2" aria-labelledby="home-stack">
-      <TileHeading id="home-stack">Stack</TileHeading>
-      <p className="mb-5 hidden text-sm text-neutral-600 lg:block">
-        Comfortable across the stack, from designing interfaces to building
-        backend systems.
-      </p>
-      {/* Half-width below lg: icons only (names stay for screen readers/tooltips). */}
-      <ul className="mt-auto grid grid-cols-3 gap-px border border-neutral-200 bg-neutral-200">
-        {stack.map((s) => (
-          <li
-            key={s.name}
-            title={s.name}
-            className="flex items-center justify-center gap-2 bg-white px-2 py-3 text-sm text-neutral-700 lg:justify-start lg:px-3 lg:py-2.5"
-          >
-            {s.icon}
-            <span className="sr-only truncate lg:not-sr-only">{s.name}</span>
-          </li>
-        ))}
-      </ul>
-    </Tile>
+    <svg
+      viewBox="0 0 24 24"
+      // Faint red, the colour people associate with PDFs; a touch stronger on hover.
+      className="text-red-100/80 transition-colors duration-300 group-hover:text-red-200/70"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+      <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+      <text x="12" y="17" textAnchor="middle" fontSize="5" fontWeight="700" fill="currentColor" stroke="none" fontFamily="inherit">
+        PDF
+      </text>
+    </svg>
   );
 }
 
 function ResumeTile() {
+  if (!Data.links.resume) return null;
   return (
-    <LinkTile href={Data.links.resume} label="Resume" external note="Opens in Google Drive">
-      View
+    <LinkTile
+      href={Data.links.resume}
+      label="View PDF"
+      external
+      note="Opens in Google Drive"
+      watermark={<PdfIcon />}
+    >
+      Resume
     </LinkTile>
   );
 }

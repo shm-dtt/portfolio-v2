@@ -5,6 +5,7 @@ import Wave from "@/components/ui/contrib/wave";
 import { getContributions, stats, toWeeks } from "@/lib/github-contributions";
 
 export default async function GithubGraph({ className }: { className?: string }) {
+  if (!Data.links.github) return null;
   const username = Data.links.github.split("/").filter(Boolean).pop() ?? "";
   const data = await getContributions(username);
   if (!data) return null;

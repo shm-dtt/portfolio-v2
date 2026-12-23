@@ -20,11 +20,9 @@ const nextConfig: NextConfig = {
   },
   redirects: async () => {
     return [
-      {
-        source: "/resume",
-        destination: Data.links.resume,
-        permanent: true,
-      },
+      ...(Data.links.resume
+        ? [{ source: "/resume", destination: Data.links.resume, permanent: true }]
+        : []),
       {
         // Browsers handle HTTP redirects to mailto: inconsistently, so send
         // people to the contact links in the footer instead.

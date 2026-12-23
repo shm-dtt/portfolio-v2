@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { orderedProjects, projects, type Project } from "@/lib/siteConfig";
 import { cn } from "@/lib/utils";
+import Favicon from "@/components/ui/favicon";
 
 /**
  * Widen some cells from 1 to 2 columns so a run of cells fills whole rows of
@@ -63,8 +64,7 @@ export function ProjectCard({
       target="_blank"
       rel="noopener noreferrer"
       className={cn(
-        "group relative flex h-full w-full flex-col justify-between gap-6 overflow-hidden border border-neutral-300 bg-white/60 p-4 sm:p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600/40 hover:bg-white hover:shadow-[0_8px_30px_-12px_rgba(37,99,235,0.25)]",
-        featured && "sm:p-6",
+        "group relative flex h-full w-full flex-col justify-between gap-6 overflow-hidden border border-neutral-300 bg-white/60 p-4 sm:p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-600/40 hover:bg-white hover:shadow-[0_8px_30px_-12px_rgba(37,99,235,0.25)]",
         className,
       )}
     >
@@ -76,9 +76,8 @@ export function ProjectCard({
       )}
       <div className="relative flex flex-col gap-2">
         <div className="flex items-start justify-between gap-3">
-          <h3
-            className="font-display text-2xl font-normal leading-tight text-neutral-900 transition-colors group-hover:text-blue-600"
-          >
+          <h3 className="flex items-center gap-2.5 font-display text-2xl font-normal leading-tight text-neutral-900 transition-colors group-hover:text-blue-600">
+            <Favicon href={project.link} className="h-6 w-6" />
             {project.name}
           </h3>
           <ArrowUpRight className="mt-1 h-5 w-5 shrink-0 text-neutral-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600" />

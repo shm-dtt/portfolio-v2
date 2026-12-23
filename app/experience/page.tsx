@@ -2,8 +2,12 @@ import Section from "@/components/ui/section";
 import Card from "@/components/ui/experience-card";
 import { experience } from "@/lib/siteConfig";
 import { Metadata } from "next";
-import Link from "next/link";
-import { ChevronLeft } from "lucide-react";
+import PageTitle from "@/components/ui/page-title";
+import Count from "@/components/ui/count";
+import { experienceTotalLabel } from "@/lib/experience-duration";
+
+// Re-render daily so a "Present" role's total keeps counting up.
+export const revalidate = 86400;
 
 export const metadata: Metadata = {
   title: "Experience - Soham Dutta",
@@ -12,21 +16,15 @@ export const metadata: Metadata = {
 
 const Experience: React.FC = () => {
   return (
-    <Section className="flex flex-col py-12">
-      <Link
-        href="/"
-        className="flex w-fit items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
-      >
-        <ChevronLeft size={16} /> Back
-      </Link>
-      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-8">
+    // Bento like home: header tile, then one tile per role, same gaps.
+    <Section className="flex flex-col gap-3 py-3">
+      <PageTitle description={metadata.description as string}>
         Experience
-      </h1>
-      <div>
-        {experience.map((exp, i) => (
-          <Card key={`p_${i}`} i={i} {...exp} />
-        ))}
-      </div>
+        <Count n={experienceTotalLabel(experience)} />
+      </PageTitle>
+      {experience.map((exp, i) => (
+        <Card key={`p_${i}`} i={i} {...exp} />
+      ))}
     </Section>
   );
 };

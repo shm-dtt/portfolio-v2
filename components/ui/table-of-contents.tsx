@@ -32,14 +32,10 @@ function flattenToc(toc: TocEntry[], level = 1): TocItem[] {
   return items;
 }
 
-export default function FloatingTocButton({
-  toc: rawToc,
-}: {
-  toc: TocEntry[];
-}) {
+/** Flattened TOC plus the id of the heading currently in view. */
+function useToc(rawToc: TocEntry[]) {
   const toc = useMemo(() => flattenToc(rawToc ?? []), [rawToc]);
   const [activeId, setActiveId] = useState<string>("");
-  const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
     if (toc.length === 0) return;
@@ -64,23 +60,74 @@ export default function FloatingTocButton({
     return () => observer.disconnect();
   }, [toc]);
 
-  const handleClick = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-      setIsOpen(false);
-    }
-  };
+  return { toc, activeId };
+}
 
-  // Helper function to get indentation style based on level
-  const getIndentationStyle = (level: number) => ({
-    marginLeft: `${(level - 1) * 16}px`,
-  });
+function scrollToHeading(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+// Indent nested headings
+const getIndentationStyle = (level: number) => ({
+  marginLeft: `${(level - 1) * 16}px`,
+});
+
+/**
+ * lg and up: the post's contents as a sticky bento tile beside the article,
+ * with the heading in view highlighted.
+ */
+export function TocSidebar({ toc: rawToc }: { toc: TocEntry[] }) {
+  const { toc, activeId } = useToc(rawToc);
+  if (toc.length === 0) return null;
+
+  return (
+    <nav
+      aria-label="On this page"
+      className="sticky top-3 hidden max-h-[calc(100vh-1.5rem)] self-start overflow-y-auto pt-8 pb-5 lg:block"
+    >
+      <p className="mb-3 text-[11px] uppercase tracking-[0.14em] text-neutral-500">
+        On this page
+      </p>
+      <ul className="flex flex-col border-l border-neutral-300">
+        {toc.map((item) => (
+          <li key={item.id}>
+            <button
+              onClick={() => scrollToHeading(item.id)}
+              style={{ paddingLeft: `${12 + (item.level - 1) * 12}px` }}
+              className={cn(
+                "-ml-px block w-full border-l py-1.5 pr-2 text-left text-sm transition-colors",
+                activeId === item.id
+                  ? "border-blue-600 text-neutral-900"
+                  : "border-transparent text-neutral-500 hover:text-neutral-900",
+              )}
+            >
+              {item.text}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/** Below lg: floating button that opens the contents as a panel. */
+export default function FloatingTocButton({
+  toc: rawToc,
+}: {
+  toc: TocEntry[];
+}) {
+  const { toc, activeId } = useToc(rawToc);
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleClick = (id: string) => {
+    scrollToHeading(id);
+    setIsOpen(false);
+  };
 
   if (toc.length === 0) return null;
 
   return (
-    <>
+    <div className="lg:hidden">
       {isOpen && (
         <div
           className="fixed inset-0 bg-neutral-900/10 backdrop-blur-sm z-40"
@@ -146,6 +193,6 @@ export default function FloatingTocButton({
       >
         {isOpen ? <X size={20} /> : <List size={20} />}
       </button>
-    </>
+    </div>
   );
 }

@@ -21,7 +21,7 @@ export default function LocalTime() {
   }, []);
 
   return (
-    <time className="font-display text-4xl leading-none tabular-nums text-neutral-900">
+    <time className="font-display text-3xl leading-none tabular-nums text-neutral-900">
       {now ?? "--:--"}
     </time>
   );

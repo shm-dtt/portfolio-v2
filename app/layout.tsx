@@ -6,7 +6,6 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Section from "@/components/ui/section";
-import Divider from "@/components/ui/divider";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
 import { Data, siteUrl } from "@/lib/siteConfig";
 const dm_sans = DM_Sans({
@@ -42,13 +41,13 @@ export default function RootLayout({
         className={`${dm_sans.className} ${instrumentSerif.variable} md:text-base text-sm text-neutral-800`}
       >
         <div className="group/page relative isolate mx-auto flex min-h-screen max-w-5xl flex-col border-x border-neutral-300">
-          <Section className="py-6">
+          {/* The nav is the first bento tile on every page (see Navbar.tsx). */}
+          <Section className="pt-3">
             <Navbar />
           </Section>
-          <Divider />
           {children}
-          <Divider />
-          <Section className="flex-1 py-6">
+          {/* The footer is the last block; mt-auto keeps it at the bottom of short pages. */}
+          <Section className="mt-auto pb-3">
             <Footer />
           </Section>
         </div>

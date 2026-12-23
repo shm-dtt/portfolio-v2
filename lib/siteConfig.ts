@@ -1,22 +1,50 @@
-export const Data = {
+/**
+ * Every link except `portfolio` is optional: comment one out and whatever shows
+ * it disappears too (social links, Resume tile, Contributions graph,
+ * footer "last updated").
+ */
+type SiteData = {
+  version: string;
+  firstName: string;
+  lastName: string;
+  fullName: string;
+  year: number;
+  currentCompany: string;
+  currentCompanyLink: string;
+  position: string;
+  location: string;
+  email?: string;
+  links: {
+    portfolio: string;
+    twitter?: string;
+    linkedin?: string;
+    github?: string;
+    resume?: string;
+    /** This site's GitHub repo; powers "last updated" in the footer. */
+    source?: string;
+  };
+};
+
+export const Data: SiteData = {
   version: "v4",
   firstName: "Soham",
   lastName: "Dutta",
   fullName: "Soham Dutta",
   year: new Date().getFullYear(),
   currentCompany: "Albertsons",
-  currentCompanyLink: "https://www.albertsons.com/",
+  currentCompanyLink: "https://www.albertsonscompanies.com/about-aci/overview/default.aspx",
   position: "Software Engineer",
   location: "Bengaluru, India",
   email: "mailto:sohamdutta2001@gmail.com",
   links: {
     // Canonical host: the bare domain redirects to www.
     portfolio: "https://www.sohamdutta.in",
-    twitter: "https://twitter.com/shm_dtt",
+    // twitter: "https://twitter.com/shm_dtt",
     linkedin: "https://www.linkedin.com/in/shm-dtt",
     github: "https://github.com/shm-dtt",
     resume:
       "https://drive.google.com/file/d/1qAFE4F0gICqyKKE63k_3b8sDt-m6ySGH/view?usp=drive_link",
+    source: "https://github.com/shm-dtt/portfolio-v2",
   },
 };
 
@@ -135,8 +163,8 @@ export const orderedProjects = [...projects].sort(
 
 export const experience = [
   {
-    company: "Albertsons Companies India",
-    link: "https://albertsonscompanies.com/",
+    company: "Albertsons",
+    link: "https://www.albertsonscompanies.com/about-aci/overview/default.aspx",
     logo: "/images/aci_logo.png",
     position: "Software Engineer",
     duration: "Jan 2026 - Present",

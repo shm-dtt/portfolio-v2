@@ -1,77 +1,93 @@
 "use client";
 import { Data } from "@/lib/siteConfig";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight } from "lucide-react";
-import { HoverButton } from "../ui/hover-button";
 
-interface NavItem {
-  label: string;
-  href: string;
-  isExternal?: boolean;
-}
-
-const navItems: NavItem[] = [
+const items = [
   { label: "Experience", href: "/experience" },
   { label: "Projects", href: "/projects" },
-  { label: "Blog", href: "/blog" },
-  { label: "Resume", href: Data.links.resume, isExternal: true },
-];
+  { label: "Blogs", href: "/blog" },
+] as const;
 
-const Navbar: React.FC = () => {
+/**
+ * Navigation as a full-width bento tile at the top of every page, built from
+ * the site's own pieces rather than a generic tab bar, and the same at every
+ * size: a logo cell (home), then one cell per section, each like a tiny tile:
+ * - an index ("01") in the small-caps tile-label style;
+ * - a square marker, as on the experience timeline: filled blue for the page
+ *   you're on, hollow otherwise;
+ * - the section name in the display serif, like the page titles;
+ * - the current section is shaded with the fading hatch used for "featured"
+ *   and "current" things elsewhere.
+ */
+export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
   return (
-    <div className="flex items-center justify-between gap-4">
-      <Link
-        href="/"
-        aria-label={`${Data.fullName}, home`}
-        aria-current={isHome ? "page" : undefined}
-        className="group flex items-center gap-2.5"
-      >
-        <Image
-          src="/favicon.ico"
-          alt=""
-          width={32}
-          height={32}
-          unoptimized
-          preload
-          className="h-8 w-8 transition-transform duration-700 ease-out group-hover:rotate-90"
-        />
-      </Link>
-
-      <nav
-        className="flex items-center gap-x-4 text-sm leading-6 md:text-base"
-        aria-label="Main"
-      >
-        {/* On home the Resume tile covers this link, so drop it there. */}
-        {navItems
-          .filter((item) => !(isHome && item.href === Data.links.resume))
-          .map((item) => {
-            const active = !item.isExternal && pathname.startsWith(item.href);
-            return (
+    <nav aria-label="Main" className="border border-neutral-300 bg-white">
+      <ul className="flex divide-x divide-neutral-300">
+        <li className="w-14 shrink-0 sm:w-20">
+          <Link
+            href="/"
+            aria-label={`${Data.fullName}, home`}
+            aria-current={isHome ? "page" : undefined}
+            className="group flex h-full items-center justify-center py-4"
+          >
+            <Image
+              src="/favicon.ico"
+              alt=""
+              width={28}
+              height={28}
+              unoptimized
+              preload
+              className="h-6 w-6 transition-transform duration-700 ease-out group-hover:rotate-90 sm:h-7 sm:w-7"
+            />
+          </Link>
+        </li>
+        {items.map((item, i) => {
+          const active = pathname.startsWith(item.href);
+          return (
+            <li key={item.href} className="min-w-0 flex-1">
               <Link
-                key={item.label}
                 href={item.href}
-                target={item.isExternal ? "_blank" : undefined}
-                rel={item.isExternal ? "noopener noreferrer" : undefined}
                 aria-current={active ? "page" : undefined}
-                className={`flex items-center transition-colors hover:text-neutral-900 ${
-                  active ? "text-neutral-900" : "text-neutral-500"
-                }`}
+                className="group relative flex h-full flex-col justify-between gap-3 overflow-hidden px-3 py-3 sm:gap-4 sm:px-6 sm:py-4"
               >
-                <HoverButton text={item.label} />
-                {item.isExternal && (
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+                {active && (
+                  <span
+                    aria-hidden
+                    className="hatch pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]"
+                  />
                 )}
+                <span aria-hidden className="relative flex items-center justify-between">
+                  <span className="text-[10px] tracking-[0.14em] text-neutral-400 tabular-nums sm:text-[11px]">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span
+                    className={cn(
+                      "h-2 w-2 border transition-colors",
+                      active
+                        ? "border-blue-600 bg-blue-600"
+                        : "border-neutral-400 bg-white group-hover:border-blue-600",
+                    )}
+                  />
+                </span>
+                <span
+                  className={cn(
+                    "relative -my-1 truncate py-1 font-display text-lg leading-tight transition-colors group-hover:text-blue-600 sm:text-2xl",
+                    active ? "text-neutral-900" : "text-neutral-500",
+                  )}
+                >
+                  {item.label}
+                </span>
               </Link>
-            );
-          })}
-      </nav>
-    </div>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
-};
-
-export default Navbar;
+}

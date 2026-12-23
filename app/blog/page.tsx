@@ -5,7 +5,7 @@ import { posts } from "#site/content";
 import { isWithinOneWeek, sortPosts } from "@/lib/utils";
 import Count from "@/components/ui/count";
 import { Metadata } from "next";
-import { ChevronLeft } from "lucide-react";
+import PageTitle from "@/components/ui/page-title";
 
 export const revalidate = 10800; // 3 hours
 
@@ -42,25 +42,20 @@ export default async function Blog() {
     .sort((a, b) => b - a);
 
   return (
-    <Section className="py-12">
-      <Link
-        href="/"
-        className="flex w-fit items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
-      >
-        <ChevronLeft size={16} /> Back
-      </Link>
-      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-8">
+    // Bento like home: header tile, then one tile per year, same gaps.
+    <Section className="flex flex-col gap-3 py-3">
+      <PageTitle description={metadata.description as string}>
         Blogs
         <Count n={sortedPosts.length} />
-      </h1>
-      {/* Full-width list: year in a left column (above the list on phones), then
-          title + description with the date on the right. */}
-      <div className="group/list flex flex-col">
+      </PageTitle>
+      {/* One tile per year: year in a left column (above the list on phones),
+          then title + description with the date on the right. */}
+      <div className="group/list flex flex-col gap-3">
         {sortedYears.map((year) => (
           <section
             key={year}
             aria-label={String(year)}
-            className="grid grid-cols-1 gap-2 border-t border-neutral-300 py-4 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
+            className="grid grid-cols-1 gap-2 border border-neutral-300 bg-white px-4 py-1 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:px-6 sm:py-3"
           >
             <h2 className="pt-3 font-display text-2xl leading-none text-neutral-500 tabular-nums sm:sticky sm:top-6 sm:self-start">
               {year}

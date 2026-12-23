@@ -25,15 +25,23 @@ const Card: React.FC<CardProps> = ({
 }) => {
   const isCurrentRole = i === 0;
 
-  // md+: two columns. Left (sticky while you scroll the role): logo, title,
-  // company, dates. Right: bullets and tech, at a comfortable line length.
-  // Phones: the same content stacked.
+  // A bento tile per role. md+: two columns. Left (sticky while you scroll the
+  // role): logo, title, company, dates. Right: bullets and tech, at a
+  // comfortable line length. Phones: the same content stacked. The current
+  // role gets the same fading hatch as the intro and featured project tiles,
+  // plus a blue top edge (like the active nav tab) to mark it as ongoing.
   return (
     <section
       aria-label={`${position}, ${company}`}
-      className="grid grid-cols-1 gap-4 border-t border-neutral-300 py-8 first:border-t-0 first:pt-2 md:grid-cols-[14rem_1fr] md:gap-8 lg:grid-cols-[17rem_1fr]"
+      className={`relative grid grid-cols-1 gap-4 overflow-clip border border-neutral-300 p-4 sm:p-6 md:grid-cols-[14rem_1fr] md:gap-8 lg:grid-cols-[17rem_1fr] bg-white ${isCurrentRole ? "border-t-2 border-t-blue-600" : ""}`}
     >
-      <div className="flex items-center gap-3 md:sticky md:top-6 md:flex-col md:items-start md:self-start">
+      {isCurrentRole && (
+        <div
+          aria-hidden
+          className="hatch pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]"
+        />
+      )}
+      <div className="relative flex items-center gap-3 md:sticky md:top-6 md:flex-col md:items-start md:self-start">
         <Image
           src={logo}
           alt={company}
@@ -55,17 +63,11 @@ const Card: React.FC<CardProps> = ({
           <span className="text-neutral-600">{company}</span>
           <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
             <p className="text-sm text-neutral-500 tabular-nums">{duration}</p>
-            {isCurrentRole && (
-              <span className="inline-flex items-center gap-1.5 border border-emerald-600/20 bg-emerald-100 px-2 py-0.5 text-xs font-medium leading-none text-emerald-700">
-                <span aria-hidden className="h-1.5 w-1.5 bg-emerald-600" />
-                Working
-              </span>
-            )}
           </div>
         </div>
       </div>
 
-      <div className="flex min-w-0 flex-col gap-5">
+      <div className="relative flex min-w-0 flex-col gap-5">
         {description.length > 0 && (
           <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-neutral-600 marker:text-neutral-400 text-pretty">
             {description.map((item, index) => (
