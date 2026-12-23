@@ -42,7 +42,7 @@ export default async function Blog() {
     .sort((a, b) => b - a);
 
   return (
-    <Section className="py-12 group">
+    <Section className="py-12">
       <Link
         href="/"
         className="flex w-fit items-center gap-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
@@ -53,46 +53,63 @@ export default async function Blog() {
         Blogs
         <Count n={sortedPosts.length} />
       </h1>
-      {sortedYears.map((year) => (
-        <div key={year} className="flex items-start my-6 first:mt-0 last:mb-0">
-          <div className="w-1/6 shrink-0 text-neutral-500 tabular-nums">{year}</div>
+      {/* Full-width list: year in a left column (above the list on phones), then
+          title + description with the date on the right. */}
+      <div className="group/list flex flex-col">
+        {sortedYears.map((year) => (
+          <section
+            key={year}
+            aria-label={String(year)}
+            className="grid grid-cols-1 gap-2 border-t border-neutral-300 py-4 first:border-t-0 first:pt-0 sm:grid-cols-[9rem_1fr] sm:gap-6"
+          >
+            <h2 className="pt-3 font-display text-2xl leading-none text-neutral-500 tabular-nums sm:sticky sm:top-6 sm:self-start">
+              {year}
+            </h2>
 
-          <div className="space-y-3 w-full min-w-0">
-            {groupedPosts[year].map((post) => {
-              const formattedDate = new Date(post.date).toLocaleDateString(
-                "en-IN",
-                { day: "2-digit", month: "short" }
-              );
+            <ul className="min-w-0">
+              {groupedPosts[year].map((post) => {
+                const formattedDate = new Date(post.date).toLocaleDateString(
+                  "en-IN",
+                  { day: "2-digit", month: "short" }
+                );
+                const showNewBadge = isWithinOneWeek(post.date);
 
-              const showNewBadge = isWithinOneWeek(post.date);
-
-              return (
-                <div key={post.slug} className="w-full">
-                  <Link
-                    href={`/${post.slug}`}
-                    className="flex items-baseline justify-between gap-4 text-neutral-900 group-hover:text-neutral-500 hover:text-neutral-900 transition-colors duration-200"
+                return (
+                  <li
+                    key={post.slug}
+                    className="border-t border-neutral-200 first:border-t-0"
                   >
-                    <span className="flex-1 min-w-0 text-pretty">
-                      {post.title}
-                      {showNewBadge && (
-                        <span className="border border-blue-600/20 bg-blue-100 text-blue-700 text-xs py-0.5 px-2 ml-2">
-                          NEW
+                    <Link
+                      href={`/${post.slug}`}
+                      className="group flex items-baseline justify-between gap-6 py-3 transition-colors duration-200"
+                    >
+                      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                        <span className="text-pretty text-neutral-900 transition-colors group-has-[a:hover]/list:text-neutral-400 group-hover:!text-blue-600">
+                          {post.title}
+                          {showNewBadge && (
+                            <span className="border border-blue-600/20 bg-blue-100 text-blue-700 text-xs py-0.5 px-2 ml-2">
+                              NEW
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
+                        {post.description && (
+                          <span className="text-pretty text-sm text-neutral-500">
+                            {post.description}
+                          </span>
+                        )}
+                      </span>
 
-                    <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
-                      {formattedDate}
-                    </span>
-                  </Link>
-
-                  <div className="border-t w-full border-neutral-200 mt-3"></div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      ))}
+                      <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
+                        {formattedDate}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
     </Section>
   );
 }

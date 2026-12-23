@@ -25,8 +25,8 @@ export const siteUrl = (
   process.env.NEXT_PUBLIC_APP_URL ?? Data.links.portfolio
 ).replace(/\/$/, "");
 
-// Set `pinned: true` on a project to keep it in the home page grid.
-// Pinned projects are shown first (in array order), then the rest fill any remaining slots.
+// Set `pinned: true` on a project to show it on the home page. Every pinned project is
+// shown (in array order); if fewer than two are pinned, unpinned ones fill in.
 export type Project = {
   name: string;
   year: number;

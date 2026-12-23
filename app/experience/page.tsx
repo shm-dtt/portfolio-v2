@@ -19,7 +19,7 @@ const Experience: React.FC = () => {
       >
         <ChevronLeft size={16} /> Back
       </Link>
-      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-2">
+      <h1 className="font-display text-4xl md:text-5xl font-normal tracking-tight text-neutral-900 mt-6 mb-8">
         Experience
       </h1>
       <div>

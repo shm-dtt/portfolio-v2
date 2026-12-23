@@ -1,13 +1,10 @@
 import { Data } from "@/lib/siteConfig";
-import Section from "@/components/ui/section";
-import Divider from "@/components/ui/divider";
-import SectionHeading from "@/components/ui/section-heading";
-import Count from "@/components/ui/count";
+import { Tile, TileHeading } from "@/components/ui/bento";
 import { GitHub } from "@/components/icons/IconLibrary";
 import Wave from "@/components/ui/contrib/wave";
 import { getContributions, stats, toWeeks } from "@/lib/github-contributions";
 
-export default async function GithubGraph() {
+export default async function GithubGraph({ className }: { className?: string }) {
   const username = Data.links.github.split("/").filter(Boolean).pop() ?? "";
   const data = await getContributions(username);
   if (!data) return null;
@@ -21,14 +18,11 @@ export default async function GithubGraph() {
   ];
 
   return (
-    <>
-      <Divider />
-      <Section className="py-12" aria-labelledby="home-github">
-        <div className="mb-6 flex items-baseline justify-between gap-4">
-          <SectionHeading id="home-github">
-            Contributions
-            <Count n={data.total} />
-          </SectionHeading>
+    <Tile className={className} aria-labelledby="home-github">
+      <TileHeading
+        id="home-github"
+        count={data.total}
+        aside={
           <a
             href={Data.links.github}
             target="_blank"
@@ -38,19 +32,23 @@ export default async function GithubGraph() {
           >
             <GitHub className="h-5 w-5" />
           </a>
-        </div>
+        }
+      >
+        Contributions
+      </TileHeading>
+      <div className="mb-6">
         <Wave days={data.days} />
-        <dl className="mt-6 grid grid-cols-3 border-t border-neutral-200">
-          {items.map((s) => (
-            <div key={s.label} className="pt-3">
-              <dt className="text-xs text-neutral-500">{s.label}</dt>
-              <dd className="font-display text-xl text-neutral-900 tabular-nums">
-                {s.value}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </Section>
-    </>
+      </div>
+      <dl className="mt-auto grid grid-cols-3 border-t border-neutral-200">
+        {items.map((s) => (
+          <div key={s.label} className="pt-3">
+            <dt className="text-xs text-neutral-500">{s.label}</dt>
+            <dd className="font-display text-xl text-neutral-900 tabular-nums">
+              {s.value}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Tile>
   );
 }

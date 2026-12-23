@@ -82,7 +82,7 @@ export default async function PostPage({ params }: PostPageProps) {
   }
   return (
     <>
-    <Section className="flex flex-col w-full h-full py-12 prose prose-neutral">
+    <Section className="mx-auto flex flex-col w-full max-w-2xl h-full py-12 prose prose-neutral">
       <Link
         href="/blog"
         className="mb-8 mt-0 flex flex-row text-sm items-center gap-2 text-neutral-500 hover:text-neutral-900 no-underline"

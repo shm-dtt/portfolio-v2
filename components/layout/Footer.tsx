@@ -28,7 +28,7 @@ export default function Footer() {
 
   return (
     <footer id="contact" className="flex flex-col justify-center gap-4">
-      <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs" aria-label="Social">
+      <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs group-has-[[data-bento]]/page:hidden" aria-label="Social">
         {socialLinks.map((platform) => (
           <Link
             key={platform.name}

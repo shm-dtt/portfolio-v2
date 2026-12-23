@@ -41,7 +41,7 @@ export default function RootLayout({
       <body
         className={`${dm_sans.className} ${instrumentSerif.variable} md:text-base text-sm text-neutral-800`}
       >
-        <div className="relative isolate mx-auto flex min-h-screen max-w-2xl flex-col border-x border-neutral-300">
+        <div className="group/page relative isolate mx-auto flex min-h-screen max-w-5xl flex-col border-x border-neutral-300">
           <Section className="py-6">
             <Navbar />
           </Section>
