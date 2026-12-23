@@ -6,6 +6,7 @@ import Count from "@/components/ui/count";
 import { experience, projects } from "@/lib/siteConfig";
 import { sortPosts } from "@/lib/utils";
 import ProjectBento from "@/components/ui/project-bento";
+import SectionHeading from "@/components/ui/section-heading";
 import Section from "@/components/ui/section";
 import Divider from "@/components/ui/divider";
 import GithubGraph from "@/components/ui/github-graph";
@@ -18,14 +19,11 @@ export default function HomeSections() {
     <>
       <Divider />
       <Section className="py-12" aria-labelledby="home-experience">
-        <h2
-          id="home-experience"
-          className="font-display text-2xl text-neutral-900 font-normal mb-6"
-        >
+        <SectionHeading id="home-experience" className="mb-6">
           Experience
-        </h2>
+        </SectionHeading>
         <ol className="relative flex flex-col gap-6 border-l border-neutral-300 ml-5">
-          {experience.map((exp, i) => (
+          {experience.slice(0, 2).map((exp, i) => (
             <li key={`${exp.company}-${exp.position}-${i}`} className="relative pl-8">
               <span
                 aria-hidden
@@ -66,7 +64,7 @@ export default function HomeSections() {
           href="/experience"
           className="group mt-6 inline-flex items-center gap-1 text-sm text-neutral-600 transition-colors hover:text-blue-600"
         >
-          View Details
+          View All
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
         </Link>
       </Section>
@@ -75,13 +73,10 @@ export default function HomeSections() {
 
       <Divider />
       <Section className="py-12" aria-labelledby="home-projects">
-        <h2
-          id="home-projects"
-          className="font-display text-2xl text-neutral-900 font-normal mb-4"
-        >
+        <SectionHeading id="home-projects" className="mb-6">
           Projects
           <Count n={projects.length} />
-        </h2>
+        </SectionHeading>
         <ProjectBento limit={4} />
         <Link
           href="/projects"
@@ -94,13 +89,10 @@ export default function HomeSections() {
 
       <Divider />
       <Section className="py-12" aria-labelledby="home-blogs">
-        <h2
-          id="home-blogs"
-          className="font-display text-2xl text-neutral-900 font-normal mb-4"
-        >
+        <SectionHeading id="home-blogs" className="mb-6">
           Blogs
           <Count n={allBlogs.length} />
-        </h2>
+        </SectionHeading>
         <ul className="flex flex-col group/list">
           {blogs.map((post) => (
             <li key={post.slug} className="border-b border-neutral-200 last:border-b-0">

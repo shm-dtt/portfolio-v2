@@ -127,8 +127,6 @@ export const orderedProjects = [...projects].sort(
   (a, b) => Number(!!b.pinned) - Number(!!a.pinned),
 );
 
-export const BUILDING = projects.find((p) => p.name === "Wallendar")!;
-
 export const experience = [
   {
     company: "Albertsons Companies India",
@@ -181,17 +179,17 @@ export const experience = [
       "Bootstrap",
     ],
   },
-  {
-    company: "MLSA KIIT",
-    link: "https://github.com/MLSAKIIT/MSC-Codeportal",
-    logo: "https://github.com/MLSAKIIT.png",
-    position: "Project Wing Member",
-    duration: "Oct 2021 - Dec 2022",
-    description: [
-      "Qode is an online code editor with 450 DSA tracker with multiple language support and progress tracking.",
-      "Designed the UI and built a complete web app with online compiler and user registration.",
-      "Learned about Javascript, ReactJS, Bootstrap, JSON and implemented it.",
-    ],
-    techUsed: ["React", "JavaScript", "Bootstrap"],
-  },
+  // {
+  //   company: "MLSA KIIT",
+  //   link: "https://github.com/MLSAKIIT/MSC-Codeportal",
+  //   logo: "https://github.com/MLSAKIIT.png",
+  //   position: "Project Wing Member",
+  //   duration: "Oct 2021 - Dec 2022",
+  //   description: [
+  //     "Qode is an online code editor with 450 DSA tracker with multiple language support and progress tracking.",
+  //     "Designed the UI and built a complete web app with online compiler and user registration.",
+  //     "Learned about Javascript, ReactJS, Bootstrap, JSON and implemented it.",
+  //   ],
+  //   techUsed: ["React", "JavaScript", "Bootstrap"],
+  // },
 ];

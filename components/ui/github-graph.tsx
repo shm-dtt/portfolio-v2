@@ -1,6 +1,9 @@
 import { Data } from "@/lib/siteConfig";
 import Section from "@/components/ui/section";
 import Divider from "@/components/ui/divider";
+import SectionHeading from "@/components/ui/section-heading";
+import Count from "@/components/ui/count";
+import { GitHub } from "@/components/icons/IconLibrary";
 import Wave from "@/components/ui/contrib/wave";
 import { getContributions, stats, toWeeks } from "@/lib/github-contributions";
 
@@ -22,19 +25,18 @@ export default async function GithubGraph() {
       <Divider />
       <Section className="py-12" aria-labelledby="home-github">
         <div className="mb-6 flex items-baseline justify-between gap-4">
-          <h2
-            id="home-github"
-            className="font-display text-2xl text-neutral-900 font-normal"
-          >
+          <SectionHeading id="home-github">
             Contributions
-          </h2>
+            <Count n={data.total} />
+          </SectionHeading>
           <a
             href={Data.links.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-neutral-500 transition-colors hover:text-blue-600"
+            aria-label="GitHub profile"
+            className="text-neutral-500 transition-colors hover:text-blue-600"
           >
-            {data.total} in the last year
+            <GitHub className="h-5 w-5" />
           </a>
         </div>
         <Wave days={data.days} />

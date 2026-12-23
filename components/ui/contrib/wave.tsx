@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   fmtDate,
   monthTicks,
@@ -10,17 +10,41 @@ import {
 
 export default function Wave({ days }: { days: Day[] }) {
   const [active, setActive] = useState<number | null>(null);
+  const [w, setW] = useState(520);
+  const box = useRef<HTMLDivElement>(null);
+
+  // Render at the real pixel width so text/stroke sizes stay constant
+  // instead of shrinking with a scaled viewBox on small screens.
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const update = () => setW(Math.max(Math.round(el.clientWidth), 200));
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  // On touch, keep the tooltip after lift; dismiss when tapping elsewhere.
+  useEffect(() => {
+    const close = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" && !box.current?.contains(e.target as Node)) setActive(null);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, []);
 
   const weeks = toWeeks(days);
   const vals = weeks.map((w) => w.sum);
   const max = Math.max(...vals, 1);
-  const avg = vals.reduce((a, b) => a + b, 0) / vals.length;
 
-  const w = 520;
-  const h = 100;
-  const pad = 14;
+  const narrow = w < 480;
+  const h = Math.round(Math.min(Math.max(w * 0.36, 140), 200));
+  const pad = 18;
+  const fs = 10;
   const step = w / (vals.length - 1);
-  const y = (v: number) => pad + (1 - v / max) * (h - pad);
+  // sqrt scale keeps one huge week from flattening everything else
+  const y = (v: number) => pad + (1 - Math.sqrt(v / max)) * (h - pad);
   const pts = vals.map((v, i) => [i * step, y(v)] as const);
   const clamp = (n: number) => Math.min(Math.max(n, pad), h);
 
@@ -35,7 +59,14 @@ export default function Wave({ days }: { days: Day[] }) {
     } ${clamp(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
   }
   const area = `${d} L ${w} ${h} L 0 ${h} Z`;
-  const ticks = monthTicks(weeks);
+  const minGap = 38;
+  let lastX = -Infinity;
+  const ticks = monthTicks(weeks).filter((t) => {
+    const x = t.i * step;
+    if (x > w - 24 || x - lastX < minGap) return false;
+    lastX = x;
+    return true;
+  });
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -47,25 +78,24 @@ export default function Wave({ days }: { days: Day[] }) {
   const leftPct = active !== null ? (active * step) / w : 0;
 
   return (
-    <div className="relative">
+    <div ref={box} className="relative">
       <svg
-        viewBox={`0 0 ${w} ${h + 18}`}
+        viewBox={`0 0 ${w} ${h + 20}`}
         className="block w-full h-auto touch-pan-y"
         role="img"
         aria-label="Weekly contribution curve"
         onPointerMove={onMove}
         onPointerDown={onMove}
-        onPointerLeave={() => setActive(null)}
+        onPointerLeave={(e) => {
+          // touch fires pointerleave right after lift, which would hide the tooltip instantly
+          if (e.pointerType === "mouse") setActive(null);
+        }}
       >
         <path d={area} className="fill-blue-100" />
-        <line x1={0} x2={w} y1={y(avg)} y2={y(avg)} className="stroke-neutral-400" strokeWidth={0.75} strokeDasharray="3 3" />
-        <text x={w} y={y(avg) - 3} textAnchor="end" fontSize={8} className="fill-neutral-500">
-          avg {avg.toFixed(1)}/wk
-        </text>
-        <path d={d} fill="none" className="stroke-blue-600" strokeWidth={1.5} />
+        <path d={d} fill="none" className="stroke-blue-600" strokeWidth={narrow ? 1.5 : 2} strokeLinejoin="round" />
         <line x1={0} x2={w} y1={h + 0.5} y2={h + 0.5} className="stroke-neutral-300" />
         {ticks.map((t) => (
-          <text key={`${t.i}-${t.text}`} x={t.i * step} y={h + 12} fontSize={8} className="fill-neutral-500">
+          <text key={`${t.i}-${t.text}`} x={t.i * step} y={h + 15} fontSize={fs} className="fill-neutral-500">
             {t.text}
           </text>
         ))}

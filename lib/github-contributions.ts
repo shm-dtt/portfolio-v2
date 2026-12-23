@@ -58,30 +58,6 @@ export function monthTicks(weeks: Week[]) {
   return ticks;
 }
 
-export function monthTotals(days: Day[]) {
-  const map = new Map<string, { label: string; short: string; sum: number }>();
-  for (const d of days) {
-    const key = d.date.slice(0, 7);
-    const dt = utc(d.date);
-    const m = map.get(key) ?? {
-      label: dt.toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }),
-      short: dt.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
-      sum: 0,
-    };
-    m.sum += d.count;
-    map.set(key, m);
-  }
-  return [...map.entries()].map(([key, v]) => ({ key, ...v }));
-}
-
-export function weekdayTotals(days: Day[]) {
-  const names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-  const sums = Array(7).fill(0) as number[];
-  for (const d of days) sums[utc(d.date).getUTCDay()] += d.count;
-  // Monday-first
-  return [1, 2, 3, 4, 5, 6, 0].map((i) => ({ name: names[i], sum: sums[i] }));
-}
-
 export function stats(days: Day[]) {
   let streak = 0;
   let longest = 0;

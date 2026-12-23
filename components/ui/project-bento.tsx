@@ -50,9 +50,7 @@ export default function ProjectBento({ limit }: { limit?: number }) {
               <div className="relative flex flex-col gap-2">
                 <div className="flex items-start justify-between gap-3">
                   <h3
-                    className={`font-display font-normal leading-tight text-neutral-900 transition-colors group-hover:text-blue-600 ${
-                      featured ? "text-4xl" : "text-2xl"
-                    }`}
+                    className="font-display text-2xl font-normal leading-tight text-neutral-900 transition-colors group-hover:text-blue-600"
                   >
                     {project.name}
                   </h3>

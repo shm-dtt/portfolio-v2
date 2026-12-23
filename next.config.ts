@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
     ];
   },
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
-  allowedDevOrigins: ["local-origin.dev", "*.local-origin.dev"],
+  allowedDevOrigins: ["local-origin.dev", "*.local-origin.dev", "192.168.1.9", "192.168.*.*"],
 };
 
 export default nextConfig;
