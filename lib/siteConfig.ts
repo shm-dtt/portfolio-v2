@@ -7,9 +7,11 @@ export const Data = {
   currentCompany: "Albertsons",
   currentCompanyLink: "https://www.albertsons.com/",
   position: "Software Engineer",
+  location: "Bengaluru, India",
   email: "mailto:sohamdutta2001@gmail.com",
   links: {
-    portfolio: "https://sohamdutta.in",
+    // Canonical host: the bare domain redirects to www.
+    portfolio: "https://www.sohamdutta.in",
     twitter: "https://twitter.com/shm_dtt",
     linkedin: "https://www.linkedin.com/in/shm-dtt",
     github: "https://github.com/shm-dtt",
@@ -17,6 +19,11 @@ export const Data = {
       "https://drive.google.com/file/d/1qAFE4F0gICqyKKE63k_3b8sDt-m6ySGH/view?usp=drive_link",
   },
 };
+
+/** Absolute site origin (no trailing slash), used for metadataBase, sitemap and robots. */
+export const siteUrl = (
+  process.env.NEXT_PUBLIC_APP_URL ?? Data.links.portfolio
+).replace(/\/$/, "");
 
 // Set `pinned: true` on a project to keep it in the home page grid.
 // Pinned projects are shown first (in array order), then the rest fill any remaining slots.
@@ -47,7 +54,6 @@ export const projects: Project[] = [
       "A Web-app to transform your images into calendar desktop wallpapers.",
     techUsed: ["NextJS", "Zustand", "shadcn/ui"],
     link: "https://wallendar.vercel.app/",
-    image: "/image.png",
   },
   {
     name: "KeyTones",

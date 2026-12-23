@@ -6,7 +6,7 @@
     "dev": "velite && concurrently \"next dev --turbopack\" \"velite --watch\"",
     "build": "velite --clean && next build --turbopack",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "pretty": "prettier --write \"./**/*.{js,jsx,mjs,cjs,ts,tsx,json,md,mdx}\""
   },
   "dependencies": {

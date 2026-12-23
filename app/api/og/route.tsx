@@ -51,7 +51,7 @@ export async function GET(req: NextRequest) {
           </div>
           <div tw="flex items-center w-full justify-end text-3xl">
             <div tw="flex ml-2">
-              {Data.links.portfolio.replace(/^https?:\/\//, "")}
+              {Data.links.portfolio.replace(/^https?:\/\/(www\.)?/, "")}
             </div>
           </div>
         </div>

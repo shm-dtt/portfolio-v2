@@ -7,16 +7,17 @@ import Link from "next/link";
 
 import "@/styles/mdx.css";
 import { HoverButton } from "@/components/ui/hover-button";
-import NotFound from "@/app/not-found";
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Data } from "@/lib/siteConfig";
 import ScrollToTop from "@/components/ui/scroll-to-top";
 import FloatingTocButton from "@/components/ui/table-of-contents";
 
+
 interface PostPageProps {
-  params: {
+  params: Promise<{
     slug: string[];
-  };
+  }>;
 }
 
 async function getPostFromParams(params: PostPageProps["params"]) {
@@ -68,9 +69,7 @@ export async function generateMetadata({
   };
 }
 
-export async function generateStaticParams(): Promise<
-  PostPageProps["params"][]
-> {
+export async function generateStaticParams(): Promise<{ slug: string[] }[]> {
   return posts.map((post) => ({
     slug: post.slugAsParams.split("/"),
   }));
@@ -79,7 +78,7 @@ export async function generateStaticParams(): Promise<
 export default async function PostPage({ params }: PostPageProps) {
   const post = await getPostFromParams(params);
   if (!post) {
-    return <NotFound homeLink="/blog" />;
+    notFound();
   }
   return (
     <>
@@ -109,7 +108,7 @@ export default async function PostPage({ params }: PostPageProps) {
       <MDXContent code={post.body || ""} components={{ HoverButton }} />
     </Section>
     <ScrollToTop/>
-    <FloatingTocButton slug={`blog/${post.slugAsParams}`} />
+    <FloatingTocButton toc={post.toc} />
     </>
   );
 }

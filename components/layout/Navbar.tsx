@@ -17,9 +17,9 @@ const Navbar: React.FC = () => {
 
   const navItems: NavItem[] = [
     { label: "Resume", href: Data.links.resume, isExternal: true },
-    { label: "Experience", href: "/experience", hidden: true },
-    { label: "Projects", href: "/projects", hidden: true },
-    { label: "Blog", href: "/blog", hidden: true },
+    { label: "Experience", href: "/experience" },
+    { label: "Projects", href: "/projects" },
+    { label: "Blog", href: "/blog" },
     { label: "About", href: "/", exactMatch: true },
   ];
 

@@ -26,9 +26,11 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // Browsers handle HTTP redirects to mailto: inconsistently, so send
+        // people to the contact links in the footer instead.
         source: "/contact",
-        destination: Data.email,
-        permanent: true,
+        destination: "/#contact",
+        permanent: false,
       },
     ];
   },

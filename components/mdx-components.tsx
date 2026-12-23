@@ -22,5 +22,8 @@ interface ExtendedMdxProps extends MdxProps {
 
 export function MDXContent({ code }: ExtendedMdxProps) {
   const Component = MDXComponents(code);
+  // Server component that renders once per request/build, so re-creating the
+  // compiled MDX component here can't cause state loss between re-renders.
+  // eslint-disable-next-line react-hooks/static-components
   return <Component components={components} />;
 }

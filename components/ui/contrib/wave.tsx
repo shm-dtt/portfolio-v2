@@ -60,13 +60,13 @@ export default function Wave({ days }: { days: Day[] }) {
   }
   const area = `${d} L ${w} ${h} L 0 ${h} Z`;
   const minGap = 38;
-  let lastX = -Infinity;
-  const ticks = monthTicks(weeks).filter((t) => {
+  const ticks: ReturnType<typeof monthTicks> = [];
+  for (const t of monthTicks(weeks)) {
     const x = t.i * step;
-    if (x > w - 24 || x - lastX < minGap) return false;
-    lastX = x;
-    return true;
-  });
+    const lastX = ticks.length ? ticks[ticks.length - 1].i * step : -Infinity;
+    if (x > w - 24 || x - lastX < minGap) continue;
+    ticks.push(t);
+  }
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();

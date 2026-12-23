@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# sohamdutta.in
 
-## Getting Started
+My personal site: about, experience, projects and a blog.
 
-First, run the development server:
+**Live:** [www.sohamdutta.in](https://www.sohamdutta.in)
+
+![Home page](.github/screenshot.png)
+
+## Stack
+
+- [Next.js 16](https://nextjs.org) (App Router, statically generated) + React 19 + TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com) with `@tailwindcss/typography` for blog posts
+- [Velite](https://velite.js.org) to turn MDX in `content/blog` into typed data, with `rehype-pretty-code` for syntax highlighting
+- `next/og` for per-post Open Graph images (`/api/og?title=…`)
+- GitHub contribution graph from [github-contributions-api](https://github-contributions-api.jogruber.de), revalidated every 12 hours
+- Hosted on Vercel, with Vercel Analytics and Speed Insights
+
+## Running locally
+
+Requires Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000, rebuilds MDX on change
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script          | What it does                                  |
+| --------------- | --------------------------------------------- |
+| `npm run dev`   | Velite in watch mode + Next.js dev server     |
+| `npm run build` | Clean Velite build, then a production build   |
+| `npm start`     | Serve the production build                    |
+| `npm run lint`  | ESLint (`eslint-config-next/core-web-vitals`) |
+| `npm run pretty`| Prettier across the repo                      |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Optional: set `NEXT_PUBLIC_APP_URL` to override the site URL used for metadata, the sitemap and robots.txt. It defaults to `Data.links.portfolio` in `lib/siteConfig.ts`.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Where things live
 
-## Learn More
+```
+app/                  routes (home, /experience, /projects, /blog, /api/og, sitemap, robots)
+components/           layout (navbar, footer) and UI pieces
+content/blog/*.mdx    blog posts
+lib/siteConfig.ts     name, links, experience and project data
+public/images/        logos and blog images
+```
 
-To learn more about Next.js, take a look at the following resources:
+### Editing content
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Profile, experience, projects:** edit `lib/siteConfig.ts`. Set `pinned: true` on a project to keep it on the home page.
+- **New blog post:** add `content/blog/<slug>.mdx` with this frontmatter:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+  ```mdx
+  ---
+  title: My post
+  description: One-line summary
+  date: 2026-01-31
+  published: true
+  ---
+  ```
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+  It appears at `/blog/<slug>` and is added to the sitemap automatically. Set `published: false` to hide it from listings.

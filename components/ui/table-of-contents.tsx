@@ -1,9 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { List, X } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { posts } from "#site/content";
+// Type-only import: the post data itself is passed in as a prop so that
+// the whole velite collection is not bundled into this client component.
+import type { Post } from "#site/content";
+
+type TocEntry = Post["toc"][number];
 
 interface TocItem {
   id: string;
@@ -12,7 +16,7 @@ interface TocItem {
 }
 
 // Recursively flatten toc data into TocItem[]
-function flattenToc(toc: any[], level = 1): TocItem[] {
+function flattenToc(toc: TocEntry[], level = 1): TocItem[] {
   let items: TocItem[] = [];
   toc.forEach((entry) => {
     const id = entry.url.replace(/^#/, "");
@@ -28,17 +32,17 @@ function flattenToc(toc: any[], level = 1): TocItem[] {
   return items;
 }
 
-export default function FloatingTocButton({ slug }: { slug: string }) {
-  const [toc, setToc] = useState<TocItem[]>([]);
+export default function FloatingTocButton({
+  toc: rawToc,
+}: {
+  toc: TocEntry[];
+}) {
+  const toc = useMemo(() => flattenToc(rawToc ?? []), [rawToc]);
   const [activeId, setActiveId] = useState<string>("");
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const post = posts.find((p) => p.slug === slug);
-    if (!post?.toc) return;
-
-    const tocItems = flattenToc(post.toc);
-    setToc(tocItems);
+    if (toc.length === 0) return;
 
     // Intersection observer for active heading
     const observer = new IntersectionObserver(
@@ -52,13 +56,13 @@ export default function FloatingTocButton({ slug }: { slug: string }) {
       { rootMargin: "-20% 0% -35% 0%", threshold: 0 }
     );
 
-    tocItems.forEach((item) => {
+    toc.forEach((item) => {
       const element = document.getElementById(item.id);
       if (element) observer.observe(element);
     });
 
     return () => observer.disconnect();
-  }, [slug]);
+  }, [toc]);
 
   const handleClick = (id: string) => {
     const el = document.getElementById(id);

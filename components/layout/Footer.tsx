@@ -1,5 +1,3 @@
-"use client";
-
 import { Data } from "@/lib/siteConfig";
 import Link from "next/link";
 import { Gmail, XformerlyTwitter, GitHub, LinkedIn } from "@/components/icons/IconLibrary";
@@ -29,7 +27,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="flex flex-col justify-center gap-4">
+    <footer id="contact" className="flex flex-col justify-center gap-4">
       <nav className="flex flex-wrap gap-x-4 gap-y-2 text-xs" aria-label="Social">
         {socialLinks.map((platform) => (
           <Link
