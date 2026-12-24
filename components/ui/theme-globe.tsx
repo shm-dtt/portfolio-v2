@@ -11,7 +11,7 @@ const city = Data.location.split(",")[0];
  * The Based in globe doubles as the theme switch. The site follows the sky
  * over the location on its own (dark after sunset); clicking the globe spins
  * it once around while the other theme sweeps out from it across the page.
- * The choice lasts until the page is reloaded (see lib/theme.ts).
+ * The choice is remembered for a day (see lib/theme.ts).
  *
  * The whole globe square is the hit area (no rounding): the globe fades out
  * toward its edge, so a round target would leave dead spots that still look

@@ -3,14 +3,15 @@
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { Data } from "@/lib/siteConfig";
-import { isNight, type Theme } from "@/lib/theme";
+import { isNight, THEME_COOKIE, THEME_COOKIE_MAX_AGE, type Theme } from "@/lib/theme";
 
 /**
  * Client side of lib/theme.ts. The pre-paint script has already set
  * <html data-theme>; this keeps it in step with the sky while the page is
  * open, applies the globe's manual switch, and lets components read the
- * current state. The manual choice lives in memory only: it survives
- * client-side navigation, and a refresh goes back to following the sky.
+ * current state. The manual choice is kept in a cookie for a day, so it
+ * survives reloads; when the cookie expires (even with the page open) the
+ * site goes back to following the sky.
  */
 
 export type ThemeState = {
@@ -24,11 +25,24 @@ export type ThemeState = {
 const [LAT, LNG] = Data.coordinates;
 const listeners = new Set<() => void>();
 let state: ThemeState | null = null;
-/** Manual choice from the globe, until the next page load. */
-let override: Theme | null = null;
+
+const COOKIE_RE = new RegExp(`(?:^|; )${THEME_COOKIE}=(light|dark)(?:;|$)`);
+
+/** Manual choice from the globe, if its cookie hasn't expired yet. */
+function readOverride(): Theme | null {
+  return (document.cookie.match(COOKIE_RE)?.[1] as Theme | undefined) ?? null;
+}
+
+/** Remember a manual choice for a day, or forget it (null). */
+function writeOverride(theme: Theme | null) {
+  const maxAge = theme ? THEME_COOKIE_MAX_AGE : 0;
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = `${THEME_COOKIE}=${theme ?? ""}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
+}
 
 function compute(): ThemeState {
   const night = isNight(LAT, LNG, Date.now());
+  const override = readOverride();
   const theme = override ?? (night ? "dark" : "light");
   return { theme, night, manual: override !== null };
 }
@@ -101,7 +115,7 @@ export function toggleTheme(origin?: { x: number; y: number }) {
   const theme: Theme = current.theme === "dark" ? "light" : "dark";
   const commit = () => {
     // Switching back to what the sky says is just following the sky again.
-    override = theme === (current.night ? "dark" : "light") ? null : theme;
+    writeOverride(theme === (current.night ? "dark" : "light") ? null : theme);
     flushSync(refresh);
   };
 

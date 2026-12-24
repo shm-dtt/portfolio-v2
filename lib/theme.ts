@@ -1,8 +1,9 @@
 /**
  * Light / dark theme that follows the sky over Data.coordinates: the site is
  * dark while the sun is down there. Clicking the Based in globe switches it
- * (see lib/use-theme.ts) until the next page load; a refresh always goes back
- * to following the sky, so nothing is stored.
+ * (see lib/use-theme.ts), and that choice is kept in a cookie for a day
+ * (THEME_COOKIE_MAX_AGE), across reloads; once it expires the site goes back
+ * to following the sky.
  *
  * `isNight` is inlined into a pre-paint <script> in the root layout via
  * Function.prototype.toString, so it must stay self-contained: no imports, no
@@ -10,6 +11,11 @@
  */
 
 export type Theme = "light" | "dark";
+
+/** Cookie holding a manual choice from the globe: "light" or "dark". */
+export const THEME_COOKIE = "theme";
+/** How long a manual choice lasts, in seconds (one day). */
+export const THEME_COOKIE_MAX_AGE = 60 * 60 * 24;
 
 /**
  * Whether the sun is below the horizon at [lat, lng] at `ms` (epoch millis).
@@ -31,7 +37,10 @@ export function isNight(lat: number, lng: number, ms: number): boolean {
   return alt < -0.833 * rad;
 }
 
-/** Runs in <head> before first paint, so the page never flashes the wrong theme. */
+/**
+ * Runs in <head> before first paint, so the page never flashes the wrong theme.
+ * A manual choice still in its cookie wins; otherwise follow the sky.
+ */
 export function themeScript(lat: number, lng: number) {
-  return `document.documentElement.dataset.theme=(${isNight})(${lat},${lng},Date.now())?"dark":"light"`;
+  return `document.documentElement.dataset.theme=(document.cookie.match(/(?:^|; )${THEME_COOKIE}=(light|dark)(?:;|$)/)||[])[1]||((${isNight})(${lat},${lng},Date.now())?"dark":"light")`;
 }
