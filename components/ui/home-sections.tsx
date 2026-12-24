@@ -14,6 +14,7 @@ import GithubGraph from "@/components/ui/github-graph";
 import Favicon from "@/components/ui/favicon";
 import LocalTime, { SkyIcon } from "@/components/ui/local-time";
 import ThemeGlobe from "@/components/ui/theme-globe";
+import TaglineFade from "@/components/ui/tagline-fade";
 import {
   React,
   Nextjs,
@@ -175,51 +176,37 @@ function IntroTile() {
 }
 
 /**
- * "<name> here, <random tagline>" from Data.taglines.
+ * "<name> here, <tagline>" from Data.taglines.
  *
- * The page is cached on the server, so the pick can't happen there (everyone
- * would get the same line until the cache refreshed). Instead every tagline is
- * rendered, a pre-paint script in the root layout sets <html data-tagline> to
- * a random index, and the CSS below hides all but that one: a new line on each
- * load, with no flash of a different one first. Without JS, the first shows.
+ * The page is cached on the server, so the first pick can't happen there
+ * (everyone would get the same line until the cache refreshed). A pre-paint
+ * script in the root layout sets <html data-tagline> to a random index and
+ * TaglineFade shows that one first, then fades through the rest (it also
+ * reserves the tallest line's height so nothing below moves).
  */
 function Greeting() {
   const lines = Data.taglines;
   if (lines.length === 0) return <>Hi, I&apos;m {Data.firstName}!</>;
-  const opt = (i: number) => `[data-tagline-option="${i}"]`;
-  const css = [
-    `html:not([data-tagline]) [data-tagline-option]:not(${opt(0)})`,
-    ...lines.map((_, i) => `html[data-tagline="${i}"] [data-tagline-option]:not(${opt(i)})`),
-  ].join(",");
-  return (
-    <>
-      {Data.firstName} here,{" "}
-      <em className="text-neutral-500">
-        {lines.map((line, i) => (
-          <span key={i} data-tagline-option={i}>
-            {line}
-          </span>
-        ))}
-      </em>
-      {lines.length > 1 && <style>{`${css}{display:none}`}</style>}
-    </>
-  );
+  return <TaglineFade prefix={`${Data.firstName} here,`} lines={lines} />;
 }
 
 function SocialLinks() {
   if (socials.length === 0) return null;
   return (
-    <ul aria-label="Social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+    // Logos only; the name is the accessible label and the hover tooltip.
+    <ul aria-label="Social links" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
       {socials.map(({ name, url, Icon }) => (
         <li key={name}>
           <Link
             href={url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-blue-600"
+            aria-label={name}
+            title={name}
+            // Padding grows the click target; the negative margin keeps it from adding visual space.
+            className="-m-1.5 block p-1.5 transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
           >
-            <Icon className="h-4 w-4 shrink-0" />
-            {name}
+            <Icon aria-hidden className="h-5 w-5" />
           </Link>
         </li>
       ))}

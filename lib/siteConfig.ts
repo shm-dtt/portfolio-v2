@@ -16,8 +16,10 @@ type SiteData = {
   /** [latitude, longitude] of `location`; marks it on the Based in globe. */
   coordinates: [number, number];
   /**
-   * Home page heading: "<firstName> here, <tagline>". One is picked at random
-   * on every page load. Leave it empty for a plain "Hi, I'm <firstName>!".
+   * Home page heading: "<firstName> here, <tagline>". A random one shows first,
+   * then they rotate every few seconds with a letter-by-letter fade (see
+   * components/ui/tagline-fade.tsx). Leave it empty for a plain
+   * "Hi, I'm <firstName>!".
    */
   taglines: string[];
   email?: string;
@@ -48,10 +50,10 @@ export const Data: SiteData = {
   location: "Bengaluru, India",
   coordinates: [12.9716, 77.5946],
   taglines: [
-    "I care about pixels and semicolons.",
-    "open to SDE 1-2 roles",
+    "and I care about pixels and semicolons.",
+    "open to SDE 1-2 opportunities.",
     "building something nobody asked for.",
-    "chugging coffee & talking with Claude.",
+    "solving my problems with code.",
     "probably asleep if this page is dark.",
   ],
   email: "mailto:sohamdutta2001@gmail.com",

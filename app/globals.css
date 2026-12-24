@@ -385,3 +385,16 @@ html.theme-sweep::view-transition-new(root) {
 @media (prefers-reduced-motion: reduce) {
   .contrib-pop { animation: none; }
 }
+
+/* Home tagline: the old line's letters fade out and the next line's fade in, each in a left-to-right wave
+   (per-letter delay set inline by components/ui/tagline-fade.tsx). */
+@keyframes tagline-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes tagline-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+.tagline-in { animation: tagline-in 600ms ease-out both; }
+.tagline-out { animation: tagline-out 500ms ease-in both; }

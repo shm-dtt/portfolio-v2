@@ -3,7 +3,6 @@
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 import type { Theme } from "@/lib/theme";
-import { useTheme } from "@/lib/use-theme";
 
 type RGB = [number, number, number];
 
@@ -106,6 +105,18 @@ function createInstance(
     // box that pushes the canvas out of place.
     const node = canvas.parentElement ?? canvas;
 
+    const setTheme = (theme: Theme) => {
+      const c = PALETTE[theme];
+      globe.update({ baseColor: c.surface, mapColor: c.land, markerColor: c.marker });
+    };
+    // Follow the attribute the page's CSS reads, not React's copy of the
+    // theme state: the two can briefly disagree, and the globe must match the
+    // colours actually on screen. Lives as long as the (single) instance.
+    new MutationObserver(() => setTheme(currentTheme())).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     // Sway gently either side of the location (a little, so it stays
     // centred) while the marker pulses. The clock is shared across mounts,
     // so coming back to the page continues the motion instead of jumping.
@@ -141,10 +152,7 @@ function createInstance(
         size = w;
         globe.update({ width: size, height: size });
       },
-      setTheme: (theme) => {
-        const c = PALETTE[theme];
-        globe.update({ baseColor: c.surface, mapColor: c.land, markerColor: c.marker });
-      },
+      setTheme,
       // Turn once around (the sway and pulse carry on underneath). Skipped
       // with reduced motion, where there is no animation loop.
       spin: () => {
@@ -172,7 +180,8 @@ export function spinGlobe() {
  *   while the globe is on screen (and the browser pauses it in hidden tabs).
  * - With reduced motion, it draws one still frame and never animates.
  * - Without WebGL, cobe draws nothing and the canvas stays empty.
- * - Its colours follow the site theme (see lib/theme.ts).
+ * - Its colours follow <html data-theme>, the same attribute the page's CSS
+ *   uses (see lib/theme.ts), so the two can't drift apart.
  */
 export default function Globe({
   location,
@@ -183,11 +192,6 @@ export default function Globe({
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [lat, lng] = location;
-  const theme = useTheme()?.theme;
-
-  useEffect(() => {
-    if (theme) instance?.setTheme(theme);
-  }, [theme]);
 
   useEffect(() => {
     const host = hostRef.current;
