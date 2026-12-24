@@ -69,6 +69,12 @@ export default function Wave({
     } ${clamp(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
   }
   const area = `${d} L ${w} ${h} L 0 ${h} Z`;
+  // Background grid: evenly spaced guides, labelled with the weekly count at
+  // each height. The scale is sqrt, so the labels grow quadratically.
+  const guides = [0.25, 0.5, 0.75, 1].map((f) => ({
+    y: Math.round(pad + (1 - f) * (h - pad)) + 0.5,
+    label: Math.round(max * f * f),
+  }));
   const minGap = 38;
   const ticks: ReturnType<typeof monthTicks> = [];
   for (const t of monthTicks(weeks)) {
@@ -102,6 +108,30 @@ export default function Wave({
         }}
       >
         <path d={area} className="fill-blue-100" />
+        {/* Grid over the fill (so it shows through under the curve), below the line. */}
+        <g aria-hidden className="stroke-neutral-300" strokeWidth={1} strokeDasharray="2 4">
+          {guides.map((g) => (
+            <line key={g.y} x1={0} x2={w} y1={g.y} y2={g.y} />
+          ))}
+          {ticks.map((t) => (
+            <line key={`v-${t.i}`} x1={Math.round(t.i * step) + 0.5} x2={Math.round(t.i * step) + 0.5} y1={pad} y2={h} />
+          ))}
+        </g>
+        {guides.map((g) => (
+          <text
+            key={`l-${g.y}`}
+            aria-hidden
+            x={4}
+            y={g.y - 4}
+            fontSize={9}
+            // Halo in the tile colour keeps the label readable over the curve.
+            className="fill-neutral-400 stroke-white tabular-nums [paint-order:stroke]"
+            strokeWidth={3}
+            strokeLinejoin="round"
+          >
+            {g.label}
+          </text>
+        ))}
         <path d={d} fill="none" className="stroke-blue-600" strokeWidth={narrow ? 1.5 : 2} strokeLinejoin="round" />
         <line x1={0} x2={w} y1={h + 0.5} y2={h + 0.5} className="stroke-neutral-300" />
         {ticks.map((t) => (

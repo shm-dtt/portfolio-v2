@@ -5,6 +5,53 @@
   --font-display: var(--font-instrument-serif), Georgia, serif;
 }
 
+/* Page background behind the tiles (bg-canvas). */
+@theme {
+  --color-canvas: #f7f7f7;
+}
+
+/* `dark:` follows <html data-theme>, which tracks the sky over my location
+   (see lib/theme.ts), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ---------------------------------------------------------------------------
+   Night theme. Components use the Tailwind palette directly (bg-white,
+   text-neutral-500, text-blue-600...), so instead of a dark: variant on every
+   class the palette itself is remapped: white becomes the tile surface, the
+   neutral scale runs in reverse on a faint midnight-blue tint, and the blue
+   accent is lifted so it reads on dark. The heatmap's blue ramp flips too, so
+   busier days are brighter.
+   --------------------------------------------------------------------------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: #0b0d12;
+  --color-white: #12151c;
+  --color-neutral-50: #161a22;
+  --color-neutral-100: #1b1f28;
+  --color-neutral-200: #262b36;
+  --color-neutral-300: #2f3542;
+  --color-neutral-400: #5b6272;
+  --color-neutral-500: #8a91a0;
+  --color-neutral-600: #a3a9b6;
+  --color-neutral-700: #c3c8d2;
+  --color-neutral-800: #dadee6;
+  --color-neutral-900: #eef0f4;
+  --color-neutral-950: #f7f8fa;
+  --color-blue-50: #10172a;
+  --color-blue-100: #16213d;
+  --color-blue-200: #1d3466;
+  --color-blue-400: #3767d0;
+  --color-blue-600: #6d9bff;
+  --color-blue-700: #93b4ff;
+  --color-blue-800: #b5cbff;
+}
+
+/* Theme flips land in one frame instead of each transition-colors fading. */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
+}
+
 @layer base {
   *,
   ::after,
@@ -22,8 +69,8 @@ html {
 }
 
 body {
-  background-color: #f7f7f7;
-  color: #171717;
+  background-color: var(--color-canvas);
+  color: var(--color-neutral-900);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -31,8 +78,8 @@ body {
 .hatch {
   background-image: repeating-linear-gradient(
     315deg,
-    rgba(115, 115, 115, 0.28) 0,
-    rgba(115, 115, 115, 0.28) 1px,
+    color-mix(in srgb, var(--color-neutral-500) 28%, transparent) 0,
+    color-mix(in srgb, var(--color-neutral-500) 28%, transparent) 1px,
     transparent 0,
     transparent 50%
   );
@@ -51,20 +98,20 @@ body {
   width: 100vw;
   transform: translateX(-50%);
   height: 1px;
-  background: #d4d4d4;
+  background: var(--color-neutral-300);
   pointer-events: none;
 }
 .screen-line-y::before { top: 0; }
 .screen-line-y::after { bottom: 0; }
 
 :focus-visible {
-  outline: 2px solid #2563eb;
+  outline: 2px solid var(--color-blue-600);
   outline-offset: 3px;
   border-radius: 0;
 }
 
 ::selection {
-  background: #dbeafe;
+  background: var(--color-blue-100);
 }
 
 /* Hide scrollbar by default */
@@ -83,23 +130,23 @@ body {
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-track {
-  background: #f7f7f7;
+  background: var(--color-canvas);
   border-radius: 0;
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-thumb {
-  background: #a3a3a3;
+  background: var(--color-neutral-400);
   border-radius: 0;
 }
 
 .beautiful-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #909090;
+  background: var(--color-neutral-500);
 }
 
 /* Fallback for Firefox - hide vertical scrollbar but keep scroll functionality */
 .beautiful-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: #a3a3a3 #f7f7f7;
+  scrollbar-color: var(--color-neutral-400) var(--color-canvas);
 }
 
 /* Hide vertical scrollbar globally but keep scroll functionality */
@@ -130,6 +177,11 @@ pre {
   padding: 1rem;
   margin: 1rem 0;
   line-height: 1 !important;
+}
+
+/* At night the code blocks are close to the tile colour: give them an edge. */
+[data-theme="dark"] pre {
+  box-shadow: inset 0 0 0 1px var(--color-neutral-300);
 }
 
 pre::-webkit-scrollbar {
@@ -172,7 +224,7 @@ pre code > span .sh__token--identifier {
 
 code:not(pre code) span {
   font-weight: 500;
-  color: #262626 !important;
+  color: var(--color-neutral-800) !important;
 }
 
 @media screen and (max-width: 768px) {
@@ -191,12 +243,12 @@ code:not(pre code) span {
   text-decoration: underline;
   text-decoration-thickness: 0.5px;
   text-underline-offset: 2px;
-  text-decoration-color: #a3a3a3;
+  text-decoration-color: var(--color-neutral-400);
 }
 
 .my-underline:hover {
-  text-decoration-color: #2563eb;
-  color: #2563eb;
+  text-decoration-color: var(--color-blue-600);
+  color: var(--color-blue-600);
 }
 
 /* ---------------------------------------------------------------------------
@@ -205,9 +257,11 @@ code:not(pre code) span {
    a beat later, sliding in from the side of the nav you clicked toward.
    --------------------------------------------------------------------------- */
 :root {
-  --vt-exit: 160ms;
-  --vt-enter: 280ms;
-  --vt-move: 460ms;
+  /* Kept short on purpose: while a transition runs, React holds the next
+     navigation until it ends, so long timings make fast tab-hopping feel laggy. */
+  --vt-exit: 120ms;
+  --vt-enter: 200ms;
+  --vt-move: 280ms;
   --vt-offset: 32px;
   --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -217,15 +271,17 @@ code:not(pre code) span {
   pointer-events: none;
 }
 
-/* Anchored nav: no crossfade, drawn above the sliding page. */
-::view-transition-group(site-nav) {
+/* Anchored nav (and footer): they live in the root snapshot, which swaps
+   instantly instead of crossfading. The nav is deliberately NOT given its own
+   view-transition-name: named elements can't be clicked while a transition
+   runs, which swallowed clicks when hopping quickly between sections. */
+::view-transition-group(root) {
   animation: none;
-  z-index: 100;
 }
-::view-transition-old(site-nav) {
+::view-transition-old(root) {
   display: none;
 }
-::view-transition-new(site-nav) {
+::view-transition-new(root) {
   animation: none;
 }
 
@@ -234,6 +290,15 @@ code:not(pre code) span {
   animation-duration: var(--vt-move);
   animation-timing-function: var(--vt-ease);
   z-index: 101;
+}
+
+/* Theme switch from the globe (lib/use-theme.ts): the new theme is revealed
+   by a growing circle (animated from JS); the old one just sits underneath. */
+html.theme-sweep::view-transition-old(root),
+html.theme-sweep::view-transition-new(root) {
+  display: block;
+  animation: none;
+  mix-blend-mode: normal;
 }
 
 /* Directional slides between sections (and post <-> list). */
@@ -276,13 +341,11 @@ code:not(pre code) span {
 @keyframes vt-fade-in {
   from {
     opacity: 0;
-    filter: blur(2px);
   }
 }
 @keyframes vt-fade-out {
   to {
     opacity: 0;
-    filter: blur(2px);
   }
 }
 @keyframes vt-slide-in {

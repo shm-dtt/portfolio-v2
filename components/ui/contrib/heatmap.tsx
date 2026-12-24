@@ -148,7 +148,7 @@ export default function Heatmap({
                   className={cn(
                     "aspect-square transition-shadow duration-200",
                     LEVEL[cell.day.level],
-                    shown === cell.i && "shadow-[0_0_0_1.5px_#171717]",
+                    shown === cell.i && "shadow-[0_0_0_1.5px_var(--color-neutral-900)]",
                     phase === "armed" && "opacity-0",
                     phase === "intro" && "contrib-pop",
                   )}

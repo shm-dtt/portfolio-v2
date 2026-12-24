@@ -39,7 +39,7 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
   const fit = width ? Math.floor((width + GAP) / (MIN_CELL + GAP)) : matrix.length;
   const shown = Math.min(matrix.length, fit);
   const cols = useMemo(() => matrix.slice(-shown), [matrix, shown]);
-  const { active, longest } = useMemo(() => stats(days), [days]);
+  const { active, longest, perDay } = useMemo(() => stats(days), [days]);
   // The graph is drawn at the grid's height so switching views never jumps.
   const gridH = width
     ? Math.round((7 * (width - (shown - 1) * GAP)) / shown + 6 * GAP + LABEL_ROW)
@@ -88,7 +88,7 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
 
       <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs text-neutral-500">
         <p className="tabular-nums">
-          {active} active days · {longest}-day longest streak
+          {active} active days · {longest}-day longest streak · avg {perDay.toFixed(1)} commits/day
         </p>
         {/* Kept in the layout (just hidden) in graph view: on narrow screens it
             wraps to its own line, and removing it would change the tile's height. */}

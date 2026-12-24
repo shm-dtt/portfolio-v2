@@ -62,12 +62,16 @@ export function stats(days: Day[]) {
   let streak = 0;
   let longest = 0;
   let active = 0;
+  let sum = 0;
   for (const d of days) {
     if (d.count > 0) active++;
+    sum += d.count;
     streak = d.count > 0 ? streak + 1 : 0;
     longest = Math.max(longest, streak);
   }
-  return { active, longest };
+  /** Contributions per day, over every day in the range (quiet days included). */
+  const perDay = days.length ? sum / days.length : 0;
+  return { active, longest, perDay };
 }
 
 export const fmtDate = (iso: string) =>

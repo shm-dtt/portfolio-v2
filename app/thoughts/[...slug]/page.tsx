@@ -112,7 +112,7 @@ export default async function PostPage({ params }: PostPageProps) {
               >
                 {post.title}
               </PageTitle>
-              <article className="prose prose-neutral min-w-0 max-w-none border border-neutral-300 bg-white p-4 sm:p-6 [&>div>*:first-child]:mt-0">
+              <article className="prose prose-neutral dark:prose-invert min-w-0 max-w-none border border-neutral-300 bg-white p-4 sm:p-6 [&>div>*:first-child]:mt-0">
                 <div className="max-w-[70ch]">
                   <MDXContent
                     code={post.body || ""}

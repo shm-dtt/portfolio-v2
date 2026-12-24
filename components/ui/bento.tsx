@@ -1,6 +1,6 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import Count from "@/components/ui/count";
 
@@ -88,6 +88,7 @@ export function LinkTile({
   children,
   note,
   watermark,
+  watermarkClassName,
 }: {
   href: string;
   label: ReactNode;
@@ -97,6 +98,8 @@ export function LinkTile({
   note?: ReactNode;
   /** Large faint graphic behind the content, e.g. a file icon. */
   watermark?: ReactNode;
+  /** Overrides the watermark's corner placement (position, rotation, effects). */
+  watermarkClassName?: string;
 }) {
   return (
     <Link
@@ -111,7 +114,10 @@ export function LinkTile({
       {watermark && (
         <span
           aria-hidden
-          className="pointer-events-none absolute -top-4 -right-7 rotate-12 text-neutral-100/70 transition-colors duration-300 group-hover:text-blue-50/80 [&>svg]:h-32 [&>svg]:w-32"
+          className={cn(
+            "pointer-events-none absolute -top-4 -right-7 rotate-12 text-neutral-100/70 transition-colors duration-300 group-hover:text-blue-50/80 [&>svg]:h-32 [&>svg]:w-32",
+            watermarkClassName,
+          )}
         >
           {watermark}
         </span>
@@ -120,12 +126,9 @@ export function LinkTile({
         <TileLabel>{label}</TileLabel>
       </div>
       <div className="relative flex flex-col gap-2">
-        <div className="flex items-end justify-between gap-3">
-          <span className="font-display text-3xl leading-none text-neutral-900 transition-colors group-hover:text-blue-600">
-            {children}
-          </span>
-          <ArrowUpRight className="h-5 w-5 shrink-0 text-neutral-400 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-600" />
-        </div>
+        <span className="font-display text-3xl leading-none text-neutral-900 transition-colors group-hover:text-blue-600">
+          {children}
+        </span>
         {note && <p className="text-sm text-neutral-500">{note}</p>}
       </div>
     </Link>

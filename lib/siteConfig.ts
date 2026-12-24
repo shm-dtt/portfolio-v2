@@ -15,12 +15,21 @@ type SiteData = {
   location: string;
   /** [latitude, longitude] of `location`; marks it on the Based in globe. */
   coordinates: [number, number];
+  /**
+   * Home page heading: "<firstName> here, <tagline>". One is picked at random
+   * on every page load. Leave it empty for a plain "Hi, I'm <firstName>!".
+   */
+  taglines: string[];
   email?: string;
   links: {
     portfolio: string;
     twitter?: string;
     linkedin?: string;
     github?: string;
+    /**
+     * A Google Drive share link also shows a preview of the first page on the
+     * Resume tile (the file must be shared as "Anyone with the link").
+     */
     resume?: string;
     /** This site's GitHub repo; powers "last updated" in the footer. */
     source?: string;
@@ -38,6 +47,13 @@ export const Data: SiteData = {
   position: "Software Engineer",
   location: "Bengaluru, India",
   coordinates: [12.9716, 77.5946],
+  taglines: [
+    "I care about pixels and semicolons.",
+    "open to SDE 1-2 roles",
+    "building something nobody asked for.",
+    "chugging coffee & talking with Claude.",
+    "probably asleep if this page is dark.",
+  ],
   email: "mailto:sohamdutta2001@gmail.com",
   links: {
     // Canonical host: the bare domain redirects to www.

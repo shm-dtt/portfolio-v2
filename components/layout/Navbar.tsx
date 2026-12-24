@@ -49,7 +49,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Main"
-      className="border border-neutral-300 bg-white [view-transition-name:site-nav]"
+      className="border border-neutral-300 bg-white"
     >
       <ul className="flex divide-x divide-neutral-300">
         <li className="w-14 shrink-0 sm:w-20">
