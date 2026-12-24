@@ -29,6 +29,7 @@ export default function PageTitle({
       {back && (
         <Link
           href={back.href}
+          transitionTypes={["nav-back"]}
           aria-label={back.label}
           className="-my-2 -ml-1.5 inline-flex h-11 w-fit items-center gap-1 pr-2 pl-1 text-sm text-neutral-500 transition-colors hover:text-blue-600"
         >
@@ -39,7 +40,9 @@ export default function PageTitle({
       <h1 className="font-display text-4xl font-normal leading-tight tracking-tight text-neutral-900 md:text-5xl">
         {children}
       </h1>
-      {description && <p className="text-pretty text-neutral-600">{description}</p>}
+      {description && (
+        <p className="text-pretty text-neutral-600">{description}</p>
+      )}
       {footer && <div className="mt-3">{footer}</div>}
     </Tile>
   );

@@ -3,6 +3,7 @@ import Card from "@/components/ui/experience-card";
 import { experience } from "@/lib/siteConfig";
 import { Metadata } from "next";
 import PageTitle from "@/components/ui/page-title";
+import PageTransition from "@/components/layout/page-transition";
 import Count from "@/components/ui/count";
 import { experienceTotalLabel } from "@/lib/experience-duration";
 
@@ -17,15 +18,17 @@ export const metadata: Metadata = {
 const Experience: React.FC = () => {
   return (
     // Bento like home: header tile, then one tile per role, same gaps.
-    <Section className="flex flex-col gap-3 py-3">
-      <PageTitle description={metadata.description as string}>
-        Experience
-        <Count n={experienceTotalLabel(experience)} />
-      </PageTitle>
-      {experience.map((exp, i) => (
-        <Card key={`p_${i}`} i={i} {...exp} />
-      ))}
-    </Section>
+    <PageTransition>
+      <Section className="flex flex-col gap-3 py-3">
+        <PageTitle description={metadata.description as string}>
+          Experience
+          <Count n={experienceTotalLabel(experience)} />
+        </PageTitle>
+        {experience.map((exp, i) => (
+          <Card key={`p_${i}`} i={i} {...exp} />
+        ))}
+      </Section>
+    </PageTransition>
   );
 };
 

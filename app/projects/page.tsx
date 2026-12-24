@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import PageTitle from "@/components/ui/page-title";
+import PageTransition from "@/components/layout/page-transition";
 import Section from "@/components/ui/section";
 import Count from "@/components/ui/count";
 import ProjectBento from "@/components/ui/project-bento";
@@ -13,12 +14,14 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     // Bento like home: header tile, then the project tiles, same gaps.
-    <Section className="flex flex-col gap-3 py-3">
-      <PageTitle description={metadata.description as string}>
-        Projects
-        <Count n={projects.length} />
-      </PageTitle>
-      <ProjectBento />
-    </Section>
+    <PageTransition>
+      <Section className="flex flex-col gap-3 py-3">
+        <PageTitle description={metadata.description as string}>
+          Projects
+          <Count n={projects.length} />
+        </PageTitle>
+        <ProjectBento />
+      </Section>
+    </PageTransition>
   );
 }
