@@ -1,7 +1,7 @@
 "use client";
 
-import Globe, { spinGlobe } from "@/components/ui/globe";
-import { Data } from "@/lib/siteConfig";
+import Globe, { spinGlobe } from "@/components/home/globe";
+import { Data } from "@/lib/site-config";
 import { toggleTheme, useTheme } from "@/lib/use-theme";
 import { cn } from "@/lib/utils";
 

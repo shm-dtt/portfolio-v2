@@ -186,7 +186,7 @@ export const experience = [
   {
     company: "Albertsons",
     link: "https://www.albertsonscompanies.com/about-aci/overview/default.aspx",
-    logo: "/images/aci_logo.png",
+    logo: "/images/logos/aci.png",
     position: "Software Engineer",
     duration: "Jan 2026 - Present",
     description: [
@@ -200,7 +200,7 @@ export const experience = [
   {
     company: "NOKIA",
     link: "https://www.nokia.com/",
-    logo: "/images/nokia_logo.jpg",
+    logo: "/images/logos/nokia.jpg",
     position: "Applied R&D Software Engineer",
     duration: "July 2024 - Jan 2026",
     description: [
@@ -215,7 +215,7 @@ export const experience = [
   {
     company: "NOKIA",
     link: "https://www.nokia.com/",
-    logo: "/images/nokia_logo.jpg",
+    logo: "/images/logos/nokia.jpg",
     position: "SDE Intern",
     duration: "Aug 2023 - May 2024",
     description: [

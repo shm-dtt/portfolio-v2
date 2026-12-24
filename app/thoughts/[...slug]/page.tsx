@@ -1,19 +1,19 @@
 import Section from "@/components/ui/section";
 import { posts } from "#site/content";
-import { MDXContent } from "@/components/mdx-components";
-import ShareButton from "@/components/ui/share-button";
+import { MDXContent } from "@/components/blog/mdx-components";
+import ShareButton from "@/components/blog/share-button";
 import PageTitle from "@/components/ui/page-title";
 import PageTransition from "@/components/layout/page-transition";
 
-import "@/styles/mdx.css";
+import "../mdx.css";
 import { HoverButton } from "@/components/ui/hover-button";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Data } from "@/lib/siteConfig";
-import ScrollToTop from "@/components/ui/scroll-to-top";
+import { Data } from "@/lib/site-config";
+import ScrollToTop from "@/components/layout/scroll-to-top";
 import FloatingTocButton, {
   TocSidebar,
-} from "@/components/ui/table-of-contents";
+} from "@/components/blog/table-of-contents";
 
 interface PostPageProps {
   params: Promise<{

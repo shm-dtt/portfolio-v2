@@ -2,7 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 import { isNight, THEME_COOKIE, THEME_COOKIE_MAX_AGE, type Theme } from "@/lib/theme";
 
 /**

@@ -1,4 +1,4 @@
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 
 export type LastCommit = {
   sha: string;

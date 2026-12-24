@@ -3,8 +3,8 @@ import PageTitle from "@/components/ui/page-title";
 import PageTransition from "@/components/layout/page-transition";
 import Section from "@/components/ui/section";
 import Count from "@/components/ui/count";
-import ProjectBento from "@/components/ui/project-bento";
-import { projects } from "@/lib/siteConfig";
+import ProjectBento from "@/components/sections/project-bento";
+import { projects } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Projects - Soham Dutta",

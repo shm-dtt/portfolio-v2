@@ -1,4 +1,4 @@
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 import Link from "next/link";
 import SocialLinks from "@/components/ui/social-links";
 import { getLastCommit } from "@/lib/last-commit";

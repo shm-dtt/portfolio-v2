@@ -1,5 +1,5 @@
 "use client";
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";

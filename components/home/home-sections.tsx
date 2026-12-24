@@ -7,14 +7,14 @@ import {
   experience,
   orderedProjects,
   projects,
-} from "@/lib/siteConfig";
+} from "@/lib/site-config";
 import { cn, sortPosts } from "@/lib/utils";
 import { LinkTile, Tile, TileHeading, TileLabel, ViewAll } from "@/components/ui/bento";
-import GithubGraph from "@/components/ui/github-graph";
+import GithubGraph from "@/components/github/github-graph";
 import Favicon from "@/components/ui/favicon";
-import LocalTime, { SkyIcon } from "@/components/ui/local-time";
-import ThemeGlobe from "@/components/ui/theme-globe";
-import TaglineFade from "@/components/ui/tagline-fade";
+import LocalTime, { SkyIcon } from "@/components/home/local-time";
+import ThemeGlobe from "@/components/home/theme-globe";
+import TaglineFade from "@/components/home/tagline-fade";
 import {
   React,
   Nextjs,
@@ -22,7 +22,7 @@ import {
   Spring,
   Python,
   Java,
-} from "@/components/icons/IconLibrary";
+} from "@/components/icons/icon-library";
 import SocialLinks from "@/components/ui/social-links";
 import { experienceTotalLabel } from "@/lib/experience-duration";
 

@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { ImageResponse } from "next/og";
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 
 export const runtime = "edge";
 

@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 
 const nextConfig: NextConfig = {
   images: {

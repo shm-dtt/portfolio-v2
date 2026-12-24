@@ -3,11 +3,11 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 import Section from "@/components/ui/section";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
-import { Data, siteUrl } from "@/lib/siteConfig";
+import { Data, siteUrl } from "@/lib/site-config";
 import { themeScript } from "@/lib/theme";
 const dm_sans = DM_Sans({
   subsets: ["latin"],

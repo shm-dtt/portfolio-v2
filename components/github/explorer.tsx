@@ -5,8 +5,8 @@ import { ChartSpline, Grid3x3, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TileHeading } from "@/components/ui/bento";
 import { stats, toMatrix, type Day } from "@/lib/github-contributions";
-import Heatmap, { LEVEL } from "@/components/ui/contrib/heatmap";
-import Wave from "@/components/ui/contrib/wave";
+import Heatmap, { LEVEL } from "@/components/github/heatmap";
+import Wave from "@/components/github/wave";
 
 const VIEWS: { id: "grid" | "graph"; label: string; Icon: LucideIcon }[] = [
   { id: "grid", label: "Daily grid", Icon: Grid3x3 },

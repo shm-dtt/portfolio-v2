@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { orderedProjects, projects, type Project } from "@/lib/siteConfig";
+import { orderedProjects, projects, type Project } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import Favicon from "@/components/ui/favicon";
 
