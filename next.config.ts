@@ -20,9 +20,14 @@ const nextConfig: NextConfig = {
   },
   redirects: async () => {
     return [
+      ...(Data.links.resume
+        ? [{ source: "/resume", destination: Data.links.resume, permanent: true }]
+        : []),
       {
-        source: "/resume",
-        destination: Data.links.resume,
+        // Posts moved from /blog to /thoughts. Keep this permanent redirect so
+        // old links and search rankings carry over to the new URLs.
+        source: "/blog/:slug*",
+        destination: "/thoughts/:slug*",
         permanent: true,
       },
       {

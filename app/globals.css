@@ -198,3 +198,127 @@ code:not(pre code) span {
   text-decoration-color: #2563eb;
   color: #2563eb;
 }
+
+/* ---------------------------------------------------------------------------
+   Page transitions (React <ViewTransition>, see components/layout/page-transition.tsx)
+   The nav stays put; the page under it leaves quickly and the next one arrives
+   a beat later, sliding in from the side of the nav you clicked toward.
+   --------------------------------------------------------------------------- */
+:root {
+  --vt-exit: 160ms;
+  --vt-enter: 280ms;
+  --vt-move: 460ms;
+  --vt-offset: 32px;
+  --vt-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Clicks pass through to the live page while a transition runs. */
+::view-transition {
+  pointer-events: none;
+}
+
+/* Anchored nav: no crossfade, drawn above the sliding page. */
+::view-transition-group(site-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-nav) {
+  display: none;
+}
+::view-transition-new(site-nav) {
+  animation: none;
+}
+
+/* The active-section square glides between nav cells. */
+::view-transition-group(nav-marker) {
+  animation-duration: var(--vt-move);
+  animation-timing-function: var(--vt-ease);
+  z-index: 101;
+}
+
+/* Directional slides between sections (and post <-> list). */
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation:
+    var(--vt-exit) ease-in both vt-fade-out,
+    var(--vt-move) var(--vt-ease) both vt-slide-out;
+}
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation:
+    var(--vt-enter) ease-out calc(var(--vt-exit) * 0.6) both vt-fade-in,
+    var(--vt-move) var(--vt-ease) both vt-slide-in;
+}
+::view-transition-old(.nav-forward) {
+  --vt-to: calc(var(--vt-offset) * -1) 0;
+}
+::view-transition-new(.nav-forward) {
+  --vt-from: var(--vt-offset) 0;
+}
+::view-transition-old(.nav-back) {
+  --vt-to: var(--vt-offset) 0;
+}
+::view-transition-new(.nav-back) {
+  --vt-from: calc(var(--vt-offset) * -1) 0;
+}
+
+/* Any other navigation: fade out, then fade in with a small rise. */
+::view-transition-old(.page-fade) {
+  animation: var(--vt-exit) ease-in both vt-fade-out;
+}
+::view-transition-new(.page-fade) {
+  --vt-from: 0 10px;
+  animation:
+    var(--vt-enter) ease-out calc(var(--vt-exit) * 0.6) both vt-fade-in,
+    var(--vt-move) var(--vt-ease) both vt-slide-in;
+}
+
+@keyframes vt-fade-in {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes vt-fade-out {
+  to {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+@keyframes vt-slide-in {
+  from {
+    translate: var(--vt-from);
+  }
+}
+@keyframes vt-slide-out {
+  to {
+    translate: var(--vt-to);
+  }
+}
+
+/* Reduced motion: no movement, just a quick crossfade. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 120ms !important;
+    animation-delay: 0s !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    translate: none !important;
+  }
+}
+
+/* Contributions tile: cells pop in on first view. */
+@keyframes contrib-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.contrib-pop {
+  animation: contrib-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrib-pop { animation: none; }
+}

@@ -10,7 +10,7 @@ My personal site: about, experience, projects and a blog.
 
 - [Next.js 16](https://nextjs.org) (App Router, statically generated) + React 19 + TypeScript
 - [Tailwind CSS v4](https://tailwindcss.com) with `@tailwindcss/typography` for blog posts
-- [Velite](https://velite.js.org) to turn MDX in `content/blog` into typed data, with `rehype-pretty-code` for syntax highlighting
+- [Velite](https://velite.js.org) to turn MDX in `content/thoughts` into typed data, with `rehype-pretty-code` for syntax highlighting
 - `next/og` for per-post Open Graph images (`/api/og?title=…`)
 - GitHub contribution graph from [github-contributions-api](https://github-contributions-api.jogruber.de), revalidated every 12 hours
 - Hosted on Vercel, with Vercel Analytics and Speed Insights
@@ -37,9 +37,9 @@ Optional: set `NEXT_PUBLIC_APP_URL` to override the site URL used for metadata, 
 ## Where things live
 
 ```
-app/                  routes (home, /experience, /projects, /blog, /api/og, sitemap, robots)
+app/                  routes (home, /experience, /projects, /thoughts, /api/og, sitemap, robots)
 components/           layout (navbar, footer) and UI pieces
-content/blog/*.mdx    blog posts
+content/thoughts/*.mdx blog posts
 lib/siteConfig.ts     name, links, experience and project data
 public/images/        logos and blog images
 ```
@@ -47,7 +47,7 @@ public/images/        logos and blog images
 ### Editing content
 
 - **Profile, experience, projects:** edit `lib/siteConfig.ts`. Set `pinned: true` on a project to keep it on the home page.
-- **New blog post:** add `content/blog/<slug>.mdx` with this frontmatter:
+- **New blog post:** add `content/thoughts/<slug>.mdx` with this frontmatter:
 
   ```mdx
   ---
@@ -58,4 +58,4 @@ public/images/        logos and blog images
   ---
   ```
 
-  It appears at `/blog/<slug>` and is added to the sitemap automatically. Set `published: false` to hide it from listings.
+  It appears at `/thoughts/<slug>` and is added to the sitemap automatically. Set `published: false` to hide it from listings.

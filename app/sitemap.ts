@@ -3,7 +3,7 @@ import { posts } from "#site/content";
 import { siteUrl } from "@/lib/siteConfig";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages: MetadataRoute.Sitemap = ["", "/experience", "/projects", "/blog"].map(
+  const pages: MetadataRoute.Sitemap = ["", "/experience", "/projects", "/thoughts"].map(
     (path) => ({
       url: `${siteUrl}${path}`,
       changeFrequency: "monthly",
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
-  const blogPosts: MetadataRoute.Sitemap = posts
+  const thoughtPosts: MetadataRoute.Sitemap = posts
     .filter((post) => post.published)
     .map((post) => ({
       url: `${siteUrl}/${post.slug}`,
@@ -20,5 +20,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.6,
     }));
 
-  return [...pages, ...blogPosts];
+  return [...pages, ...thoughtPosts];
 }
