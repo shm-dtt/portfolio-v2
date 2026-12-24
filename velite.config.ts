@@ -10,7 +10,7 @@ const computedFields = <T extends { slug: string; body: string }>(data: T) => ({
 
 const posts = defineCollection({
   name: "Post",
-  pattern: "blog/**/*.mdx",
+  pattern: "thoughts/**/*.mdx",
   schema: s
     .object({
       slug: s.path(),

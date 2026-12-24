@@ -18,11 +18,11 @@ interface PostItems {
 }
 
 export const metadata: Metadata = {
-  title: "Blogs - Soham Dutta",
-  description: "All the interesting blogs that I have written.",
+  title: "Thoughts - Soham Dutta",
+  description: "Things I have been thinking about and writing down.",
 };
 
-export default async function Blog() {
+export default async function Thoughts() {
   // Sort posts by date (newest first)
   const sortedPosts = sortPosts(posts.filter((post) => post.published));
 
@@ -45,19 +45,22 @@ export default async function Blog() {
   return (
     // Bento like home: header tile, then one tile per year, same gaps.
     <PageTransition>
-      <Section className="flex flex-col gap-3 py-3">
+      {/* flex-1 + the last tile's grow: on pages shorter than the screen the
+        list tile stretches to meet the footer, so the gap above the footer stays
+        12px instead of the leftover height collecting there (footer is mt-auto). */}
+      <Section className="flex flex-1 flex-col gap-3 py-3">
         <PageTitle description={metadata.description as string}>
-          Blogs
+          Thoughts
           <Count n={sortedPosts.length} />
         </PageTitle>
         {/* One tile per year: year in a left column (above the list on phones),
           then title + description with the date on the right. */}
-        <div className="group/list flex flex-col gap-3">
+        <div className="group/list flex flex-1 flex-col gap-3">
           {sortedYears.map((year) => (
             <section
               key={year}
               aria-label={String(year)}
-              className="grid grid-cols-1 gap-2 border border-neutral-300 bg-white px-4 py-1 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:px-6 sm:py-3"
+              className="grid grid-cols-1 content-start gap-2 border border-neutral-300 bg-white px-4 py-1 sm:grid-cols-[9rem_1fr] sm:gap-6 sm:px-6 sm:py-3 last:grow"
             >
               <h2 className="pt-3 font-display text-2xl leading-none text-neutral-500 tabular-nums sm:sticky sm:top-6 sm:self-start">
                 {year}

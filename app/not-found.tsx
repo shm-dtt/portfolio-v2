@@ -3,8 +3,8 @@ import { Home, ScrollText } from "lucide-react";
 import Link from "next/link";
 
 export default function NotFound({ homeLink = "/" }: { homeLink?: string }) {
-  const Icon = homeLink === "/blog" ? ScrollText : Home;
-  const text = homeLink === "/blog" ? "Blogs" : "Home";
+  const Icon = homeLink === "/thoughts" ? ScrollText : Home;
+  const text = homeLink === "/thoughts" ? "Thoughts" : "Home";
 
   return (
     <Section className="py-12">

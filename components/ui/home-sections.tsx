@@ -33,18 +33,18 @@ import { experienceTotalLabel } from "@/lib/experience-duration";
  *   [ intro (3x2)                ][ based in ]    [ intro                 ]
  *   [                            ][ resume   ]    [ based in ][ resume    ]
  *   [ experience (4, timeline runs across)  ]     [ experience            ]
- *   [ projects (2)  ][ blogs (2)          ]       [ projects              ]
- *   [ contributions (4)                   ]       [ blogs                 ]
+ *   [ projects (2)  ][ thoughts (2)       ]       [ projects              ]
+ *   [ contributions (4)                   ]       [ thoughts              ]
  *                                                 [ contributions         ]
  *
  * The intro's social links replace the footer socials on this page (hidden
  * here); the tech stack is a sentence in the intro.
  */
-// Matches the three posts shown in Blogs, so the two lists sit level.
+// Matches the three posts shown in Thoughts, so the two lists sit level.
 const MIN_HOME_PROJECTS = 3;
 
 export default function HomeSections() {
-  const allBlogs = sortPosts(posts.filter((post) => post.published));
+  const allThoughts = sortPosts(posts.filter((post) => post.published));
   // Every pinned project is shown (at least MIN_HOME_PROJECTS; unpinned ones
   // fill in if fewer are pinned).
   const pinned = projects.filter((p) => p.pinned).length;
@@ -92,19 +92,19 @@ export default function HomeSections() {
       </Tile>
 
       {/*
-       * Desktop: Blogs shows as many posts as fit beside Projects.
+       * Desktop: Thoughts shows as many posts as fit beside Projects.
        * - contain:size stops this tile's content from adding height to the row,
-       *   so Projects alone sets it and Blogs stretches to match.
+       *   so Projects alone sets it and Thoughts stretches to match.
        * - The list is a wrapping flex column: posts that don't fully fit wrap
        *   into a second column that overflow-hidden clips, so none show cut off.
        * Phones/tablets: tiles stack, so just show the latest three.
        */}
-      <Tile className="col-span-2 lg:[contain:size]" aria-labelledby="home-blogs">
-        <TileHeading id="home-blogs" count={allBlogs.length}>
-          Blogs
+      <Tile className="col-span-2 lg:[contain:size]" aria-labelledby="home-thoughts">
+        <TileHeading id="home-thoughts" count={allThoughts.length}>
+          Thoughts
         </TileHeading>
         <ul className="group/list flex flex-col max-lg:[&>li:nth-child(n+4)]:hidden lg:min-h-0 lg:flex-1 lg:flex-wrap lg:overflow-hidden">
-          {allBlogs.map((post) => (
+          {allThoughts.map((post) => (
             <li key={post.slug} className="w-full border-t border-neutral-200 first:border-t-0">
               <Link
                 href={`/${post.slug}`}
@@ -122,7 +122,7 @@ export default function HomeSections() {
             </li>
           ))}
         </ul>
-        <ViewAll href="/blog" />
+        <ViewAll href="/thoughts" />
       </Tile>
 
       <GithubGraph className="col-span-2 lg:col-span-4" />
@@ -246,7 +246,11 @@ function ExperienceTile() {
                   ? "border-blue-600 bg-blue-600"
                   : "border-neutral-400 bg-[#f7f7f7]"
               }`}
-            />
+            >
+              {i === 0 && (
+                <span className="absolute -inset-px bg-blue-600 motion-safe:animate-ping" />
+              )}
+            </span>
             <Link
               href={exp.link}
               target="_blank"

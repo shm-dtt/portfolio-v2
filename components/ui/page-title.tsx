@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 /**
  * Page header as the first bento tile under the nav, so every page reads as the
  * same grid as home: title (children), an optional one-line description, and an
- * optional footer row (e.g. a post's date / share). Blog posts pass `back` for a
+ * optional footer row (e.g. a post's date / share). Posts pass `back` for a
  * simple "Back" link above the title; it keeps a 44px-tall hit area, and the
  * negative margin lines its chevron up with the tile's content edge.
  */

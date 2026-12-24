@@ -76,3 +76,34 @@ export const fmtDate = (iso: string) =>
     day: "numeric",
     timeZone: "UTC",
   });
+
+/**
+ * Lay days out GitHub-style: one column per Sunday-start week, one row per
+ * weekday. Cells outside the data (before the first day / after today) are null.
+ * Each cell keeps its index into `days` so ranges can be sliced back out.
+ */
+export interface Cell {
+  day: Day;
+  i: number;
+}
+
+export function toMatrix(days: Day[]): (Cell | null)[][] {
+  const cols: (Cell | null)[][] = [];
+  days.forEach((day, i) => {
+    const r = utc(day.date).getUTCDay();
+    if (r === 0 || cols.length === 0) cols.push(Array(7).fill(null));
+    cols[cols.length - 1][r] = { day, i };
+  });
+  return cols;
+}
+
+export const fmtDay = (iso: string) =>
+  utc(iso).toLocaleDateString("en-US", {
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+
+export const monthLabel = (iso: string) =>
+  utc(iso).toLocaleDateString("en-US", { month: "short", timeZone: "UTC" });

@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
         ? [{ source: "/resume", destination: Data.links.resume, permanent: true }]
         : []),
       {
+        // Posts moved from /blog to /thoughts. Keep this permanent redirect so
+        // old links and search rankings carry over to the new URLs.
+        source: "/blog/:slug*",
+        destination: "/thoughts/:slug*",
+        permanent: true,
+      },
+      {
         // Browsers handle HTTP redirects to mailto: inconsistently, so send
         // people to the contact links in the footer instead.
         source: "/contact",

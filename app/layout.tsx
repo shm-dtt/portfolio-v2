@@ -24,10 +24,39 @@ const instrumentSerif = Instrument_Serif({
   variable: "--font-instrument-serif",
 });
 
+// Everything job-related comes from siteConfig, so a role change only needs an edit there.
+const role = `${Data.position} at ${Data.currentCompany}`;
+
 export const metadata: Metadata = {
-  title: "Soham Dutta - Full Stack Developer",
-  description: `I am a Full Stack Developer, currently working at ${Data.currentCompany} as a ${Data.position} in ${Data.location}.`,
+  title: `${Data.fullName} - ${role}`,
+  description: `${role} in ${Data.location}, working with data and AI to serve personalized shopping experiences to millions of customers.`,
   metadataBase: new URL(siteUrl),
+  authors: [{ name: Data.fullName, url: siteUrl }],
+  creator: Data.fullName,
+  // No title/description here: each page's own title and description fill them in.
+  // Pages that set their own `openGraph` (posts) replace this object entirely.
+  openGraph: {
+    type: "website",
+    siteName: Data.fullName,
+    locale: "en_IN",
+  },
+  twitter: { card: "summary_large_image" },
+};
+
+// schema.org Person, so search engines know who runs the site and where they work.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: Data.fullName,
+  url: siteUrl,
+  jobTitle: Data.position,
+  worksFor: {
+    "@type": "Organization",
+    name: Data.currentCompany,
+    url: Data.currentCompanyLink,
+  },
+  homeLocation: { "@type": "Place", name: Data.location },
+  sameAs: [Data.links.linkedin, Data.links.github, Data.links.twitter].filter(Boolean),
 };
 
 export default function RootLayout({
@@ -51,6 +80,12 @@ export default function RootLayout({
             <Footer />
           </Section>
         </div>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <Analytics />
         <SpeedInsights />
       </body>

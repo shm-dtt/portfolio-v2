@@ -91,7 +91,7 @@ export default async function PostPage({ params }: PostPageProps) {
           <div className="flex flex-col gap-3 lg:grid lg:grid-cols-[minmax(0,1fr)_14rem] lg:items-start">
             <div className="flex min-w-0 flex-col gap-3">
               <PageTitle
-                back={{ href: "/blog", label: "Back to blog" }}
+                back={{ href: "/thoughts", label: "Back to thoughts" }}
                 description={post.description}
                 footer={
                   <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-sm text-neutral-500">

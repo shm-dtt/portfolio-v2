@@ -309,3 +309,16 @@ code:not(pre code) span {
     translate: none !important;
   }
 }
+
+/* Contributions tile: cells pop in on first view. */
+@keyframes contrib-pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.contrib-pop {
+  animation: contrib-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contrib-pop { animation: none; }
+}

@@ -8,9 +8,18 @@ import {
   type Day,
 } from "@/lib/github-contributions";
 
-export default function Wave({ days }: { days: Day[] }) {
+export default function Wave({
+  days,
+  height,
+  width,
+}: {
+  days: Day[];
+  height?: number;
+  /** Known container width, so the first frame is drawn at the right size. */
+  width?: number;
+}) {
   const [active, setActive] = useState<number | null>(null);
-  const [w, setW] = useState(520);
+  const [w, setW] = useState(() => (width ? Math.max(Math.round(width), 200) : 520));
   const box = useRef<HTMLDivElement>(null);
 
   // Render at the real pixel width so text/stroke sizes stay constant
@@ -39,7 +48,8 @@ export default function Wave({ days }: { days: Day[] }) {
   const max = Math.max(...vals, 1);
 
   const narrow = w < 480;
-  const h = Math.round(Math.min(Math.max(w * 0.36, 140), 200));
+  // `height` (total, incl. the 20px month axis) lets the parent pin the size.
+  const h = height ? Math.max(height - 20, 60) : Math.round(Math.min(Math.max(w * 0.36, 140), 200));
   const pad = 18;
   const fs = 10;
   const step = w / (vals.length - 1);

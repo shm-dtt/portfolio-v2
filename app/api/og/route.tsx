@@ -45,7 +45,7 @@ export async function GET(req: NextRequest) {
           }}
         >
           <div tw="flex flex-col flex-1 py-10">
-            <div tw="flex text-3xl uppercase tracking-tight">BLOG</div>
+            <div tw="flex text-3xl uppercase tracking-tight">THOUGHTS</div>
             <div tw="flex text-7xl pt-12">{heading}</div>
             <div tw="flex text-4xl pt-16">By {Data.fullName}</div>
           </div>
