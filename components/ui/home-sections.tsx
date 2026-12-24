@@ -23,7 +23,7 @@ import {
   Python,
   Java,
 } from "@/components/icons/IconLibrary";
-import { socials } from "@/lib/socials";
+import SocialLinks from "@/components/ui/social-links";
 import { experienceTotalLabel } from "@/lib/experience-duration";
 
 /*
@@ -169,7 +169,7 @@ function IntroTile() {
           Python <Python className={inlineIcon} />, Java <Java className={inlineIcon} /> and
           Spring-Boot <Spring className={inlineIcon} />
         </p>
-        <SocialLinks />
+        <SocialLinks className="mt-6" />
       </div>
     </Tile>
   );
@@ -188,30 +188,6 @@ function Greeting() {
   const lines = Data.taglines;
   if (lines.length === 0) return <>Hi, I&apos;m {Data.firstName}!</>;
   return <TaglineFade prefix={`${Data.firstName} here,`} lines={lines} />;
-}
-
-function SocialLinks() {
-  if (socials.length === 0) return null;
-  return (
-    // Logos only; the name is the accessible label and the hover tooltip.
-    <ul aria-label="Social links" className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
-      {socials.map(({ name, url, Icon }) => (
-        <li key={name}>
-          <Link
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={name}
-            title={name}
-            // Padding grows the click target; the negative margin keeps it from adding visual space.
-            className="-m-1.5 block p-1.5 transition-transform duration-200 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0"
-          >
-            <Icon aria-hidden className="h-5 w-5" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
 }
 
 function BasedInTile() {

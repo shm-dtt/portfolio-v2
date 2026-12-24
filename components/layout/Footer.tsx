@@ -1,6 +1,6 @@
 import { Data } from "@/lib/siteConfig";
 import Link from "next/link";
-import { socials } from "@/lib/socials";
+import SocialLinks from "@/components/ui/social-links";
 import { getLastCommit } from "@/lib/last-commit";
 
 export default async function Footer() {
@@ -12,23 +12,8 @@ export default async function Footer() {
       id="contact"
       className="flex flex-col justify-center gap-4 border border-neutral-300 bg-white p-4 sm:p-6"
     >
-      {socials.length > 0 && (
-        <nav
-          className="flex flex-wrap gap-x-4 gap-y-2 text-xs group-has-[[data-bento]]/page:hidden"
-          aria-label="Social"
-        >
-          {socials.map(({ name, url, Icon }) => (
-            <Link
-              key={name}
-              href={url}
-              target="_blank"
-              className="transition-colors text-neutral-600 hover:text-blue-600 flex flex-row items-center gap-1.5"
-            >
-              <Icon className="w-4 h-4 inline-block align-middle" /> {name}
-            </Link>
-          ))}
-        </nav>
-      )}
+      {/* Hidden on the home page, where the intro shows them instead. */}
+      <SocialLinks className="group-has-[[data-bento]]/page:hidden" />
 
       <section className="text-neutral-500 text-xs">
         {lastCommit ? (
