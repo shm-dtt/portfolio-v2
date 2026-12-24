@@ -1,6 +1,6 @@
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 import { Tile } from "@/components/ui/bento";
-import Explorer from "@/components/ui/contrib/explorer";
+import Explorer from "@/components/github/explorer";
 import { getContributions } from "@/lib/github-contributions";
 
 export default async function GithubGraph({ className }: { className?: string }) {

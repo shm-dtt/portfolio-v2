@@ -15,12 +15,23 @@ type SiteData = {
   location: string;
   /** [latitude, longitude] of `location`; marks it on the Based in globe. */
   coordinates: [number, number];
+  /**
+   * Home page heading: "<firstName> here, <tagline>". A random one shows first,
+   * then they rotate every few seconds with a letter-by-letter fade (see
+   * components/ui/tagline-fade.tsx). Leave it empty for a plain
+   * "Hi, I'm <firstName>!".
+   */
+  taglines: string[];
   email?: string;
   links: {
     portfolio: string;
     twitter?: string;
     linkedin?: string;
     github?: string;
+    /**
+     * A Google Drive share link also shows a preview of the first page on the
+     * Resume tile (the file must be shared as "Anyone with the link").
+     */
     resume?: string;
     /** This site's GitHub repo; powers "last updated" in the footer. */
     source?: string;
@@ -38,6 +49,13 @@ export const Data: SiteData = {
   position: "Software Engineer",
   location: "Bengaluru, India",
   coordinates: [12.9716, 77.5946],
+  taglines: [
+    "and I care about pixels and semicolons.",
+    "open to SDE 1-2 opportunities.",
+    "building something nobody asked for.",
+    "solving my problems with code.",
+    "probably asleep if this page is dark.",
+  ],
   email: "mailto:sohamdutta2001@gmail.com",
   links: {
     // Canonical host: the bare domain redirects to www.
@@ -168,7 +186,7 @@ export const experience = [
   {
     company: "Albertsons",
     link: "https://www.albertsonscompanies.com/about-aci/overview/default.aspx",
-    logo: "/images/aci_logo.png",
+    logo: "/images/logos/aci.png",
     position: "Software Engineer",
     duration: "Jan 2026 - Present",
     description: [
@@ -182,7 +200,7 @@ export const experience = [
   {
     company: "NOKIA",
     link: "https://www.nokia.com/",
-    logo: "/images/nokia_logo.jpg",
+    logo: "/images/logos/nokia.jpg",
     position: "Applied R&D Software Engineer",
     duration: "July 2024 - Jan 2026",
     description: [
@@ -197,7 +215,7 @@ export const experience = [
   {
     company: "NOKIA",
     link: "https://www.nokia.com/",
-    logo: "/images/nokia_logo.jpg",
+    logo: "/images/logos/nokia.jpg",
     position: "SDE Intern",
     duration: "Aug 2023 - May 2024",
     description: [

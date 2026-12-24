@@ -1,19 +1,19 @@
 import Section from "@/components/ui/section";
 import { posts } from "#site/content";
-import { MDXContent } from "@/components/mdx-components";
-import ShareButton from "@/components/ui/share-button";
+import { MDXContent } from "@/components/blog/mdx-components";
+import ShareButton from "@/components/blog/share-button";
 import PageTitle from "@/components/ui/page-title";
 import PageTransition from "@/components/layout/page-transition";
 
-import "@/styles/mdx.css";
+import "../mdx.css";
 import { HoverButton } from "@/components/ui/hover-button";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Data } from "@/lib/siteConfig";
-import ScrollToTop from "@/components/ui/scroll-to-top";
+import { Data } from "@/lib/site-config";
+import ScrollToTop from "@/components/layout/scroll-to-top";
 import FloatingTocButton, {
   TocSidebar,
-} from "@/components/ui/table-of-contents";
+} from "@/components/blog/table-of-contents";
 
 interface PostPageProps {
   params: Promise<{
@@ -112,7 +112,7 @@ export default async function PostPage({ params }: PostPageProps) {
               >
                 {post.title}
               </PageTitle>
-              <article className="prose prose-neutral min-w-0 max-w-none border border-neutral-300 bg-white p-4 sm:p-6 [&>div>*:first-child]:mt-0">
+              <article className="prose prose-neutral dark:prose-invert min-w-0 max-w-none border border-neutral-300 bg-white p-4 sm:p-6 [&>div>*:first-child]:mt-0">
                 <div className="max-w-[70ch]">
                   <MDXContent
                     code={post.body || ""}

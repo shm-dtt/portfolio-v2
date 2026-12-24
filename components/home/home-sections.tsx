@@ -7,13 +7,14 @@ import {
   experience,
   orderedProjects,
   projects,
-} from "@/lib/siteConfig";
+} from "@/lib/site-config";
 import { cn, sortPosts } from "@/lib/utils";
 import { LinkTile, Tile, TileHeading, TileLabel, ViewAll } from "@/components/ui/bento";
-import GithubGraph from "@/components/ui/github-graph";
+import GithubGraph from "@/components/github/github-graph";
 import Favicon from "@/components/ui/favicon";
-import LocalTime from "@/components/ui/local-time";
-import Globe from "@/components/ui/globe";
+import LocalTime, { SkyIcon } from "@/components/home/local-time";
+import ThemeGlobe from "@/components/home/theme-globe";
+import TaglineFade from "@/components/home/tagline-fade";
 import {
   React,
   Nextjs,
@@ -21,8 +22,8 @@ import {
   Spring,
   Python,
   Java,
-} from "@/components/icons/IconLibrary";
-import { socials } from "@/lib/socials";
+} from "@/components/icons/icon-library";
+import SocialLinks from "@/components/ui/social-links";
 import { experienceTotalLabel } from "@/lib/experience-duration";
 
 /*
@@ -141,7 +142,7 @@ function IntroTile() {
         className="hatch pointer-events-none absolute inset-y-0 right-0 w-1/3 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]"
       />
       <h1 className="relative font-display text-[3rem] md:text-[3.25rem] leading-none tracking-tight text-neutral-900">
-        Hi, I&apos;m {Data.firstName}!!
+        <Greeting />
       </h1>
       <div className="relative mt-auto flex flex-col gap-4 leading-relaxed">
         <p>
@@ -168,31 +169,25 @@ function IntroTile() {
           Python <Python className={inlineIcon} />, Java <Java className={inlineIcon} /> and
           Spring-Boot <Spring className={inlineIcon} />
         </p>
-        <SocialLinks />
+        <SocialLinks className="mt-6" />
       </div>
     </Tile>
   );
 }
 
-function SocialLinks() {
-  if (socials.length === 0) return null;
-  return (
-    <ul aria-label="Social links" className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-      {socials.map(({ name, url, Icon }) => (
-        <li key={name}>
-          <Link
-            href={url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm text-neutral-600 transition-colors hover:text-blue-600"
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            {name}
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
+/**
+ * "<name> here, <tagline>" from Data.taglines.
+ *
+ * The page is cached on the server, so the first pick can't happen there
+ * (everyone would get the same line until the cache refreshed). A pre-paint
+ * script in the root layout sets <html data-tagline> to a random index and
+ * TaglineFade shows that one first, then fades through the rest (it also
+ * reserves the tallest line's height so nothing below moves).
+ */
+function Greeting() {
+  const lines = Data.taglines;
+  if (lines.length === 0) return <>Hi, I&apos;m {Data.firstName}!</>;
+  return <TaglineFade prefix={`${Data.firstName} here,`} lines={lines} />;
 }
 
 function BasedInTile() {
@@ -206,18 +201,21 @@ function BasedInTile() {
         !Data.links.resume && "col-span-2 lg:col-span-1 lg:row-span-2",
       )}
     >
-      {/* Cropped into the top-right corner, like the Resume tile's PDF watermark. */}
-      <Globe
+      {/* Cropped into the top-right corner, like the Resume tile's page preview.
+          Also the theme switch (see ThemeGlobe). */}
+      <ThemeGlobe
         location={Data.coordinates}
-        className="pointer-events-none absolute -top-10 -right-12 w-40 sm:-top-12 sm:-right-12 sm:w-48"
+        className="-top-10 -right-12 w-40 sm:-top-12 sm:-right-12 sm:w-48"
       />
-      <div className="relative">
+      {/* The text overlaps the globe; let clicks through to it (nothing here is interactive). */}
+      <div className="pointer-events-none relative">
         <TileLabel>Based in</TileLabel>
       </div>
-      <div className="relative mt-auto flex flex-col gap-2 pt-6">
+      <div className="pointer-events-none relative mt-auto flex flex-col gap-2 pt-6">
         <p className="flex items-baseline gap-1.5">
           <LocalTime />
           <span className="text-xs text-neutral-500">IST</span>
+          <SkyIcon />
         </p>
         <p className="flex items-center gap-1.5 text-sm text-neutral-500">
           <MapPin className="h-3.5 w-3.5 shrink-0" />
@@ -244,7 +242,7 @@ function ExperienceTile() {
               className={`absolute -left-[5px] top-3 h-[9px] w-[9px] border lg:-top-[5px] lg:left-0 ${
                 i === 0
                   ? "border-blue-600 bg-blue-600"
-                  : "border-neutral-400 bg-[#f7f7f7]"
+                  : "border-neutral-400 bg-canvas"
               }`}
             >
               {i === 0 && (
@@ -283,13 +281,13 @@ function ExperienceTile() {
   );
 }
 
-/** A document outline with "PDF" on it (lucide's file icon plus a label), tinted red. */
+/** A document outline with "PDF" on it (lucide's file icon plus a label), in faint grey. */
 function PdfIcon() {
   return (
     <svg
       viewBox="0 0 24 24"
-      // Faint red, the colour people associate with PDFs; a touch stronger on hover.
-      className="text-red-100/80 transition-colors duration-300 group-hover:text-red-200/70"
+      // Faint neutral grey like the rest of the site's chrome; a touch stronger on hover.
+      className="text-neutral-200 transition-colors duration-300 group-hover:text-neutral-300"
       fill="none"
       stroke="currentColor"
       strokeWidth={1} strokeLinecap="round" strokeLinejoin="round">
@@ -302,15 +300,51 @@ function PdfIcon() {
   );
 }
 
+/** File ID of a Google Drive share link (".../file/d/<id>/view"), or null for any other URL. */
+function driveFileId(url: string) {
+  return url.match(/drive\.google\.com\/file\/d\/([\w-]+)/)?.[1] ?? null;
+}
+
+/**
+ * First page of the resume from Drive's thumbnail service. It follows the
+ * Drive file, so replacing the PDF in place (same link) updates it with no
+ * rebuild, once the image optimizer's cache expires.
+ */
+function ResumePreview({ fileId }: { fileId: string }) {
+  return (
+    <Image
+      src={`https://lh3.googleusercontent.com/d/${fileId}=w600`}
+      alt=""
+      // A4 at the requested width; h-auto keeps the real ratio if the page size changes.
+      width={600}
+      height={848}
+      sizes="(min-width: 640px) 128px, 112px"
+      // At night the page is inverted into dark paper with light text (hue-rotate
+      // keeps the blue links blue); the wrapper screen-blends it, so its black
+      // paper drops out to the tile colour and only the text shows.
+      className="h-auto w-28 sm:w-32 dark:opacity-80 dark:hue-rotate-180 dark:invert"
+    />
+  );
+}
+
 function ResumeTile() {
   if (!Data.links.resume) return null;
+  const fileId = driveFileId(Data.links.resume);
   return (
     <LinkTile
       href={Data.links.resume}
       label="View PDF"
       external
       note="Opens in Google Drive"
-      watermark={<PdfIcon />}
+      // A Drive link gets a preview of the page, tucked into the top-right corner.
+      // It fades out toward its edges like the Based in globe, so it melts into
+      // the tile instead of sitting on it. Any other link keeps the PDF icon.
+      watermark={fileId ? <ResumePreview fileId={fileId} /> : <PdfIcon />}
+      watermarkClassName={
+        fileId
+          ? "top-3 -right-4 rotate-6 transition-transform duration-300 group-hover:-translate-y-1 group-hover:rotate-3 dark:mix-blend-screen [mask-image:radial-gradient(ellipse_at_50%_35%,black_30%,transparent_72%)]"
+          : undefined
+      }
     >
       Resume
     </LinkTile>

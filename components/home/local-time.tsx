@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Moon, Sun } from "lucide-react";
+import { useTheme } from "@/lib/use-theme";
 
 const fmt = new Intl.DateTimeFormat("en-IN", {
   timeZone: "Asia/Kolkata",
@@ -24,5 +26,18 @@ export default function LocalTime() {
     <time className="font-display text-3xl leading-none tabular-nums text-neutral-900">
       {now ?? "--:--"}
     </time>
+  );
+}
+
+/** Sun or moon for the sky over the location right now (which sets the theme). */
+export function SkyIcon() {
+  const state = useTheme();
+  if (!state) return null;
+  const Icon = state.night ? Moon : Sun;
+  return (
+    <span className="self-center text-neutral-500">
+      <Icon className="h-3.5 w-3.5" aria-hidden />
+      <span className="sr-only">{state.night ? "night" : "day"}</span>
+    </span>
   );
 }

@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server";
 import { getFavicon } from "@/lib/project-icons";
-import { projects } from "@/lib/siteConfig";
+import { projects } from "@/lib/site-config";
 
 /**
  * Serves a project's favicon from our own domain, e.g.

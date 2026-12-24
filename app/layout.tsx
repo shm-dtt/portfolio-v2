@@ -3,11 +3,12 @@ import "./globals.css";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import Navbar from "@/components/layout/navbar";
+import Footer from "@/components/layout/footer";
 import Section from "@/components/ui/section";
 import { DM_Sans, Instrument_Serif } from "next/font/google";
-import { Data, siteUrl } from "@/lib/siteConfig";
+import { Data, siteUrl } from "@/lib/site-config";
+import { themeScript } from "@/lib/theme";
 const dm_sans = DM_Sans({
   subsets: ["latin"],
   preload: true,
@@ -65,7 +66,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="scroll-smooth scroll-pt-10">
+    // data-theme is set before first paint by the script below, so it differs
+    // from the server HTML on purpose.
+    <html
+      lang="en"
+      className="scroll-smooth scroll-pt-10"
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Light by day, dark by night where I live (see lib/theme.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: themeScript(...Data.coordinates) }} />
+        {/* Which home tagline to show this load (see Greeting in home-sections.tsx). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.dataset.tagline=Math.floor(Math.random()*${Data.taglines.length})`,
+          }}
+        />
+      </head>
       <body
         className={`${dm_sans.className} ${instrumentSerif.variable} md:text-base text-sm text-neutral-800`}
       >

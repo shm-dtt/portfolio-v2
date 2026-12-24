@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { posts } from "#site/content";
-import { siteUrl } from "@/lib/siteConfig";
+import { siteUrl } from "@/lib/site-config";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: MetadataRoute.Sitemap = ["", "/experience", "/projects", "/thoughts"].map(

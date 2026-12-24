@@ -1,6 +1,6 @@
 import Section from "@/components/ui/section";
 import PageTransition from "@/components/layout/page-transition";
-import HomeSections from "@/components/ui/home-sections";
+import HomeSections from "@/components/home/home-sections";
 
 // Re-render daily so the Experience total keeps counting up for a "Present" role.
 export const revalidate = 86400;

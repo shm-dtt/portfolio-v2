@@ -1,0 +1,170 @@
+"use client";
+
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+
+/** How long a tagline stays fully visible. */
+const HOLD_MS = 3200;
+/** Fade lengths; keep in sync with .tagline-in / .tagline-out in globals.css. */
+const IN_MS = 600;
+const OUT_MS = 500;
+/** Delay between neighbouring letters, so the fade sweeps left to right. */
+const STAGGER_MS = 20;
+/**
+ * Each new letter starts fading in once the old letter in its place is this
+ * far through fading out. Both waves move at the same speed, so the gap is the
+ * same everywhere on the line and no spot sits empty.
+ */
+const OVERLAP = 0.5;
+const IN_OFFSET_MS = OUT_MS * OVERLAP;
+
+type State = { index: number; prev: number | null };
+
+/** The pre-paint script in the root layout picks the first line (null on the server). */
+const noopSubscribe = () => () => {};
+const readStart = () => Number(document.documentElement.dataset.tagline) || 0;
+const serverStart = () => null;
+
+/**
+ * Renders "<prefix> <tagline>" and cycles the tagline through `lines` in a
+ * shuffled order. The old line's letters fade out left to right, and each new
+ * letter starts fading in once the old one in its place is half gone.
+ *
+ * Everything is stacked in one grid cell: invisible copies of every full
+ * heading (so the box is always as tall as the tallest one and nothing below
+ * moves), the outgoing line, and the live line. The tagline flows inline after
+ * the prefix and wraps like normal text. Until hydration a small stylesheet
+ * shows the line the layout script picked, so there's no flash. Instant swap
+ * under prefers-reduced-motion.
+ */
+export default function TaglineFade({ prefix, lines }: { prefix: string; lines: string[] }) {
+  const start = useSyncExternalStore(noopSubscribe, readStart, serverStart);
+  const [state, setState] = useState<State | null>(null);
+
+  useEffect(() => {
+    if (start === null || lines.length < 2) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let index = start % lines.length;
+    let queue: number[] = [];
+    let timer: ReturnType<typeof setTimeout> | undefined;
+
+    const schedule = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (queue.length === 0) queue = shuffled(lines.length, index);
+        const prev = index;
+        index = queue.shift()!;
+        if (reduceMotion.matches) {
+          setState({ index, prev: null });
+          schedule();
+          return;
+        }
+        setState({ index, prev });
+        const outEnd = waveMs(lines[prev], OUT_MS);
+        const inEnd = IN_OFFSET_MS + waveMs(lines[index], IN_MS);
+        timer = setTimeout(() => {
+          setState({ index, prev: null });
+          schedule();
+        }, Math.max(outEnd, inEnd));
+      }, HOLD_MS);
+    };
+
+    // Don't rotate (or skip lines) in a background tab; settle on the current one.
+    const onVisibility = () => {
+      clearTimeout(timer);
+      if (document.hidden) setState({ index, prev: null });
+      else schedule();
+    };
+
+    schedule();
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [start, lines]);
+
+  let live: ReactNode;
+  let outgoing: ReactNode = null;
+  if (start === null) {
+    const opt = (i: number) => `[data-tagline-option="${i}"]`;
+    const css = [
+      `html:not([data-tagline]) [data-tagline-option]:not(${opt(0)})`,
+      ...lines.map((_, i) => `html[data-tagline="${i}"] [data-tagline-option]:not(${opt(i)})`),
+    ].join(",");
+    live = (
+      <>
+        {lines.map((line, i) => (
+          <span key={i} data-tagline-option={i}>
+            {line}
+          </span>
+        ))}
+        {lines.length > 1 && <style>{`${css}{display:none}`}</style>}
+      </>
+    );
+  } else {
+    const { index, prev } = state ?? { index: start % lines.length, prev: null };
+    const line = lines[index];
+    live = (
+      <>
+        {/* Keyed so a new line remounts its letters and replays the fade. */}
+        <span key={`${index}-${prev}`} aria-hidden>
+          {prev === null ? line : letters(line, "tagline-in", IN_OFFSET_MS)}
+        </span>
+        <span className="sr-only">{line}</span>
+      </>
+    );
+    if (prev !== null) {
+      outgoing = (
+        <span key={`out-${prev}-${index}`} aria-hidden className="[grid-area:1/1]">
+          {/* Holds the prefix's space without drawing it twice. */}
+          <span className="invisible">{prefix} </span>
+          <em className="text-neutral-500">{letters(lines[prev], "tagline-out", 0)}</em>
+        </span>
+      );
+    }
+  }
+
+  return (
+    <span className="grid">
+      {lines.map((line, i) => (
+        <span key={i} aria-hidden className="invisible [grid-area:1/1]">
+          {prefix} <em>{line}</em>
+        </span>
+      ))}
+      {outgoing}
+      <span className="[grid-area:1/1]">
+        {prefix} <em className="text-neutral-500">{live}</em>
+      </span>
+    </span>
+  );
+}
+
+/** One span per letter with a staggered animation; spaces stay plain text so wrapping is unchanged. */
+function letters(line: string, className: string, offsetMs: number) {
+  return Array.from(line, (ch, i) =>
+    ch === " " ? (
+      " "
+    ) : (
+      <span key={i} className={className} style={{ animationDelay: `${offsetMs + i * STAGGER_MS}ms` }}>
+        {ch}
+      </span>
+    ),
+  );
+}
+
+/** Time for a whole wave to finish: the last letter's delay plus one fade. */
+function waveMs(line: string, fadeMs: number) {
+  return (line.length - 1) * STAGGER_MS + fadeMs;
+}
+
+/** Indices 0..n-1 in random order, never starting with `avoid` (no repeat across cycles). */
+function shuffled(n: number, avoid: number) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  if (a[0] === avoid) [a[0], a[n - 1]] = [a[n - 1], a[0]];
+  return a;
+}

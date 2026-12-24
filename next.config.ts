@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { Data } from "@/lib/siteConfig";
+import { Data } from "@/lib/site-config";
 
 const nextConfig: NextConfig = {
   images: {
@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
       {
         protocol: "https",
         hostname: "avatars.githubusercontent.com",
+      },
+      {
+        // Google Drive thumbnails: the Resume tile's page preview.
+        protocol: "https",
+        hostname: "lh3.googleusercontent.com",
+        pathname: "/d/**",
       },
     ],
   },

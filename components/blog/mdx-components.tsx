@@ -1,6 +1,6 @@
 import Image from "next/image";
 import * as runtime from "react/jsx-runtime";
-import { HoverButton } from "./ui/hover-button";
+import { HoverButton } from "@/components/ui/hover-button";
 
 const MDXComponents = (code: string) => {
   const fn = new Function(code);

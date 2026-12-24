@@ -2,11 +2,32 @@
 
 import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
+import type { Theme } from "@/lib/theme";
 
-// Colours as 0–1 RGB, matching the site's Tailwind palette.
-const SURFACE: [number, number, number] = [0.969, 0.969, 0.969]; // #f7f7f7
-const LAND: [number, number, number] = [0.639, 0.639, 0.639]; // neutral-400
-const MARKER: [number, number, number] = [0.145, 0.388, 0.922]; // blue-600
+type RGB = [number, number, number];
+
+// Colours as 0–1 RGB, matching the site's palette in each theme (globals.css):
+// the same roles in both (canvas surface, grey land, blue-600 marker),
+// so the night globe is the day one in the dark theme's slate-and-blue.
+const PALETTE: Record<Theme, { surface: RGB; land: RGB; marker: RGB }> = {
+  light: {
+    surface: [0.969, 0.969, 0.969], // canvas #f7f7f7
+    land: [0.639, 0.639, 0.639], // neutral-400
+    marker: [0.145, 0.388, 0.922], // blue-600
+  },
+  dark: {
+    surface: [0.043, 0.051, 0.071], // canvas #0b0d12
+    land: [0.541, 0.569, 0.627], // dark-theme neutral-500 #8a91a0 (one step up: dots read dimmer on dark)
+    marker: [0.427, 0.608, 1], // dark-theme blue-600 #6d9bff
+  },
+};
+
+/** A full turn when the theme is switched from the globe. */
+const SPIN_MS = 1200;
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+
+const currentTheme = (): Theme =>
+  document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 
 // Zoom: the globe is drawn this much larger than the canvas, so the canvas
 // shows a close-up around the location instead of the whole sphere.
@@ -22,6 +43,8 @@ type Instance = {
   play: () => void;
   pause: () => void;
   resize: () => void;
+  setTheme: (theme: Theme) => void;
+  spin: () => void;
 };
 
 /**
@@ -50,6 +73,7 @@ function createInstance(
   const theta = deg(lat);
   const marker: [number, number] = [lat, lng];
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const colors = PALETTE[currentTheme()];
 
   return import("cobe").then(({ default: createGlobe }) => {
     let size = canvas.offsetWidth;
@@ -62,8 +86,8 @@ function createInstance(
       shading: 0,
       dark: 0,
       diffuse: 1,
-      baseColor: SURFACE,
-      mapColor: LAND,
+      baseColor: colors.surface,
+      mapColor: colors.land,
       scale: ZOOM,
       // Denser dots, since the zoom spreads them out: enough for coastlines
       // to read.
@@ -71,7 +95,7 @@ function createInstance(
       mapBrightness: 4,
       mapFade: 0.35,
       glowColor: [1, 1, 1],
-      markerColor: MARKER,
+      markerColor: colors.marker,
       markerElevation: 0,
       markers: [{ location: marker, size: 0.06 }],
     });
@@ -81,15 +105,29 @@ function createInstance(
     // box that pushes the canvas out of place.
     const node = canvas.parentElement ?? canvas;
 
+    const setTheme = (theme: Theme) => {
+      const c = PALETTE[theme];
+      globe.update({ baseColor: c.surface, mapColor: c.land, markerColor: c.marker });
+    };
+    // Follow the attribute the page's CSS reads, not React's copy of the
+    // theme state: the two can briefly disagree, and the globe must match the
+    // colours actually on screen. Lives as long as the (single) instance.
+    new MutationObserver(() => setTheme(currentTheme())).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     // Sway gently either side of the location (a little, so it stays
     // centred) while the marker pulses. The clock is shared across mounts,
     // so coming back to the page continues the motion instead of jumping.
     let frame = 0;
+    let spinStart = -Infinity;
     const t0 = performance.now();
     const tick = (now: number) => {
       const t = (now - t0) / 1000;
+      const turn = easeInOut(Math.min(1, (now - spinStart) / SPIN_MS)) * Math.PI * 2;
       globe.update({
-        phi: phi + Math.sin(t * 0.3) * 0.15,
+        phi: phi + Math.sin(t * 0.3) * 0.15 + turn,
         markers: [{ location: marker, size: 0.06 + Math.sin(t * 2.5) * 0.02 }],
       });
       frame = requestAnimationFrame(tick);
@@ -114,8 +152,20 @@ function createInstance(
         size = w;
         globe.update({ width: size, height: size });
       },
+      setTheme,
+      // Turn once around (the sway and pulse carry on underneath). Skipped
+      // with reduced motion, where there is no animation loop.
+      spin: () => {
+        if (still) return;
+        spinStart = performance.now();
+      },
     };
   });
+}
+
+/** Spin the live globe a full turn (used when it switches the theme). */
+export function spinGlobe() {
+  instance?.spin();
 }
 
 /**
@@ -130,6 +180,8 @@ function createInstance(
  *   while the globe is on screen (and the browser pauses it in hidden tabs).
  * - With reduced motion, it draws one still frame and never animates.
  * - Without WebGL, cobe draws nothing and the canvas stays empty.
+ * - Its colours follow <html data-theme>, the same attribute the page's CSS
+ *   uses (see lib/theme.ts), so the two can't drift apart.
  */
 export default function Globe({
   location,
@@ -153,6 +205,8 @@ export default function Globe({
       if (cancelled || !g) return;
       if (g.node.parentNode !== host) host.appendChild(g.node);
       g.resize();
+      // The theme may have changed while the globe was off the page.
+      g.setTheme(currentTheme());
 
       const visibility = new IntersectionObserver(([entry]) =>
         entry.isIntersecting ? g.play() : g.pause(),

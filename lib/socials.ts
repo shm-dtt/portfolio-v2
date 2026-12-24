@@ -1,6 +1,6 @@
 import type { ComponentType, SVGProps } from "react";
-import { Data } from "@/lib/siteConfig";
-import { Gmail, GitHub, LinkedIn, XformerlyTwitter } from "@/components/icons/IconLibrary";
+import { Data } from "@/lib/site-config";
+import { Gmail, GitHub, LinkedIn, XformerlyTwitter } from "@/components/icons/icon-library";
 
 export type Social = {
   name: string;

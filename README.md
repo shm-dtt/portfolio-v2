@@ -32,21 +32,29 @@ npm run dev        # http://localhost:3000, rebuilds MDX on change
 | `npm run lint`  | ESLint (`eslint-config-next/core-web-vitals`) |
 | `npm run pretty`| Prettier across the repo                      |
 
-Optional: set `NEXT_PUBLIC_APP_URL` to override the site URL used for metadata, the sitemap and robots.txt. It defaults to `Data.links.portfolio` in `lib/siteConfig.ts`.
+Optional: set `NEXT_PUBLIC_APP_URL` to override the site URL used for metadata, the sitemap and robots.txt. It defaults to `Data.links.portfolio` in `lib/site-config.ts`.
 
 ## Where things live
 
 ```
-app/                  routes (home, /experience, /projects, /thoughts, /api/og, sitemap, robots)
-components/           layout (navbar, footer) and UI pieces
-content/thoughts/*.mdx blog posts
-lib/siteConfig.ts     name, links, experience and project data
-public/images/        logos and blog images
+app/                    routes (home, /experience, /projects, /thoughts, /api/og, sitemap, robots)
+components/
+  layout/               navbar, footer, page transition, scroll-to-top
+  home/                 home page sections, globe, local time, tagline
+  sections/             experience card, project bento
+  github/               contribution graph, heatmap, wave, explorer
+  blog/                 MDX components, table of contents, share button
+  ui/                   shared primitives (bento, section, count, buttons…)
+  icons/                icon library
+content/thoughts/*.mdx  blog posts
+lib/site-config.ts      name, links, experience and project data
+public/images/          blog images, logos/ for company logos
+assets/                 fonts and images used by the OG image route
 ```
 
 ### Editing content
 
-- **Profile, experience, projects:** edit `lib/siteConfig.ts`. Set `pinned: true` on a project to keep it on the home page.
+- **Profile, experience, projects:** edit `lib/site-config.ts`. Set `pinned: true` on a project to keep it on the home page.
 - **New blog post:** add `content/thoughts/<slug>.mdx` with this frontmatter:
 
   ```mdx

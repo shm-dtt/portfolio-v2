@@ -1,6 +1,6 @@
 import Section from "@/components/ui/section";
-import Card from "@/components/ui/experience-card";
-import { experience } from "@/lib/siteConfig";
+import Card from "@/components/sections/experience-card";
+import { experience } from "@/lib/site-config";
 import { Metadata } from "next";
 import PageTitle from "@/components/ui/page-title";
 import PageTransition from "@/components/layout/page-transition";
