@@ -18,9 +18,10 @@ const items = [
  * - an index ("01") in the small-caps tile-label style;
  * - a square marker, as on the experience timeline: filled blue for the page
  *   you're on, hollow otherwise;
- * - the section name in the display serif, like the page titles;
- * - the current section is shaded with the fading hatch used for "featured"
- *   and "current" things elsewhere.
+ * - the section name in the display serif, like the page titles, in blue
+ *   for the page you're on;
+ * - hovering a section fades in the hatch used for "featured" and "current"
+ *   things elsewhere.
  */
 export default function Navbar() {
   const pathname = usePathname();
@@ -56,12 +57,10 @@ export default function Navbar() {
                 aria-current={active ? "page" : undefined}
                 className="group relative flex h-full flex-col justify-between gap-3 overflow-hidden px-3 py-3 sm:gap-4 sm:px-6 sm:py-4"
               >
-                {active && (
-                  <span
-                    aria-hidden
-                    className="hatch pointer-events-none absolute inset-0 opacity-50 [mask-image:linear-gradient(to_left,black,transparent)]"
-                  />
-                )}
+                <span
+                  aria-hidden
+                  className="hatch pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 [mask-image:linear-gradient(to_left,black,transparent)] group-hover:opacity-50"
+                />
                 <span aria-hidden className="relative flex items-center justify-between">
                   <span className="text-[10px] tracking-[0.14em] text-neutral-400 tabular-nums sm:text-[11px]">
                     {String(i + 1).padStart(2, "0")}
@@ -77,8 +76,8 @@ export default function Navbar() {
                 </span>
                 <span
                   className={cn(
-                    "relative -my-1 truncate py-1 font-display text-lg leading-tight transition-colors group-hover:text-blue-600 sm:text-2xl",
-                    active ? "text-neutral-900" : "text-neutral-500",
+                    "relative -my-1 truncate py-1 font-display text-lg leading-tight transition-colors sm:text-2xl",
+                    active ? "text-blue-600" : "text-neutral-500 group-hover:text-neutral-900",
                   )}
                 >
                   {item.label}
