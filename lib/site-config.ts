@@ -80,6 +80,8 @@ export type Project = {
   name: string;
   year: number;
   description: string;
+  /** One sentence, shown in the home page's Projects tile. */
+  shortDescription: string;
   techUsed: string[];
   link: string;
   image?: string;
@@ -91,6 +93,7 @@ export type Project = {
 export const projects: Project[] = [
   {
     name: "BillMint",
+    shortDescription: "A simple invoice maker for small businesses in India with live PDF preview.",
     year: 2026,
     description:
       "A simple invoice maker for small businesses in India. Fill in a form, see the PDF update as you type, and download it. It also keeps your invoice numbers in order and remembers your customers.",
@@ -100,6 +103,7 @@ export const projects: Project[] = [
   },
   {
     name: "Wardrobe",
+    shortDescription: "A personal digital wardrobe that mixes outfits from your clothing photos.",
     year: 2026,
     description:
       "A personal digital wardrobe. Upload a clothing photo, the background is removed in the browser, and a swipe-based dresser mixes outfits.",
@@ -108,6 +112,7 @@ export const projects: Project[] = [
   },
   {
     name: "Spotify Wrapped",
+    shortDescription: "A custom card maker styled after Spotify Wrapped 2026.",
     year: 2026,
     description:
       "A custom card maker styled after the Spotify Wrapped 2026 design. Build your own shareable recap cards.",
@@ -117,6 +122,7 @@ export const projects: Project[] = [
   },
   {
     name: "Spotify Status",
+    shortDescription: "A live now-playing widget showing what I'm listening to on Spotify.",
     year: 2025,
     description:
       "A live now-playing widget that shows what I'm listening to on Spotify, with the track & artist (also powers the \"listening to\" line on my home page).",
@@ -126,6 +132,7 @@ export const projects: Project[] = [
   },
   {
     name: "Claude Usage",
+    shortDescription: "A VS Code extension showing your Claude usage credits in the status bar.",
     year: 2026,
     description:
       "VS Code extension that shows your monthly Claude usage credits in the status bar, with warnings at 80% and 95%.",
@@ -135,14 +142,17 @@ export const projects: Project[] = [
   },
   {
     name: "Wallendar",
+    shortDescription: "A web app that turns your images into calendar desktop wallpapers.",
     year: 2025,
     description:
       "A Web-app to transform your images into calendar desktop wallpapers.",
     techUsed: ["NextJS", "Zustand", "shadcn/ui"],
     link: "https://wallendar.vercel.app/",
+    pinned: true,
   },
   {
     name: "KeyTones",
+    shortDescription: "A fast, free tool to extract color palettes from images.",
     year: 2025,
     description:
       "Fast and free tool to extract color palettes from images",
@@ -152,6 +162,7 @@ export const projects: Project[] = [
   },
   {
     name: "Chroma-Vue",
+    shortDescription: "A video color timeline generator built from each frame's average color.",
     year: 2025,
     description:
       "A fast video color timeline generator that extracts the average color from each frame.",
@@ -161,6 +172,7 @@ export const projects: Project[] = [
   },
   {
     name: "Marquer",
+    shortDescription: "A browser extension to share bookmark tabs and folders with anyone.",
     year: 2025,
     description:
       "Browser extension/add-on to share bookmark tab/folders/sub-folders with anyone.",
@@ -170,6 +182,7 @@ export const projects: Project[] = [
   },
   {
     name: "Nest",
+    shortDescription: "A web app for finding the best spot for your Wi-Fi router.",
     year: 2025,
     description: "Web App for finding the best spot for your Wi-Fi router.",
     techUsed: ["NextJS", "Tailwind CSS", "TypeScript"],
@@ -178,6 +191,7 @@ export const projects: Project[] = [
   },
   {
     name: "Envoy",
+    shortDescription: "An email tool for sending, scheduling and tracking emails across timezones.",
     year: 2024,
     description:
       "Email management tool enabling sending, scheduling, and tracking emails across timezones, ensuring seamless email management and real-time email notifications upon reading.",
@@ -186,6 +200,7 @@ export const projects: Project[] = [
   },
   {
     name: "Blog On",
+    shortDescription: "A full-stack blog app with TensorFlowJS sentiment prediction.",
     year: 2023,
     description:
       "Blog On is a full-stack web application that allows users to create, read, update, and delete blog posts. The application also uses TensorFlowJS to predict the sentiment of the blog post and to identify a human user during registration.",
@@ -201,6 +216,7 @@ export const projects: Project[] = [
   },
   {
     name: "YT Playlist Duration",
+    shortDescription: "A Chrome extension showing total and average time of YouTube playlists.",
     year: 2023,
     description:
       "A Chrome-based JavaScript application to display the total time of a YT playlist, average time, and playback speed variations for YouTube playlists. This extension is available on the Chrome Web Store. ",
@@ -209,6 +225,7 @@ export const projects: Project[] = [
   },
   {
     name: "Brain Games",
+    shortDescription: "A collection of brain games testing memory, attention and problem-solving.",
     year: 2023,
     description:
       "A collection of brain games that test your memory, attention, and problem-solving skills. The application is built using React JS and Firebase for authentication and data storage.",

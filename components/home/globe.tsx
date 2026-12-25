@@ -9,16 +9,22 @@ type RGB = [number, number, number];
 // Colours as 0–1 RGB, matching the site's palette in each theme (globals.css):
 // the same roles in both (canvas surface, grey land, blue-600 marker),
 // so the night globe is the day one in the dark theme's slate-and-blue.
-const PALETTE: Record<Theme, { surface: RGB; land: RGB; marker: RGB }> = {
+const PALETTE: Record<Theme, { surface: RGB; land: RGB; marker: RGB; size: number; pulse: number }> = {
   light: {
     surface: [0.969, 0.969, 0.969], // canvas #f7f7f7
     land: [0.639, 0.639, 0.639], // neutral-400
     marker: [0.145, 0.388, 0.922], // blue-600
+    size: 0.06,
+    pulse: 0.02,
   },
   dark: {
     surface: [0.043, 0.051, 0.071], // canvas #0b0d12
     land: [0.541, 0.569, 0.627], // dark-theme neutral-500 #8a91a0 (one step up: dots read dimmer on dark)
-    marker: [0.427, 0.608, 1], // dark-theme blue-600 #6d9bff
+    // Brighter, near-white sky blue, bigger, and a deeper pulse: the
+    // slate-blue marker sank into the dark surface.
+    marker: [0.55, 0.9, 1],
+    size: 0.09,
+    pulse: 0.04,
   },
 };
 
@@ -77,6 +83,7 @@ function createInstance(
 
   return import("cobe").then(({ default: createGlobe }) => {
     let size = canvas.offsetWidth;
+    let look = colors;
     const globe = createGlobe(canvas, {
       devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2),
       width: size,
@@ -97,7 +104,7 @@ function createInstance(
       glowColor: [1, 1, 1],
       markerColor: colors.marker,
       markerElevation: 0,
-      markers: [{ location: marker, size: 0.06 }],
+      markers: [{ location: marker, size: colors.size }],
     });
     canvas.style.opacity = "1";
     // cobe wraps the canvas in a 100%-sized div of its own; that wrapper, not
@@ -107,6 +114,7 @@ function createInstance(
 
     const setTheme = (theme: Theme) => {
       const c = PALETTE[theme];
+      look = c;
       globe.update({ baseColor: c.surface, mapColor: c.land, markerColor: c.marker });
     };
     // Follow the attribute the page's CSS reads, not React's copy of the
@@ -128,7 +136,7 @@ function createInstance(
       const turn = easeInOut(Math.min(1, (now - spinStart) / SPIN_MS)) * Math.PI * 2;
       globe.update({
         phi: phi + Math.sin(t * 0.3) * 0.15 + turn,
-        markers: [{ location: marker, size: 0.06 + Math.sin(t * 2.5) * 0.02 }],
+        markers: [{ location: marker, size: look.size + Math.sin(t * 2.5) * look.pulse }],
       });
       frame = requestAnimationFrame(tick);
     };

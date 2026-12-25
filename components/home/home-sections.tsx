@@ -42,8 +42,8 @@ import { experienceTotalLabel } from "@/lib/experience-duration";
  * The intro's social links replace the footer socials on this page (hidden
  * here); the tech stack is a sentence in the intro.
  */
-// Matches the three posts shown in Thoughts, so the two lists sit level.
-const MIN_HOME_PROJECTS = 3;
+// Fewest projects shown in the home Projects tile (pinned ones can add more).
+const MIN_HOME_PROJECTS = 4;
 
 export default function HomeSections() {
   const allThoughts = sortPosts(posts.filter((post) => post.published));
@@ -64,7 +64,7 @@ export default function HomeSections() {
         <TileHeading id="home-projects" count={projects.length}>
           Projects
         </TileHeading>
-        <ProjectList items={homeProjects} />
+        <ProjectList items={homeProjects} short />
         <ViewAll href="/projects" />
       </Tile>
 
@@ -90,7 +90,6 @@ export default function HomeSections() {
                 <span className="min-w-0 flex-1 text-pretty">{post.title}</span>
                 <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
                   {new Date(post.date).toLocaleDateString("en-IN", {
-                    day: "2-digit",
                     month: "short",
                     year: "numeric",
                   })}

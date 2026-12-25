@@ -136,7 +136,7 @@ export default function ProjectBento({
 }
 
 /** Compact list rows (name, year, description), as used in the home page's Projects tile. */
-export function ProjectList({ items }: { items: Project[] }) {
+export function ProjectList({ items, short }: { items: Project[]; short?: boolean }) {
   return (
     <ul className="flex flex-col group/list">
       {items.map((project) => (
@@ -157,7 +157,7 @@ export function ProjectList({ items }: { items: Project[] }) {
                 {project.year}
               </span>
             </span>
-            <span className="text-sm text-neutral-500 text-pretty">{project.description}</span>
+            <span className="text-sm text-neutral-500 text-pretty">{short ? project.shortDescription : project.description}</span>
           </Link>
         </li>
       ))}
