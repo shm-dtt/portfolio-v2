@@ -116,6 +116,15 @@ export const projects: Project[] = [
     mini: true,
   },
   {
+    name: "Spotify Status",
+    year: 2025,
+    description:
+      "A live now-playing widget that shows what I'm listening to on Spotify, with the track & artist (also powers the \"listening to\" line on my home page).",
+    techUsed: ["NextJS", "Spotify API"],
+    link: "https://shmdtt-spotify.vercel.app",
+    mini: true,
+  },
+  {
     name: "Claude Usage",
     year: 2026,
     description:
