@@ -6,6 +6,11 @@ import TaglineFade from "@/components/home/tagline-fade";
 /** Base URL of the deployed spotify-status app. */
 const SPOTIFY_STATUS_URL = "https://shmdtt-spotify.vercel.app";
 const POLL_MS = 10_000;
+/**
+ * Longest "listening to ..." line allowed, so it never wraps onto more lines than
+ * the hardcoded taglines already take (no height change, no gap below).
+ */
+const MAX_CHARS = 63;
 
 type NowPlaying = { artist: string; isPlaying: boolean; title: string };
 
@@ -15,7 +20,7 @@ type NowPlaying = { artist: string; isPlaying: boolean; title: string };
  * unreachable means the normal taglines only.
  */
 export default function SpotifyTagline({ prefix, lines }: { prefix: string; lines: string[] }) {
-  const [spotifyLine, setSpotifyLine] = useState<string | null>(null);
+  const [song, setSong] = useState<NowPlaying | null>(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -27,12 +32,12 @@ export default function SpotifyTagline({ prefix, lines }: { prefix: string; line
         const data: NowPlaying | false | { error: string } = await res.json();
         if (cancelled) return;
         if (data && "isPlaying" in data && data.isPlaying && data.title && data.artist) {
-          setSpotifyLine(`listening to ${data.title} by ${data.artist}.`);
+          setSong(data);
         } else {
-          setSpotifyLine(null);
+          setSong(null);
         }
       } catch {
-        if (!cancelled) setSpotifyLine(null);
+        if (!cancelled) setSong(null);
       }
     };
 
@@ -46,5 +51,9 @@ export default function SpotifyTagline({ prefix, lines }: { prefix: string; line
     };
   }, []);
 
-  return <TaglineFade prefix={prefix} lines={spotifyLine ? [...lines, spotifyLine] : lines} />;
+  // Full line if it fits, else just the title, else skip the line (no truncating).
+  const line = song
+    ? [`listening to ${song.title} by ${song.artist}.`, `listening to ${song.title}.`].find((l) => l.length <= MAX_CHARS)
+    : undefined;
+  return <TaglineFade prefix={prefix} lines={line ? [...lines, line] : lines} />;
 }

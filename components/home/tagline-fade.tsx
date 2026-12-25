@@ -29,7 +29,7 @@ const serverStart = () => null;
  * shuffled order. The old line's letters fade out left to right, and each new
  * letter starts fading in once the old one in its place is half gone.
  *
- * Everything is stacked in one grid cell: invisible copies of every full
+ * Everything is stacked in one grid cell: invisible copies of the first
  * heading (so the box is always as tall as the tallest one and nothing below
  * moves), the outgoing line, and the live line. The tagline flows inline after
  * the prefix and wraps like normal text. Until hydration a small stylesheet
