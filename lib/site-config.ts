@@ -110,7 +110,7 @@ export const projects: Project[] = [
     name: "Spotify Wrapped",
     year: 2026,
     description:
-      "My own Spotify Wrapped for 2026: a recap of my top tracks, artists and listening habits for the year.",
+      "A custom card maker styled after the Spotify Wrapped 2026 design. Build your own shareable recap cards.",
     techUsed: ["HTML", "JavaScript", "Spotify API", "Vercel"],
     link: "https://shm-spotify-wrapped-2026.vercel.app/",
     mini: true,
