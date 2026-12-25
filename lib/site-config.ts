@@ -105,7 +105,6 @@ export const projects: Project[] = [
       "A personal digital wardrobe. Upload a clothing photo, the background is removed in the browser, and a swipe-based dresser mixes outfits.",
     techUsed: ["NextJS", "TypeScript", "Neon Postgres", "Drizzle", "Vercel Blob"],
     link: "https://wardrobe.sohamdutta.in/",
-    mini: true,
   },
   {
     name: "Spotify Wrapped",
