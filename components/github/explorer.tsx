@@ -121,10 +121,6 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
               <span className="w-4 border-t border-dotted border-neutral-900/50" />
               4-week avg
             </span>
-            <span className="flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full border-[1.5px] border-blue-600 bg-white" />
-              Peak
-            </span>
           </div>
         )}
       </div>
