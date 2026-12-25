@@ -27,7 +27,7 @@ export default function SpotifyTagline({ prefix, lines }: { prefix: string; line
         const data: NowPlaying | false | { error: string } = await res.json();
         if (cancelled) return;
         if (data && "isPlaying" in data && data.isPlaying && data.title && data.artist) {
-          setSpotifyLine(`listening to ${data.title} by ${data.artist}`);
+          setSpotifyLine(`listening to ${data.title} by ${data.artist}.`);
         } else {
           setSpotifyLine(null);
         }
