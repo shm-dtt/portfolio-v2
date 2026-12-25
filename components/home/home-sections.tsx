@@ -10,6 +10,7 @@ import {
 } from "@/lib/site-config";
 import { cn, sortPosts } from "@/lib/utils";
 import { LinkTile, Tile, TileHeading, TileLabel, ViewAll } from "@/components/ui/bento";
+import { ProjectList } from "@/components/sections/project-bento";
 import GithubGraph from "@/components/github/github-graph";
 import Favicon from "@/components/ui/favicon";
 import LocalTime, { SkyIcon } from "@/components/home/local-time";
@@ -63,32 +64,7 @@ export default function HomeSections() {
         <TileHeading id="home-projects" count={projects.length}>
           Projects
         </TileHeading>
-        <ul className="flex flex-col group/list">
-          {homeProjects.map((project) => (
-            <li key={project.name} className="border-b border-neutral-200 last:border-b-0">
-              <Link
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex flex-col gap-0.5 py-3"
-              >
-                <span className="flex items-baseline justify-between gap-4">
-                  <span className="flex min-w-0 items-center gap-1 text-neutral-900 transition-colors group-has-[a:hover]/list:text-neutral-400 group-hover:!text-blue-600">
-                    <Favicon href={project.link} className="mr-1.5 h-4 w-4" />
-                    {project.name}
-                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                  <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
-                    {project.year}
-                  </span>
-                </span>
-                <span className="text-sm text-neutral-500 text-pretty">
-                  {project.description}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <ProjectList items={homeProjects} />
         <ViewAll href="/projects" />
       </Tile>
 

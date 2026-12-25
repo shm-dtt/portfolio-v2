@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { orderedProjects, projects, type Project } from "@/lib/site-config";
+import { mainProjects, orderedProjects, type Project } from "@/lib/site-config";
 import { cn } from "@/lib/utils";
 import Favicon from "@/components/ui/favicon";
 
@@ -106,9 +106,17 @@ export function ProjectCard({
 }
 
 /** Card grid: 1 column → 2 (sm) → 3 (lg). The first card is featured (wide). */
-export default function ProjectBento({ limit }: { limit?: number }) {
-  const items = limit ? orderedProjects.slice(0, limit) : projects;
-  const start = items.map((_, i) => (i === 0 ? 2 : 1));
+export default function ProjectBento({
+  limit,
+  items: itemsProp,
+  featureFirst = true,
+}: {
+  limit?: number;
+  items?: Project[];
+  featureFirst?: boolean;
+}) {
+  const items = itemsProp ?? (limit ? orderedProjects.slice(0, limit) : mainProjects);
+  const start = items.map((_, i) => (featureFirst && i === 0 ? 2 : 1));
   const weights = items.map((p) => p.description.length);
   const smSpans = fillRows(start, 2, weights);
   const lgSpans = fillRows(start, 3, weights);
@@ -116,8 +124,41 @@ export default function ProjectBento({ limit }: { limit?: number }) {
   return (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((project, i) => (
-        <li key={`${project.name}-${i}`} className={cn(SM_SPAN[smSpans[i]], LG_SPAN[lgSpans[i]])}>
-          <ProjectCard project={project} featured={i === 0} />
+        <li
+          key={`${project.name}-${i}`}
+          className={cn(SM_SPAN[smSpans[i]], LG_SPAN[lgSpans[i]])}
+        >
+          <ProjectCard project={project} featured={featureFirst && i === 0} />
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** Compact list rows (name, year, description), as used in the home page's Projects tile. */
+export function ProjectList({ items }: { items: Project[] }) {
+  return (
+    <ul className="flex flex-col group/list">
+      {items.map((project) => (
+        <li key={project.name} className="border-b border-neutral-200 last:border-b-0">
+          <Link
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex flex-col gap-0.5 py-3"
+          >
+            <span className="flex items-baseline justify-between gap-4">
+              <span className="flex min-w-0 items-center gap-1 text-neutral-900 transition-colors group-has-[a:hover]/list:text-neutral-400 group-hover:!text-blue-600">
+                <Favicon href={project.link} className="mr-1.5 h-4 w-4" />
+                {project.name}
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0 opacity-50 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
+              <span className="text-sm text-neutral-500 whitespace-nowrap tabular-nums">
+                {project.year}
+              </span>
+            </span>
+            <span className="text-sm text-neutral-500 text-pretty">{project.description}</span>
+          </Link>
         </li>
       ))}
     </ul>

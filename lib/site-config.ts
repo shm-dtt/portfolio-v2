@@ -84,6 +84,8 @@ export type Project = {
   link: string;
   image?: string;
   pinned?: boolean;
+  /** Small side project: shown under "Other mini projects" on the projects page. */
+  mini?: boolean;
 };
 
 export const projects: Project[] = [
@@ -95,6 +97,33 @@ export const projects: Project[] = [
     techUsed: ["NextJS", "TypeScript", "Tailwind CSS", "Supabase", "Upstash Redis", "pdfmake"],
     link: "https://billmint.vercel.app/",
     pinned: true,
+  },
+  {
+    name: "Wardrobe",
+    year: 2026,
+    description:
+      "A personal digital wardrobe. Upload a clothing photo, the background is removed in the browser, and a swipe-based dresser mixes outfits.",
+    techUsed: ["NextJS", "TypeScript", "Neon Postgres", "Drizzle", "Vercel Blob"],
+    link: "https://wardrobe.sohamdutta.in/",
+    mini: true,
+  },
+  {
+    name: "Spotify Wrapped",
+    year: 2026,
+    description:
+      "My own Spotify Wrapped for 2026: a recap of my top tracks, artists and listening habits for the year.",
+    techUsed: ["HTML", "JavaScript", "Spotify API", "Vercel"],
+    link: "https://shm-spotify-wrapped-2026.vercel.app/",
+    mini: true,
+  },
+  {
+    name: "Claude Usage",
+    year: 2026,
+    description:
+      "VS Code extension that shows your monthly Claude usage credits in the status bar, with warnings at 80% and 95%.",
+    techUsed: ["VS Code API", "JavaScript"],
+    link: "https://github.com/shm-dtt/claude-vscode",
+    mini: true,
   },
   {
     name: "Wallendar",
@@ -111,6 +140,7 @@ export const projects: Project[] = [
       "Fast and free tool to extract color palettes from images",
     techUsed: ["NextJS", "Tailwind CSS", "shadcn/ui"],
     link: "https://keytones.vercel.app",
+    mini: true
   },
   {
     name: "Chroma-Vue",
@@ -119,6 +149,7 @@ export const projects: Project[] = [
       "A fast video color timeline generator that extracts the average color from each frame.",
     techUsed: ["Python", "FFmpeg", "Docker"],
     link: "https://github.com/shm-dtt/chroma-vue",
+    mini: true,
   },
   {
     name: "Marquer",
@@ -127,6 +158,7 @@ export const projects: Project[] = [
       "Browser extension/add-on to share bookmark tab/folders/sub-folders with anyone.",
     techUsed: ["HTML", "CSS", "JavaScript", "Manifest V3"],
     link: "https://marquer.vercel.app",
+    mini: true,
   },
   {
     name: "Nest",
@@ -178,6 +210,10 @@ export const projects: Project[] = [
 ];
 
 // Pinned projects first, otherwise original order (stable sort).
+export const mainProjects = projects.filter((p) => !p.mini);
+// Newest first; projects from the same year keep their order above (stable sort).
+export const miniProjects = projects.filter((p) => p.mini).sort((x, y) => y.year - x.year);
+
 export const orderedProjects = [...projects].sort(
   (a, b) => Number(!!b.pinned) - Number(!!a.pinned),
 );

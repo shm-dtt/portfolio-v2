@@ -6,13 +6,15 @@ export type Social = {
   name: string;
   url: string;
   Icon: ComponentType<SVGProps<SVGSVGElement>>;
+  /** Single-colour glyph (currentColor): drawn in the theme's strong neutral, blue on hover. */
+  mono?: boolean;
 };
 
 const all: (Omit<Social, "url"> & { url?: string })[] = [
   { name: "Email", url: Data.email, Icon: Gmail },
-  { name: "GitHub", url: Data.links.github, Icon: GitHub },
+  { name: "GitHub", url: Data.links.github, Icon: GitHub, mono: true },
   { name: "LinkedIn", url: Data.links.linkedin, Icon: LinkedIn },
-  { name: "X", url: Data.links.twitter, Icon: XformerlyTwitter },
+  { name: "X", url: Data.links.twitter, Icon: XformerlyTwitter, mono: true },
 ];
 
 /**

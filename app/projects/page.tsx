@@ -1,14 +1,15 @@
 import { Metadata } from "next";
 import PageTitle from "@/components/ui/page-title";
 import PageTransition from "@/components/layout/page-transition";
+import { Tile, TileHeading } from "@/components/ui/bento";
 import Section from "@/components/ui/section";
 import Count from "@/components/ui/count";
-import ProjectBento from "@/components/sections/project-bento";
-import { projects } from "@/lib/site-config";
+import ProjectBento, { ProjectList } from "@/components/sections/project-bento";
+import { miniProjects, projects } from "@/lib/site-config";
 
 export const metadata: Metadata = {
   title: "Projects - Soham Dutta",
-  description: "Interesting projects that I have worked on.",
+  description: "Over the years, I’ve worked on some fun and interesting ideas.",
 };
 
 export default function ProjectsPage() {
@@ -21,6 +22,14 @@ export default function ProjectsPage() {
           <Count n={projects.length} />
         </PageTitle>
         <ProjectBento />
+        {miniProjects.length > 0 && (
+          <Tile aria-labelledby="mini-projects">
+            <TileHeading id="mini-projects">
+              Other mini projects
+            </TileHeading>
+            <ProjectList items={miniProjects} />
+          </Tile>
+        )}
       </Section>
     </PageTransition>
   );
