@@ -382,8 +382,25 @@ html.theme-sweep::view-transition-new(root) {
   animation: contrib-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
+/* Contributions wave: line draws itself, fill and markers follow. */
+@keyframes wave-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes wave-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wave-ping {
+  from { transform: scale(1); opacity: 0.55; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+.wave-line { stroke-dasharray: 1; animation: wave-draw 1.3s cubic-bezier(0.4, 0, 0.2, 1) both; }
+.wave-area { animation: wave-fade 0.9s ease-out 0.5s both; }
+.wave-extras { animation: wave-fade 0.4s ease-out 1.2s both; }
+.wave-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wave-ping 1.8s ease-out 1.4s infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .contrib-pop { animation: none; }
+  .contrib-pop, .wave-line, .wave-area, .wave-extras, .wave-ping { animation: none; }
+  .wave-line { stroke-dasharray: none; }
 }
 
 /* Home tagline: the old line's letters fade out and the next line's fade in, each in a left-to-right wave

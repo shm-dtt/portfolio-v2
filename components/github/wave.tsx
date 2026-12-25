@@ -58,16 +58,30 @@ export default function Wave({
   const pts = vals.map((v, i) => [i * step, y(v)] as const);
   const clamp = (n: number) => Math.min(Math.max(n, pad), h);
 
-  let d = `M ${pts[0][0]} ${pts[0][1]}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] ?? p2;
-    d += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${clamp(p1[1] + (p2[1] - p0[1]) / 6)}, ${
-      p2[0] - (p3[0] - p1[0]) / 6
-    } ${clamp(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
-  }
+  const smooth = (p: (readonly [number, number])[]) => {
+    let out = `M ${p[0][0]} ${p[0][1]}`;
+    for (let i = 0; i < p.length - 1; i++) {
+      const p0 = p[i - 1] ?? p[i];
+      const p1 = p[i];
+      const p2 = p[i + 1];
+      const p3 = p[i + 2] ?? p2;
+      out += ` C ${p1[0] + (p2[0] - p0[0]) / 6} ${clamp(p1[1] + (p2[1] - p0[1]) / 6)}, ${
+        p2[0] - (p3[0] - p1[0]) / 6
+      } ${clamp(p2[1] - (p3[1] - p1[1]) / 6)}, ${p2[0]} ${p2[1]}`;
+    }
+    return out;
+  };
+  const d = smooth(pts);
+  // 4-week trailing average (this week + the 3 before): the pace behind the spiky weeks.
+  const avg = vals.map((_, i) => {
+    const part = vals.slice(Math.max(0, i - 3), i + 1);
+    return part.reduce((a, b) => a + b, 0) / part.length;
+  });
+  const trend = smooth(avg.map((v, i) => [i * step, y(v)] as const));
+  const peak = vals.indexOf(max);
+  const [px, py] = pts[peak];
+  const peakAnchor = px < 44 ? "start" : px > w - 44 ? "end" : "middle";
+  const [lx, ly] = pts[pts.length - 1];
   const area = `${d} L ${w} ${h} L 0 ${h} Z`;
   // Background grid: evenly spaced guides, labelled with the weekly count at
   // each height. The scale is sqrt, so the labels grow quadratically.
@@ -107,7 +121,13 @@ export default function Wave({
           if (e.pointerType === "mouse") setActive(null);
         }}
       >
-        <path d={area} className="fill-blue-100" />
+        <defs>
+          <linearGradient id="wave-fill" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" style={{ stopColor: "var(--color-blue-500)", stopOpacity: 0.35 }} />
+            <stop offset="100%" style={{ stopColor: "var(--color-blue-500)", stopOpacity: 0.03 }} />
+          </linearGradient>
+        </defs>
+        <path d={area} fill="url(#wave-fill)" className="wave-area" />
         {/* Grid over the fill (so it shows through under the curve), below the line. */}
         <g aria-hidden className="stroke-neutral-300" strokeWidth={1} strokeDasharray="2 4">
           {guides.map((g) => (
@@ -132,7 +152,43 @@ export default function Wave({
             {g.label}
           </text>
         ))}
-        <path d={d} fill="none" className="stroke-blue-600" strokeWidth={narrow ? 1.5 : 2} strokeLinejoin="round" />
+        <path
+          d={trend}
+          fill="none"
+          className="stroke-neutral-900/50"
+          strokeWidth={1}
+          strokeDasharray="1 3"
+          strokeLinecap="round"
+          aria-hidden
+        />
+        <path
+          d={d}
+          fill="none"
+          pathLength={1}
+          className="wave-line stroke-blue-600"
+          strokeWidth={narrow ? 1.5 : 2}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+        />
+        <g pointerEvents="none" aria-hidden className="wave-extras">
+          {/* busiest week */}
+          <line x1={px} x2={px} y1={py - 6} y2={py} className="stroke-blue-600" strokeWidth={1} />
+          <circle cx={px} cy={py} r={3} className="fill-white stroke-blue-600" strokeWidth={1.5} />
+          <text
+            x={px}
+            y={py - 9}
+            fontSize={9}
+            textAnchor={peakAnchor}
+            className="fill-blue-700 stroke-white tabular-nums [paint-order:stroke]"
+            strokeWidth={3}
+            strokeLinejoin="round"
+          >
+            {`peak · ${vals[peak]}`}
+          </text>
+          {/* this week, pulsing */}
+          <circle cx={lx} cy={ly} r={3} className="wave-ping fill-blue-600" />
+          <circle cx={lx} cy={ly} r={3} className="fill-blue-600 stroke-white" strokeWidth={1.5} />
+        </g>
         <line x1={0} x2={w} y1={h + 0.5} y2={h + 0.5} className="stroke-neutral-300" />
         {ticks.map((t) => (
           <text key={`${t.i}-${t.text}`} x={t.i * step} y={h + 15} fontSize={fs} className="fill-neutral-500">

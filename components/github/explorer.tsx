@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { ChartSpline, Grid3x3, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { TileHeading } from "@/components/ui/bento";
@@ -20,8 +20,18 @@ const GAP = 3;
 // Heatmap's month-label row (16px) plus its 6px margin.
 const LABEL_ROW = 22;
 
+// Picked once per page load (random), then kept across client-side navigation.
+let pickedView: "grid" | "graph" | null = null;
+
 export default function Explorer({ days, total }: { days: Day[]; total: number }) {
-  const [view, setView] = useState<"grid" | "graph">("grid");
+  // The server can't know the random pick, so it renders the grid and the client
+  // swaps before first paint (a layout effect avoids a visible flash on hydrate).
+  const [view, setView] = useState<"grid" | "graph">(pickedView ?? "grid");
+  useLayoutEffect(() => {
+    if (pickedView) return;
+    pickedView = Math.random() < 0.5 ? "grid" : "graph";
+    if (pickedView !== "grid") setView(pickedView);
+  }, []);
   const [width, setWidth] = useState<number | null>(null);
   const box = useRef<HTMLDivElement>(null);
 
@@ -39,6 +49,8 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
   const fit = width ? Math.floor((width + GAP) / (MIN_CELL + GAP)) : matrix.length;
   const shown = Math.min(matrix.length, fit);
   const cols = useMemo(() => matrix.slice(-shown), [matrix, shown]);
+  // Same window for the wave: it covers exactly the weeks the grid shows.
+  const visibleDays = useMemo(() => days.slice(cols[0]?.find(Boolean)?.i ?? 0), [days, cols]);
   const { active, longest, perDay } = useMemo(() => stats(days), [days]);
   // The graph is drawn at the grid's height so switching views never jumps.
   const gridH = width
@@ -82,7 +94,7 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
         {view === "grid" ? (
           <Heatmap cols={cols} />
         ) : (
-          <Wave days={days} height={gridH} width={width ?? undefined} />
+          <Wave days={visibleDays} height={gridH} width={width ?? undefined} />
         )}
       </div>
 
@@ -90,18 +102,31 @@ export default function Explorer({ days, total }: { days: Day[]; total: number }
         <p className="tabular-nums">
           {active} active days · {longest}-day longest streak · avg {perDay.toFixed(1)} commits/day
         </p>
-        {/* Kept in the layout (just hidden) in graph view: on narrow screens it
-            wraps to its own line, and removing it would change the tile's height. */}
-        <div
-          className={cn("flex items-center gap-1 text-[10px]", view !== "grid" && "invisible")}
-          aria-hidden
-        >
-          Less
-          {LEVEL.map((c) => (
-            <span key={c} className={cn("h-2.5 w-2.5", c)} />
-          ))}
-          More
-        </div>
+        {/* One legend per view, in the same slot, so the tile's height never changes. */}
+        {view === "grid" ? (
+          <div className="flex items-center gap-1 text-[10px]" aria-hidden>
+            Less
+            {LEVEL.map((c) => (
+              <span key={c} className={cn("h-2.5 w-2.5", c)} />
+            ))}
+            More
+          </div>
+        ) : (
+          <div className="flex items-center gap-3 text-[10px]" aria-hidden>
+            <span className="flex items-center gap-1.5">
+              <span className="h-0.5 w-4 rounded-full bg-blue-600" />
+              Weekly
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="w-4 border-t border-dotted border-neutral-900/50" />
+              4-week avg
+            </span>
+            <span className="flex items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full border-[1.5px] border-blue-600 bg-white" />
+              Peak
+            </span>
+          </div>
+        )}
       </div>
     </>
   );

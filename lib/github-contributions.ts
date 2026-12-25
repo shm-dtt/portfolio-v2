@@ -42,19 +42,29 @@ export function toWeeks(days: Day[]): Week[] {
   return weeks;
 }
 
+/**
+ * One tick per month, placed where the 1st actually falls (in week units, so it
+ * can be fractional). Spacing then follows month length instead of snapping to
+ * whole weeks, which made 4- and 5-week months look unevenly spaced. A leading
+ * partial month (data starts mid-month) gets no tick.
+ */
 export function monthTicks(weeks: Week[]) {
   const ticks: { i: number; text: string }[] = [];
-  let last = -1;
-  weeks.forEach((w, i) => {
-    const d = utc(w.start);
-    if (d.getUTCMonth() !== last) {
-      last = d.getUTCMonth();
+  if (!weeks.length) return ticks;
+  const first = utc(weeks[0].start);
+  const origin = first.getTime() - first.getUTCDay() * 864e5; // Sunday of week 0
+  const lastDay = weeks[weeks.length - 1].days.at(-1)!.date;
+  const end = utc(lastDay);
+  const d = new Date(Date.UTC(first.getUTCFullYear(), first.getUTCMonth(), 1));
+  while (d <= end) {
+    if (d >= first) {
       ticks.push({
-        i,
+        i: (d.getTime() - origin) / (7 * 864e5),
         text: d.toLocaleDateString("en-US", { month: "short", timeZone: "UTC" }),
       });
     }
-  });
+    d.setUTCMonth(d.getUTCMonth() + 1);
+  }
   return ticks;
 }
 
