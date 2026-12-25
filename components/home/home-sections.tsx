@@ -14,7 +14,7 @@ import GithubGraph from "@/components/github/github-graph";
 import Favicon from "@/components/ui/favicon";
 import LocalTime, { SkyIcon } from "@/components/home/local-time";
 import ThemeGlobe from "@/components/home/theme-globe";
-import TaglineFade from "@/components/home/tagline-fade";
+import SpotifyTagline from "@/components/home/spotify-tagline";
 import {
   React,
   Nextjs,
@@ -187,7 +187,7 @@ function IntroTile() {
 function Greeting() {
   const lines = Data.taglines;
   if (lines.length === 0) return <>Hi, I&apos;m {Data.firstName}!</>;
-  return <TaglineFade prefix={`${Data.firstName} here,`} lines={lines} />;
+  return <SpotifyTagline prefix={`${Data.firstName} here,`} lines={lines} />;
 }
 
 function BasedInTile() {

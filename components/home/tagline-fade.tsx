@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 
 /** How long a tagline stays fully visible. */
 const HOLD_MS = 3200;
@@ -39,19 +39,30 @@ const serverStart = () => null;
 export default function TaglineFade({ prefix, lines }: { prefix: string; lines: string[] }) {
   const start = useSyncExternalStore(noopSubscribe, readStart, serverStart);
   const [state, setState] = useState<State | null>(null);
+  // Lines can be added or removed while mounted (e.g. a live "listening to" line).
+  // The timers read the latest list from here, so changing it doesn't restart the cycle's text.
+  const linesRef = useRef(lines);
+  useEffect(() => {
+    linesRef.current = lines;
+  });
+  const count = lines.length;
+  const prevCount = useRef(count);
 
   useEffect(() => {
-    if (start === null || lines.length < 2) return;
+    if (start === null || count < 2) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let index = start % lines.length;
-    let queue: number[] = [];
+    // Resume from the line on screen if it still exists.
+    let index = state && state.index < count ? state.index : start % count;
+    // A line that was just added (the live Spotify one, always last) goes next instead of waiting for its random turn.
+    let queue: number[] = count > prevCount.current && index !== count - 1 ? [count - 1] : [];
+    prevCount.current = count;
     let timer: ReturnType<typeof setTimeout> | undefined;
 
     const schedule = () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        if (queue.length === 0) queue = shuffled(lines.length, index);
+        if (queue.length === 0) queue = shuffled(linesRef.current.length, index);
         const prev = index;
         index = queue.shift()!;
         if (reduceMotion.matches) {
@@ -60,8 +71,8 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
           return;
         }
         setState({ index, prev });
-        const outEnd = waveMs(lines[prev], OUT_MS);
-        const inEnd = IN_OFFSET_MS + waveMs(lines[index], IN_MS);
+        const outEnd = waveMs(linesRef.current[prev] ?? "", OUT_MS);
+        const inEnd = IN_OFFSET_MS + waveMs(linesRef.current[index] ?? "", IN_MS);
         timer = setTimeout(() => {
           setState({ index, prev: null });
           schedule();
@@ -82,7 +93,8 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
       clearTimeout(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [start, lines]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `state` is only read to resume; `count` restarts the cycle
+  }, [start, count]);
 
   let live: ReactNode;
   let outgoing: ReactNode = null;
@@ -103,7 +115,10 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
       </>
     );
   } else {
-    const { index, prev } = state ?? { index: start % lines.length, prev: null };
+    // Lines can shrink (the live "listening to" line goes away); fall back if an index is gone.
+    const raw = state ?? { index: start % lines.length, prev: null };
+    const index = raw.index < lines.length ? raw.index : start % lines.length;
+    const prev = raw.prev !== null && raw.prev < lines.length ? raw.prev : null;
     const line = lines[index];
     live = (
       <>
@@ -119,7 +134,7 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
         <span key={`out-${prev}-${index}`} aria-hidden className="[grid-area:1/1]">
           {/* Holds the prefix's space without drawing it twice. */}
           <span className="invisible">{prefix} </span>
-          <em className="text-neutral-500">{letters(lines[prev], "tagline-out", 0)}</em>
+          <em className="text-[0.75em] text-neutral-500">{letters(lines[prev], "tagline-out", 0)}</em>
         </span>
       );
     }
@@ -129,12 +144,12 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
     <span className="grid">
       {lines.map((line, i) => (
         <span key={i} aria-hidden className="invisible [grid-area:1/1]">
-          {prefix} <em>{line}</em>
+          {prefix} <em className="text-[0.75em]">{line}</em>
         </span>
       ))}
       {outgoing}
       <span className="[grid-area:1/1]">
-        {prefix} <em className="text-neutral-500">{live}</em>
+        {prefix} <em className="text-[0.75em] text-neutral-500">{live}</em>
       </span>
     </span>
   );
