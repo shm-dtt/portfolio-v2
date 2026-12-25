@@ -6,11 +6,6 @@ import TaglineFade from "@/components/home/tagline-fade";
 /** Base URL of the deployed spotify-status app. */
 const SPOTIFY_STATUS_URL = "https://shmdtt-spotify.vercel.app";
 const POLL_MS = 10_000;
-/**
- * Longest "listening to ..." line allowed, so it never wraps onto more lines than
- * the hardcoded taglines already take (no height change, no gap below).
- */
-const MAX_CHARS = 63;
 
 type NowPlaying = { artist: string; isPlaying: boolean; title: string };
 
@@ -51,9 +46,9 @@ export default function SpotifyTagline({ prefix, lines }: { prefix: string; line
     };
   }, []);
 
-  // Full line if it fits, else just the title, else skip the line (no truncating).
-  const line = song
-    ? [`listening to ${song.title} by ${song.artist}.`, `listening to ${song.title}.`].find((l) => l.length <= MAX_CHARS)
-    : undefined;
-  return <TaglineFade prefix={prefix} lines={line ? [...lines, line] : lines} />;
+  // TaglineFade shows the first option that fits in the height the hardcoded
+  // lines already take (2 lines wide, 3 narrow, whatever the width gives), so the
+  // layout never shifts and no gap opens up. Nothing fits: the line is skipped.
+  const options = song ? [`listening to ${song.title} by ${song.artist}.`, `listening to ${song.title}.`] : [];
+  return <TaglineFade prefix={prefix} lines={lines} extraOptions={options} />;
 }

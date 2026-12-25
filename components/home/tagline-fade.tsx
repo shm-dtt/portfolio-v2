@@ -36,7 +36,39 @@ const serverStart = () => null;
  * shows the line the layout script picked, so there's no flash. Instant swap
  * under prefers-reduced-motion.
  */
-export default function TaglineFade({ prefix, lines }: { prefix: string; lines: string[] }) {
+export default function TaglineFade({
+  prefix,
+  lines: fixedLines,
+  extraOptions = [],
+}: {
+  prefix: string;
+  /** The hardcoded lines. They alone set the box height. */
+  lines: string[];
+  /**
+   * Optional extra line (e.g. "listening to ...") as candidates, longest first.
+   * The first one that fits in the height the fixed lines already take, at the
+   * current screen width, joins the rotation; if none fits, none is shown.
+   */
+  extraOptions?: string[];
+}) {
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const [extra, setExtra] = useState<string | null>(null);
+  const optionsKey = extraOptions.join("\n");
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const measure = () => {
+      const reserved = Math.max(0, ...Array.from(wrap.querySelectorAll<HTMLElement>("[data-reserve]"), (el) => el.offsetHeight));
+      const probes = Array.from(wrap.querySelectorAll<HTMLElement>("[data-probe]"));
+      const fit = probes.find((el) => el.offsetHeight <= reserved + 1);
+      setExtra(fit ? (fit.dataset.probe ?? null) : null);
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(wrap);
+    return () => ro.disconnect();
+  }, [optionsKey]);
+  const lines = extra ? [...fixedLines, extra] : fixedLines;
   const start = useSyncExternalStore(noopSubscribe, readStart, serverStart);
   const [state, setState] = useState<State | null>(null);
   // Lines can be added or removed while mounted (e.g. a live "listening to" line).
@@ -141,9 +173,15 @@ export default function TaglineFade({ prefix, lines }: { prefix: string; lines: 
   }
 
   return (
-    <span className="grid">
-      {lines.map((line, i) => (
-        <span key={i} aria-hidden className="invisible [grid-area:1/1]">
+    <span ref={wrapRef} className="relative grid">
+      {/* Off-screen probes: the extra-line candidates at the real width, to see which fit. */}
+      {extraOptions.map((line) => (
+        <span key={line} aria-hidden data-probe={line} className="invisible pointer-events-none absolute inset-x-0 top-0">
+          {prefix} <em className="text-[0.75em]">{line}</em>
+        </span>
+      ))}
+      {fixedLines.map((line, i) => (
+        <span key={i} aria-hidden data-reserve className="invisible self-start [grid-area:1/1]">
           {prefix} <em className="text-[0.75em]">{line}</em>
         </span>
       ))}
