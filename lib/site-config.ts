@@ -256,6 +256,11 @@ export const experience = [
       "Developed AI-driven solutions, including a LangGraph-powered conversational assistant with human-in-the-loop validation to simplify targeting rule creation and improve user productivity.",
       "Delivered personalized digital experiences and streamlined platform access by integrating Adobe AEM, backend decisioning services, ServiceNow, and experimentation workflows for improved user experience and operational efficiency."
     ],
+    highlights: [
+      "Pointer 1 (to be added)",
+      "Pointer 2 (to be added)",
+      "Pointer 3 (to be added)",
+    ],
     techUsed: ["Spring Boot", "React", "JavaScript", "MySQL"],
   },
   {
@@ -265,11 +270,20 @@ export const experience = [
     position: "Applied R&D Software Engineer",
     duration: "July 2024 - Jan 2026",
     description: [
-      "Built large-scale automation systems (Python, SQL) for Airtel, T-Mobile and VodafoneThree, cutting manual effort by up to 94% and improving network performance by 35% across production environments.",
-      "Delivered end-to-end tools including enterprise-grade VPN automation with encrypted credential handling and workflow automation that accelerated customer operations by 10%.",
-      "Automated multi-site deployment upgrades and configuration migrations across 32+ data centers, reducing execution time from hours to minutes and significantly lowering operational overhead.",
-      "Implemented a React-based Excel validation utility used by 50+ engineers, preventing recurring special-character issues that previously caused multiple production rollbacks.",
-      "Engineered VPN automation tool with encrypted credential storage and TOTP 2FA, streamlining dual VPN connections for development teams"
+      "Delivered scalable automation solutions for Airtel, T-Mobile and VodafoneThree's network infrastructure as part of Nokia's R&D team.",
+      "Owned, built and maintained a Python-based automation system for brownfield config extraction **across 32 data centers**, **reducing manual effort by 94%**.",
+      "Automated network service record cleanup, **improving performance by 35%** in Airtel's production environment and significantly reducing backup storage costs.",
+      "Automated deployment upgrades for **50 sites** across India, **reducing time per site from 1.5 hrs to 40 mins**.",
+      "Empowered the customer team to **gain a 10% workflow boost** by automating network-device config migration across software releases using custom SQL commands.",
+      "Developed 10 production-ready network service templates using Jinja2, improving automation efficiency and framework reliability.",
+      "**Accelerated production issue resolution by 30%** with 13 shell scripts that streamline CRD life-cycle management in Kubernetes.",
+      "Implemented a React-based Excel validation utility **used by 50+ engineers**, preventing recurring special-character issues that previously caused multiple production rollbacks.",
+      "Engineered an enterprise-grade VPN automation tool with encrypted credential storage and TOTP 2FA, streamlining dual VPN connections for development teams."
+    ],
+    highlights: [
+      "Cut manual work by **94%** through automation",
+      "Automated cleanup to boost performance by **35%**",
+      "Cut software rollout time from **1.5 hrs to 40 mins**",
     ],
     techUsed: ["Python", "SQL", "React", "JavaScript", "K8s", "Linux"],
   },
@@ -280,9 +294,15 @@ export const experience = [
     position: "SDE Intern",
     duration: "Aug 2023 - May 2024",
     description: [
-      "Improved network management tools using Spring Boot, JavaScript, and MySQL for 15+ enterprise clients, including Vodafone and Singtel.",
-      "Optimized SQL and refactored backend logic to cut page load times by 15% and enhance overall system performance.",
-      "Built backend services for Node User Profile and Optics Reporting modules, handling data for over 1,000 network devices."
+      "Enhanced network management tooling using Spring Boot, JavaScript, and MySQL, **serving 15+ enterprise clients** including Vodafone and Singtel.",
+      "Optimized SQL queries and refactored data-fetch logic, **cutting page load times by 15%** and improving performance.",
+      "Engineered backend services using Spring Boot for Node User Profile and Optics Reporting modules, **managing data for 1,000+ network devices**.",
+      "Modernized the front-end using Bootstrap, CSS, Polymer.js and Thymeleaf, aligning the UI with new design standards.",
+    ],
+    highlights: [
+      "Built tools for **15+** enterprise clients",
+      "Cut page load times by **15%** via SQL tuning",
+      "Built backend managing **1,000+ network devices**",
     ],
     techUsed: [
       "Spring Boot",

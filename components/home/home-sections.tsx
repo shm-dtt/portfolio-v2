@@ -25,6 +25,7 @@ import {
   Java,
 } from "@/components/icons/icon-library";
 import SocialLinks from "@/components/ui/social-links";
+import ExperienceTimeline from "@/components/home/experience-timeline";
 import { experienceTotalLabel } from "@/lib/experience-duration";
 
 /*
@@ -201,6 +202,9 @@ function BasedInTile() {
   );
 }
 
+// The home tile shows only the latest few roles; /experience lists them all.
+const MAX_HOME_EXPERIENCES = 3;
+
 function ExperienceTile() {
   return (
     // Below lg: vertical timeline. lg: full width, roles side by side with the
@@ -209,49 +213,7 @@ function ExperienceTile() {
       <TileHeading id="home-experience" count={experienceTotalLabel(experience)}>
         Experience
       </TileHeading>
-      <ol className="relative ml-1 flex flex-col gap-6 border-l border-neutral-300 lg:mt-1 lg:ml-0 lg:grid lg:auto-cols-fr lg:grid-flow-col lg:border-t lg:border-l-0">
-        {experience.map((exp, i) => (
-          <li key={`${exp.company}-${exp.position}-${i}`} className="relative pl-6 lg:pt-6 lg:pl-0">
-            <span
-              aria-hidden
-              className={`absolute -left-[5px] top-3 h-[9px] w-[9px] border lg:-top-[5px] lg:left-0 ${
-                i === 0
-                  ? "border-blue-600 bg-blue-600"
-                  : "border-neutral-400 bg-canvas"
-              }`}
-            >
-              {i === 0 && (
-                <span className="absolute -inset-px bg-blue-600 motion-safe:animate-ping" />
-              )}
-            </span>
-            <Link
-              href={exp.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group flex items-center gap-3"
-            >
-              <Image
-                src={exp.logo}
-                alt=""
-                width={32}
-                height={32}
-                className="shrink-0 border border-neutral-200"
-                unoptimized={exp.logo.startsWith("/")}
-              />
-              <span className="flex min-w-0 flex-1 flex-col">
-                <span className="text-neutral-900 transition-colors group-hover:text-blue-600">
-                  {exp.position}
-                  <span className="text-neutral-500"> · {exp.company}</span>
-                </span>
-                <span className="text-sm text-neutral-500 tabular-nums">
-                  {exp.duration}
-                </span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ol>
-      <ViewAll href="/experience" />
+      <ExperienceTimeline roles={experience.slice(0, MAX_HOME_EXPERIENCES)} />
     </Tile>
   );
 }
